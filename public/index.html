@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>News Dashboard</title>
+<style>
+  :root { color-scheme: light dark; --bg:#f4f5f7; --card:#fff; --text:#15171a; --muted:#646a73; --line:#e1e3e8; --accent:#2457d6; --on:#fff; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#0f1113; --card:#191c20; --text:#eceef1; --muted:#9aa1ab; --line:#2b2f35; --accent:#7ea2ff; --on:#0f1113; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.45 -apple-system, system-ui, sans-serif; }
+  header { position:sticky; top:0; background:var(--bg); border-bottom:1px solid var(--line); padding:calc(env(safe-area-inset-top) + 12px) 16px 10px; }
+  .wrap { max-width:640px; margin:0 auto; }
+  .top { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+  h1 { font-size:20px; margin:0; }
+  #status { color:var(--muted); font-size:13px; margin:2px 0 10px; }
+  button { font:inherit; font-size:14px; min-height:40px; border:1px solid var(--line); border-radius:20px; background:var(--card); color:var(--text); padding:6px 14px; cursor:pointer; }
+  button[aria-pressed="true"] { background:var(--accent); border-color:var(--accent); color:var(--on); font-weight:600; }
+  button:disabled { opacity:.6; }
+  .row { display:flex; gap:8px; margin-top:8px; overflow-x:auto; }
+  .row button { flex:1; white-space:nowrap; }
+  main { padding:12px 16px calc(env(safe-area-inset-bottom) + 24px); }
+  a.card { display:block; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:12px 14px; margin-bottom:10px; color:inherit; text-decoration:none; overflow-wrap:anywhere; }
+  .meta { color:var(--muted); font-size:12px; margin-bottom:4px; }
+  .title { font-weight:600; }
+  .summary { color:var(--muted); font-size:14px; margin-top:4px; }
+  .deal { font-size:13px; font-weight:600; color:var(--accent); margin-top:4px; }
+  #run { color:var(--accent); }
+  .empty { color:var(--muted); text-align:center; padding:40px 0; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="top">
+      <h1>News Dashboard</h1>
+      <button id="refresh">↻ Refresh</button>
+    </div>
+    <div id="status" role="status">Loading…</div>
+    <a id="run" target="_blank" rel="noopener noreferrer" hidden>Update now on GitHub ↗</a>
+    <div class="row" id="categories"></div>
+    <div class="row" id="regions"></div>
+  </div>
+</header>
+<main><div class="wrap" id="list"></div></main>
+
+<!-- config -->
+<script>
+// Set only on the published GitHub site, where there is no app to call.
+const STATIC = window.STATIC;
+const CATEGORIES = [['tech', 'Tech & AI'], ['funding', 'Funding'], ['macro', 'Macro']];
+const REGIONS = [['all', 'All'], ['IN', 'India'], ['US', 'US']];
+const $ = (id) => document.getElementById(id);
+
+function saved(key, options, fallback) {
+  const value = localStorage.getItem(key);
+  return options.some(([id]) => id === value) ? value : fallback;
+}
+let category = saved('category', CATEGORIES, 'tech');
+let region = saved('region', REGIONS, 'all');
+let news = null;
+let note = '';
+
+function ago(iso) {
+  const minutes = Math.max(0, Math.round((Date.now() - Date.parse(iso)) / 60000));
+  if (minutes < 1) return 'just now';
+  if (minutes < 60) return `${minutes}m ago`;
+  if (minutes < 1440) return `${Math.floor(minutes / 60)}h ago`;
+  return `${Math.floor(minutes / 1440)}d ago`;
+}
+
+// Text is always set with textContent, so a feed cannot inject HTML into the page.
+function el(tag, className, text) {
+  const node = document.createElement(tag);
+  node.className = className;
+  if (text) node.textContent = text;
+  return node;
+}
+
+function buttons(container, options, current, pick) {
+  container.replaceChildren(...options.map(([id, label]) => {
+    const button = el('button', '', label);
+    button.setAttribute('aria-pressed', String(id === current));
+    button.onclick = () => { pick(id); render(); window.scrollTo(0, 0); };
+    return button;
+  }));
+}
+
+function render() {
+  buttons($('categories'), CATEGORIES, category, (id) => localStorage.setItem('category', category = id));
+  buttons($('regions'), REGIONS, region, (id) => localStorage.setItem('region', region = id));
+  if (!news) return;
+
+  const status = [news.updatedAt ? `Updated ${ago(news.updatedAt)}` : 'Not updated yet'];
+  if (news.failed.length) status.push(`${news.failed.length} of ${news.feedCount} sources unavailable`);
+  if (news.aiError) status.push('AI summaries unavailable');
+  if (note) status.push(note);
+  $('status').textContent = status.join(' · ');
+
+  const stories = news.stories.filter((s) => !s.hidden && s.category === category && (region === 'all' || s.region === region));
+  $('list').replaceChildren(...(stories.length ? stories.map((story) => {
+    const card = el('a', 'card');
+    card.href = story.link;
+    card.target = '_blank';
+    card.rel = 'noopener noreferrer';
+    card.append(
+      el('div', 'meta', `${story.region === 'IN' ? 'India' : 'US'} · ${story.source} · ${ago(story.date)}`),
+      el('div', 'title', story.title),
+    );
+    const ai = story.ai;
+    const deal = ai && story.category === 'funding' ? [ai.company, ai.amount, ai.stage, ai.investors].filter(Boolean).join(' · ') : '';
+    if (deal) card.append(el('div', 'deal', `AI: ${deal}`));
+    if (ai?.summary) card.append(el('div', 'summary', `AI: ${ai.summary}`));
+    else if (story.summary) card.append(el('div', 'summary', story.summary));
+    return card;
+  }) : [el('div', 'empty', 'No stories here yet.')]));
+}
+
+async function load(url, options) {
+  const response = await fetch(url, options);
+  if (!response.ok) throw new Error(response.status);
+  news = await response.json();
+}
+
+async function update(manual) {
+  note = '';
+  try {
+    if (STATIC) {
+      $('refresh').disabled = manual;
+      await load(`news.json?t=${Date.now()}`);
+    } else if (manual) {
+      $('refresh').disabled = true;
+      $('status').textContent = 'Fetching the latest news…';
+      await load('/api/refresh', { method: 'POST' });
+      if (news.skipped) note = 'just refreshed, try again shortly';
+    } else {
+      await load('/api/news');
+    }
+  } catch {
+    note = STATIC ? 'Cannot load the news. Check your connection.' : 'Cannot reach the app. Is it still running?';
+    $('status').textContent = note;
+  }
+  $('refresh').disabled = false;
+  render();
+}
+
+if (STATIC?.repo) {
+  $('run').href = `https://github.com/${STATIC.repo}/actions/workflows/news.yml`;
+  $('run').hidden = false;
+}
+$('refresh').onclick = () => update(true);
+// Pick up the hourly refresh while the page stays open, and when you return to it.
+setInterval(() => update(false), 5 * 60 * 1000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) update(false); });
+render();
+update(false);
+</script>
+</body>
+</html>

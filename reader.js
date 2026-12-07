@@ -1,0 +1,177 @@
+// Downloads the feeds, cleans each story, sorts it into a category and removes duplicates.
+import { FEEDS } from './feeds.js';
+
+const MAX_AGE_DAYS = 7;
+const MAX_PER_GROUP = 80; // per category + region
+
+// A money word after a "raise" verb, or an explicit round name. "Raises concerns" does not match.
+const FUNDING = new RegExp(
+  [
+    String.raw`\b(raises?|raised|secures?|secured|bags?|nabs?|lands?|closes?|closed|mops? up|picks? up|gets?)\b.{0,45}?(\$|₹|€|£|\bRs\.?\s?\d|\bINR\b|\b(mn|million|bn|billion|crore|cr)\b|\bfunding\b|\bround\b)`,
+    String.raw`\b(series [a-k]\b|pre-?series|pre-?seed|seed (round|funding)|funding round|venture fund|vc fund|maiden fund)`,
+    String.raw`\b(raising|in talks to raise)\b`,
+    String.raw`\b(launch(es|ed)?|unveils?|floats?|announces?|marks?)\b.{0,50}?(\$|₹|\bRs\b|\b(mn|million|bn|billion|crore|cr)\b).{0,30}?\bfund\b`,
+    String.raw`\bfund (II|III|IV|V|VI)\b`,
+  ].join('|'),
+  'i',
+);
+
+// Stock-market listings are not venture rounds.
+const IPO = /\bIPOs?\b|public issue|price band/i;
+const SOCIAL = /^(instagram|facebook|youtube|linkedin|x|tiktok|reddit)(\.com)?$/i;
+const INDIA = /\bIndia(n)?\b|₹|\bRs\.?\s?\d|\bcrore\b|\bCr\b/;
+
+const ENTITIES = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', rsquo: '’', lsquo: '‘', rdquo: '”', ldquo: '“', ndash: '–', mdash: '—', hellip: '…' };
+
+function decodeEntities(text) {
+  return text.replace(/&(#x?[0-9a-f]+|[a-z]+);/gi, (match, code) => {
+    if (code[0] !== '#') return ENTITIES[code.toLowerCase()] ?? match;
+    const n = code[1].toLowerCase() === 'x' ? parseInt(code.slice(2), 16) : parseInt(code.slice(1), 10);
+    return n <= 0x10ffff ? String.fromCodePoint(n) : match;
+  });
+}
+
+// Remove CDATA wrappers, entities and HTML tags.
+function clean(raw = '') {
+  const unwrapped = raw.replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1');
+  return decodeEntities(decodeEntities(unwrapped).replace(/<[^>]*>/g, ' ')).replace(/\s+/g, ' ').trim();
+}
+
+function tag(block, name) {
+  const match = block.match(new RegExp(`<${name}(?:\\s[^>]*)?>([\\s\\S]*?)</${name}>`, 'i'));
+  return match ? match[1] : '';
+}
+
+function linkOf(block) {
+  const rss = clean(tag(block, 'link'));
+  if (rss) return rss;
+  // Atom feeds keep the address in an attribute: <link rel="alternate" href="...">
+  const atom = block.match(/<link\b(?![^>]*rel=["'](?:self|enclosure)["'])[^>]*href=["']([^"']+)["']/i);
+  return atom ? decodeEntities(atom[1]) : '';
+}
+
+export function parseFeed(xml) {
+  const blocks = xml.match(/<(item|entry)[\s>][\s\S]*?<\/\1>/g) ?? [];
+  return blocks.map((block) => ({
+    title: clean(tag(block, 'title')),
+    link: linkOf(block),
+    summary: clean(tag(block, 'description') || tag(block, 'summary')),
+    publisher: clean(tag(block, 'source')),
+    date: Date.parse(clean(tag(block, 'pubDate') || tag(block, 'published') || tag(block, 'updated') || tag(block, 'dc:date'))),
+  }));
+}
+
+function toStory(item, feed) {
+  const isGoogle = feed.name === 'Google News';
+  // Google News appends " - Publisher" to every headline.
+  const title = isGoogle && item.publisher ? item.title.replace(` - ${item.publisher}`, '') : item.title;
+  if (!title || !/^https?:\/\//i.test(item.link) || !item.date) return null;
+
+  const age = Date.now() - item.date;
+  if (age > MAX_AGE_DAYS * 86400000 || age < -86400000) return null;
+  if (feed.only && !feed.only.test(title)) return null;
+  if (feed.skip && feed.skip.test(title)) return null;
+  if (isGoogle && SOCIAL.test(item.publisher)) return null;
+
+  const looksLikeFunding = FUNDING.test(title) && !IPO.test(title);
+  if (feed.fundingOnly && !looksLikeFunding) return null;
+  const category = feed.type !== 'macro' && looksLikeFunding ? 'funding' : feed.type;
+
+  // Google News descriptions only repeat the headline, so skip them.
+  let summary = isGoogle || item.summary === title ? '' : item.summary;
+  if (summary.length > 180) summary = summary.slice(0, 180).replace(/\s+\S*$/, '') + '…';
+
+  // India stories picked up by a US source belong in the India view.
+  const region = feed.region === 'US' && INDIA.test(title) ? 'IN' : feed.region;
+
+  return {
+    title,
+    link: item.link,
+    summary,
+    source: isGoogle && item.publisher ? item.publisher : feed.name,
+    feed: `${feed.name} ${feed.region}`,
+    region,
+    category,
+    date: new Date(Math.min(item.date, Date.now())).toISOString(),
+  };
+}
+
+const words = (title) => new Set(title.toLowerCase().replace(/[^a-z0-9$₹ ]+/g, ' ').split(/\s+/).filter((w) => w.length > 2));
+
+// "$8M", "$8 Mn" and "$8 million" all become "$8m"; "Rs 105 Cr" becomes "₹105cr".
+function amountOf(title) {
+  const m = title.match(/(\$|₹|\bUSD|\bRs\.?)\s?([\d,.]+)\s?(million|mn|m|billion|bn|b|crore|cr)\b/i);
+  if (!m) return null;
+  const currency = /^(\$|usd)$/i.test(m[1]) ? '$' : '₹';
+  const unit = /^c/i.test(m[3]) ? 'cr' : /^b/i.test(m[3]) ? 'b' : 'm';
+  return currency + m[2].replace(/,/g, '') + unit;
+}
+
+// Words too common in funding headlines to identify a company.
+const GENERIC = new Set('raises raised raise bags secures closes funding round series seed startup led from firm platform company million crore fund investment investors others with for the india indian backed tech'.split(' '));
+
+// Two headlines are the same story if they share most of their words,
+// or report the same amount and share a distinctive word (usually the company name).
+export function dedupe(stories) {
+  const kept = [];
+  const seenLinks = new Set();
+  for (const story of stories) {
+    if (seenLinks.has(story.link)) continue;
+    const a = words(story.title);
+    const amount = story.category === 'funding' ? amountOf(story.title) : null;
+    const duplicate = kept.some((other) => {
+      const shared = [...a].filter((w) => other.tokens.has(w));
+      const similar = shared.length / (a.size + other.tokens.size - shared.length || 1) >= 0.6;
+      if (story.category !== 'funding') return similar && other.region === story.region;
+      // Funding headlines follow a template, so also require a distinctive shared word.
+      if (!shared.some((w) => !GENERIC.has(w) && !/\d/.test(w))) return false;
+      // The same deal can arrive from an Indian and a US source, so a matching amount ignores region.
+      return (amount !== null && amount === other.amount) || (similar && other.region === story.region);
+    });
+    if (duplicate) continue;
+    seenLinks.add(story.link);
+    kept.push({ story, tokens: a, amount, region: story.region });
+  }
+  return kept.map((k) => k.story);
+}
+
+async function readFeed(feed) {
+  const response = await fetch(feed.url, {
+    headers: { 'User-Agent': 'NewsDashboard/0.1 (RSS reader)' },
+    signal: AbortSignal.timeout(15000),
+  });
+  if (!response.ok) throw new Error(`HTTP ${response.status}`);
+  const items = parseFeed(await response.text());
+  if (!items.length) throw new Error('no stories found');
+  return items.map((item) => toStory(item, feed)).filter(Boolean);
+}
+
+// If a feed fails, its stories from the previous run are kept.
+export async function collectNews(previous = []) {
+  const results = await Promise.allSettled(FEEDS.map(readFeed));
+  const stories = [];
+  const failed = [];
+  results.forEach((result, i) => {
+    const key = `${FEEDS[i].name} ${FEEDS[i].region}`;
+    if (result.status === 'fulfilled') return stories.push(...result.value);
+    failed.push(key);
+    console.warn(`Feed failed: ${key}: ${result.reason.message}`);
+    stories.push(...previous.filter((s) => s.feed === key && Date.now() - Date.parse(s.date) < MAX_AGE_DAYS * 86400000));
+  });
+
+  // Publishers' own feeds go first so their link wins over the Google News copy.
+  const isGoogle = (s) => s.feed.startsWith('Google News');
+  stories.sort((a, b) => isGoogle(a) - isGoogle(b) || b.date.localeCompare(a.date));
+  const unique = dedupe(stories).sort((a, b) => b.date.localeCompare(a.date));
+
+  const counts = {};
+  const trimmed = unique.filter((s) => (counts[s.category + s.region] = (counts[s.category + s.region] ?? 0) + 1) <= MAX_PER_GROUP);
+
+  return {
+    updatedAt: new Date().toISOString(),
+    allFailed: failed.length === FEEDS.length,
+    failed,
+    feedCount: FEEDS.length,
+    stories: trimmed,
+  };
+}
