@@ -5,28 +5,84 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>News Dashboard</title>
 <style>
-  :root { color-scheme: light dark; --bg:#f4f5f7; --card:#fff; --text:#15171a; --muted:#646a73; --line:#e1e3e8; --accent:#2457d6; --on:#fff; }
-  @media (prefers-color-scheme: dark) { :root { --bg:#0f1113; --card:#191c20; --text:#eceef1; --muted:#9aa1ab; --line:#2b2f35; --accent:#7ea2ff; --on:#0f1113; } }
+  :root {
+    color-scheme: light dark;
+    --bg: linear-gradient(160deg, #ffe0c7 0%, #fbdcea 45%, #ded5ff 100%);
+    --bar: rgba(255, 236, 228, .82);
+    --card: rgba(255, 255, 255, .78);
+    --text: #22123a; --muted: #55446f; --line: rgba(109, 40, 217, .16);
+    --accent: #6d28d9; --deal: #9a3412;
+    --grad: linear-gradient(120deg, #c2410c, #7c3aed);
+    --sea: #efe9ff; --land: #c9bfdf; --shadow: 0 6px 20px rgba(86, 40, 130, .12);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: linear-gradient(160deg, #33180f 0%, #25122f 48%, #140f35 100%);
+      --bar: rgba(40, 20, 35, .82);
+      --card: rgba(255, 255, 255, .08);
+      --text: #f8f3ff; --muted: #cdc0e4; --line: rgba(216, 190, 255, .16);
+      --accent: #c4a5ff; --deal: #fdba74;
+      --sea: #1b1438; --land: #4a3f68; --shadow: 0 6px 20px rgba(0, 0, 0, .35);
+    }
+  }
   * { box-sizing: border-box; }
-  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.45 -apple-system, system-ui, sans-serif; }
-  header { position:sticky; top:0; background:var(--bg); border-bottom:1px solid var(--line); padding:calc(env(safe-area-inset-top) + 12px) 16px 10px; }
-  .wrap { max-width:640px; margin:0 auto; }
-  .top { display:flex; align-items:center; justify-content:space-between; gap:12px; }
-  h1 { font-size:20px; margin:0; }
-  #status { color:var(--muted); font-size:13px; margin:2px 0 10px; }
-  button { font:inherit; font-size:14px; min-height:40px; border:1px solid var(--line); border-radius:20px; background:var(--card); color:var(--text); padding:6px 14px; cursor:pointer; }
-  button[aria-pressed="true"] { background:var(--accent); border-color:var(--accent); color:var(--on); font-weight:600; }
-  button:disabled { opacity:.6; }
-  .row { display:flex; gap:8px; margin-top:8px; overflow-x:auto; }
-  .row button { flex:1; white-space:nowrap; }
-  main { padding:12px 16px calc(env(safe-area-inset-bottom) + 24px); }
-  a.card { display:block; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:12px 14px; margin-bottom:10px; color:inherit; text-decoration:none; overflow-wrap:anywhere; }
-  .meta { color:var(--muted); font-size:12px; margin-bottom:4px; }
-  .title { font-weight:600; }
-  .summary { color:var(--muted); font-size:14px; margin-top:4px; }
-  .deal { font-size:13px; font-weight:600; color:var(--accent); margin-top:4px; }
-  #run { color:var(--accent); }
-  .empty { color:var(--muted); text-align:center; padding:40px 0; }
+  body { margin: 0; color: var(--text); font: 16px/1.4 ui-rounded, -apple-system, "Segoe UI", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  /* A fixed layer keeps the gradient still while scrolling, including on iPhone. */
+  body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: var(--bg); }
+  .wrap { max-width: 640px; margin: 0 auto; }
+  header { position: sticky; top: 0; z-index: 2; background: var(--bar); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); padding: calc(env(safe-area-inset-top) + 12px) 14px 10px; }
+  .top { display: flex; align-items: center; gap: 8px; }
+  h1 { flex: 1; margin: 0; font-size: 22px; font-weight: 800; letter-spacing: -.02em; }
+  button { font: inherit; font-size: 14px; font-weight: 600; min-height: 40px; border: 1px solid var(--line); border-radius: 20px; background: var(--card); color: var(--text); padding: 6px 14px; cursor: pointer; }
+  button[aria-pressed="true"] { background: var(--grad); border-color: transparent; color: #fff; }
+  button:disabled { opacity: .6; }
+  button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  #globe { display: flex; align-items: center; gap: 6px; }
+  #globe svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; }
+  #refresh { width: 40px; padding: 0; font-size: 18px; }
+  .info { display: flex; flex-wrap: wrap; gap: 4px 12px; color: var(--muted); font-size: 12px; margin: 4px 0 10px; }
+  #run { color: var(--accent); font-weight: 600; }
+  .tabs { display: flex; gap: 8px; }
+  .tabs button { flex: 1; white-space: nowrap; }
+  main { padding: 12px 14px calc(env(safe-area-inset-bottom) + 28px); }
+
+  .card { display: block; background: var(--card); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow); padding: 10px; margin-bottom: 10px; color: inherit; text-decoration: none; overflow-wrap: anywhere; -webkit-tap-highlight-color: transparent; transition: transform .2s, border-color .2s; }
+  .head { display: flex; align-items: center; gap: 12px; }
+  .thumb { flex: none; width: 64px; height: 64px; border-radius: 12px; object-fit: cover; display: grid; place-items: center; background: var(--grad); color: #fff; font-weight: 800; font-size: 24px; }
+  .title { font-weight: 700; font-size: 15px; line-height: 1.32; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+  /* Collapsed to zero height until the card is hovered, focused or tapped. */
+  .more { display: grid; grid-template-rows: 0fr; opacity: 0; visibility: hidden; transition: grid-template-rows .25s ease, opacity .2s, visibility .25s; }
+  .more > div { overflow: hidden; min-height: 0; }
+  .preview { margin: 10px 2px 0; font-size: 14px; color: var(--muted); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+  .deal { margin: 10px 2px 0; font-size: 13px; font-weight: 700; color: var(--deal); }
+  .source { display: flex; justify-content: space-between; gap: 8px; margin: 8px 2px 0; font-size: 12px; color: var(--muted); }
+  .source b { color: var(--accent); white-space: nowrap; }
+  .card.open, .card:focus-visible { border-color: var(--accent); }
+  .card.open .more, .card:focus-visible .more { grid-template-rows: 1fr; opacity: 1; visibility: visible; }
+  .card.open .title { -webkit-line-clamp: unset; }
+  @media (hover: hover) {
+    .card:hover { transform: translateY(-2px); border-color: var(--accent); }
+    .card:hover .more { grid-template-rows: 1fr; opacity: 1; visibility: visible; }
+  }
+  @media (prefers-reduced-motion: reduce) { .card, .more { transition: none; } }
+  .empty { color: var(--muted); text-align: center; padding: 40px 0; }
+  .hint { text-align: center; color: var(--muted); font-size: 12px; margin: 0 0 10px; }
+  @media (hover: hover) { .hint { display: none; } }
+
+  dialog { width: min(680px, calc(100vw - 20px)); border: 1px solid var(--line); border-radius: 22px; padding: 14px; color: var(--text); background: Canvas; box-shadow: var(--shadow); }
+  dialog::backdrop { background: rgba(25, 10, 45, .55); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+  .sheet-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+  .sheet-top h2 { margin: 0; font-size: 17px; }
+  #map { display: block; width: 100%; height: auto; border-radius: 14px; background: var(--sea); cursor: pointer; touch-action: manipulation; }
+  #map .land { fill: var(--land); }
+  #map .country { stroke: #fff; stroke-width: .8; transition: filter .15s, opacity .15s; }
+  #map .us { fill: #8b5cf6; }
+  #map .in { fill: #f97316; }
+  #map .country:hover { filter: brightness(1.18); }
+  #map.picked .country:not(.selected) { opacity: .45; }
+  #map text { fill: var(--text); font-size: 28px; font-weight: 800; pointer-events: none; }
+  .choices { display: flex; gap: 8px; margin-top: 10px; }
+  .choices button { flex: 1; }
 </style>
 </head>
 <body>
@@ -34,22 +90,40 @@
   <div class="wrap">
     <div class="top">
       <h1>News Dashboard</h1>
-      <button id="refresh">↻ Refresh</button>
+      <button id="globe" aria-haspopup="dialog" title="Choose region">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.8 5.5 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.5-3.8-9S9.5 5.5 12 3z"/></svg>
+        <span id="where">World</span>
+      </button>
+      <button id="refresh" aria-label="Refresh" title="Refresh">↻</button>
     </div>
-    <div id="status" role="status">Loading…</div>
-    <a id="run" target="_blank" rel="noopener noreferrer" hidden>Update now on GitHub ↗</a>
-    <div class="row" id="categories"></div>
-    <div class="row" id="regions"></div>
+    <div class="info">
+      <span id="status" role="status">Loading…</span>
+      <a id="run" target="_blank" rel="noopener noreferrer" hidden>Update now on GitHub ↗</a>
+    </div>
+    <div class="tabs" id="categories"></div>
   </div>
 </header>
-<main><div class="wrap" id="list"></div></main>
+<main><div class="wrap">
+  <p class="hint">Tap once to preview, tap again to read</p>
+  <div id="list"></div>
+</div></main>
+
+<dialog id="sheet" aria-labelledby="sheet-title">
+  <div class="sheet-top">
+    <h2 id="sheet-title">Pick a region</h2>
+    <button id="close" aria-label="Close map">✕</button>
+  </div>
+  <svg id="map" viewBox="0 16 720 280" role="group" aria-label="World map. Tap India or the US, or anywhere else for world news."></svg>
+  <div class="choices" id="regions"></div>
+</dialog>
 
 <!-- config -->
 <script>
 // Set only on the published GitHub site, where there is no app to call.
 const STATIC = window.STATIC;
 const CATEGORIES = [['tech', 'Tech & AI'], ['funding', 'Funding'], ['macro', 'Macro']];
-const REGIONS = [['all', 'All'], ['IN', 'India'], ['US', 'US']];
+const REGIONS = [['all', 'World'], ['IN', 'India'], ['US', 'US']];
+const NAMES = { IN: 'India', US: 'US', WORLD: 'World' };
 const $ = (id) => document.getElementById(id);
 
 function saved(key, options, fallback) {
@@ -60,6 +134,8 @@ let category = saved('category', CATEGORIES, 'tech');
 let region = saved('region', REGIONS, 'all');
 let news = null;
 let note = '';
+let openLink = ''; // the card that stays expanded after a tap
+let pointer = 'mouse';
 
 function ago(iso) {
   const minutes = Math.max(0, Math.round((Date.now() - Date.parse(iso)) / 60000));
@@ -81,14 +157,77 @@ function buttons(container, options, current, pick) {
   container.replaceChildren(...options.map(([id, label]) => {
     const button = el('button', '', label);
     button.setAttribute('aria-pressed', String(id === current));
-    button.onclick = () => { pick(id); render(); window.scrollTo(0, 0); };
+    button.onclick = () => pick(id);
     return button;
   }));
 }
 
+function pickCategory(id) {
+  localStorage.setItem('category', category = id);
+  render();
+  window.scrollTo(0, 0);
+}
+
+function pickRegion(id) {
+  localStorage.setItem('region', region = id);
+  $('sheet').close();
+  render();
+  window.scrollTo(0, 0);
+}
+
+// The feed's picture, or a coloured tile with the source's initial.
+function thumbnail(story) {
+  const tile = () => el('span', 'thumb', story.source.replace(/^https?:\/\/(www\.)?/, '').charAt(0).toUpperCase());
+  if (!/^https:\/\//i.test(story.image || '')) return tile();
+  const img = el('img', 'thumb');
+  img.alt = '';
+  img.loading = 'lazy';
+  img.referrerPolicy = 'no-referrer';
+  img.onerror = () => img.replaceWith(tile());
+  img.src = story.image;
+  return img;
+}
+
+function toCard(story) {
+  const card = el('a', story.link === openLink ? 'card open' : 'card');
+  card.href = story.link;
+  card.target = '_blank';
+  card.rel = 'noopener noreferrer';
+
+  const head = el('div', 'head');
+  head.append(thumbnail(story), el('div', 'title', story.title));
+
+  const inner = el('div', '');
+  const ai = story.ai;
+  const deal = ai && story.category === 'funding' ? [ai.company, ai.amount, ai.stage, ai.investors].filter(Boolean).join(' · ') : '';
+  if (deal) inner.append(el('div', 'deal', `AI: ${deal}`));
+  const preview = ai?.summary ? `AI: ${ai.summary}` : story.summary;
+  if (preview) inner.append(el('div', 'preview', preview));
+  const source = el('div', 'source');
+  source.append(el('span', '', `${story.source} · ${NAMES[story.region] || story.region} · ${ago(story.date)}`), el('b', '', 'Read ↗'));
+  inner.append(source);
+  const more = el('div', 'more');
+  more.append(inner);
+  card.append(head, more);
+
+  card.addEventListener('pointerdown', (event) => { pointer = event.pointerType; });
+  card.addEventListener('click', (event) => {
+    // Mouse clicks and the Enter key open the story. A finger tap expands it first.
+    if (event.detail === 0 || pointer === 'mouse' || card.classList.contains('open')) return;
+    event.preventDefault();
+    document.querySelectorAll('.card.open').forEach((other) => other.classList.remove('open'));
+    card.classList.add('open');
+    openLink = story.link;
+  });
+  return card;
+}
+
 function render() {
-  buttons($('categories'), CATEGORIES, category, (id) => localStorage.setItem('category', category = id));
-  buttons($('regions'), REGIONS, region, (id) => localStorage.setItem('region', region = id));
+  buttons($('categories'), CATEGORIES, category, pickCategory);
+  buttons($('regions'), REGIONS, region, pickRegion);
+  $('where').textContent = REGIONS.find(([id]) => id === region)[1];
+  $('map').classList.toggle('picked', region !== 'all');
+  document.querySelectorAll('#map .country').forEach((c) => c.classList.toggle('selected', c.dataset.region === region));
   if (!news) return;
 
   const status = [news.updatedAt ? `Updated ${ago(news.updatedAt)}` : 'Not updated yet'];
@@ -98,22 +237,57 @@ function render() {
   $('status').textContent = status.join(' · ');
 
   const stories = news.stories.filter((s) => !s.hidden && s.category === category && (region === 'all' || s.region === region));
-  $('list').replaceChildren(...(stories.length ? stories.map((story) => {
-    const card = el('a', 'card');
-    card.href = story.link;
-    card.target = '_blank';
-    card.rel = 'noopener noreferrer';
-    card.append(
-      el('div', 'meta', `${story.region === 'IN' ? 'India' : 'US'} · ${story.source} · ${ago(story.date)}`),
-      el('div', 'title', story.title),
-    );
-    const ai = story.ai;
-    const deal = ai && story.category === 'funding' ? [ai.company, ai.amount, ai.stage, ai.investors].filter(Boolean).join(' · ') : '';
-    if (deal) card.append(el('div', 'deal', `AI: ${deal}`));
-    if (ai?.summary) card.append(el('div', 'summary', `AI: ${ai.summary}`));
-    else if (story.summary) card.append(el('div', 'summary', story.summary));
-    return card;
-  }) : [el('div', 'empty', 'No stories here yet.')]));
+  $('list').replaceChildren(...(stories.length ? stories.map(toCard) : [el('div', 'empty', 'No stories here yet.')]));
+}
+
+/* ---------- Map ---------- */
+// Simplified shapes as longitude,latitude pairs. Decorative, not exact borders.
+const LAND = [
+  '-168,66 -156,71 -125,70 -95,72 -80,73 -62,60 -56,52 -65,45 -75,35 -81,25 -90,29 -97,26 -97,21 -87,21 -83,9 -78,8 -85,11 -105,20 -115,30 -124,40 -125,49 -135,57 -152,59 -165,55 -158,59',
+  '-55,60 -42,60 -20,70 -18,81 -40,83 -68,77 -55,70',
+  '-78,8 -60,10 -50,0 -35,-6 -40,-22 -55,-35 -65,-42 -68,-55 -75,-50 -71,-30 -70,-18 -81,-5',
+  '-17,15 -10,30 -6,36 10,37 32,31 43,12 51,12 40,-4 40,-15 33,-29 20,-35 12,-18 9,4 -8,5',
+  '-10,37 -9,43 -2,44 -5,48 8,54 5,59 15,69 30,71 70,73 110,77 140,73 180,69 180,64 160,60 156,51 142,54 140,48 129,35 122,40 122,30 108,18 105,9 100,13 103,1 98,8 97,17 88,22 77,8 72,20 67,25 57,25 58,22 52,13 43,13 35,28 36,36 27,37 23,40 19,40 13,45 16,38 8,44 3,43',
+  '114,-22 122,-18 131,-12 142,-11 146,-19 153,-28 150,-37 141,-38 131,-32 115,-34',
+  '-5,50 1,51 -2,56 -5,58 -6,54', '130,31 141,36 142,45 135,35', '44,-25 50,-15 47,-13 43,-17', '95,5 106,-6 120,-9 117,0 109,1',
+];
+const US = [
+  '-124.7,48.4 -95,49 -89,48 -82,45 -83,42 -79,43 -75,45 -67,47 -67,45 -70,42 -74,40 -76,35 -81,31 -80,25 -82,28 -84,30 -90,29 -97,26 -101,30 -106,32 -111,31 -117,32.5 -122,37 -124,40',
+  '-168,66 -156,71 -141,70 -141,60 -152,59 -165,55 -158,59',
+];
+// Follows India's official outline, including all of Jammu & Kashmir and Ladakh.
+const INDIA = [
+  '68.2,23.7 71,24.5 70,28 73.9,29.9 75,32.5 74,34 73,36 75,37 78,35.5 80.3,35.5 79,32.5 78.7,31.5 81,30.2 80,28.8 84,27.3 88,26.5 88.1,27.9 88.9,27.3 89,26.7 92,26.8 92,27.8 94,29.3 97,28.2 95,26.5 94,24 92.5,22 91.5,23 92,25 89.8,25.3 88.5,26.3 88,25 89,22 87,21.5 82,17 80,15.5 80.2,13 79.8,10.3 77.5,8 76,10 74,14.5 73,19 72.5,21 70,20.8 68.8,22.2',
+];
+
+function drawMap() {
+  const svg = $('map');
+  const node = (tag) => document.createElementNS('http://www.w3.org/2000/svg', tag);
+  const shape = (points, className, area) => {
+    const polygon = node('polygon');
+    polygon.setAttribute('points', points.split(' ').map((pair) => {
+      const [lon, lat] = pair.split(',').map(Number);
+      return `${(lon + 180) * 2},${(90 - lat) * 2}`;
+    }).join(' '));
+    polygon.setAttribute('class', className);
+    if (area) polygon.dataset.region = area;
+    svg.append(polygon);
+  };
+  const label = (words, x, y) => {
+    const text = node('text');
+    text.setAttribute('x', x);
+    text.setAttribute('y', y);
+    text.setAttribute('text-anchor', 'middle');
+    text.textContent = words;
+    svg.append(text);
+  };
+  LAND.forEach((p) => shape(p, 'land'));
+  US.forEach((p) => shape(p, 'country us', 'US'));
+  INDIA.forEach((p) => shape(p, 'country in', 'IN'));
+  label('US', 168, 158);
+  label('India', 518, 196);
+  // India or the US filters to that country; anywhere else on the map shows the world.
+  svg.addEventListener('click', (event) => pickRegion(event.target.dataset.region || 'all'));
 }
 
 async function load(url, options) {
@@ -148,10 +322,15 @@ if (STATIC?.repo) {
   $('run').href = `https://github.com/${STATIC.repo}/actions/workflows/news.yml`;
   $('run').hidden = false;
 }
+$('globe').onclick = () => $('sheet').showModal();
+$('close').onclick = () => $('sheet').close();
+// A tap on the dimmed area around the map closes it.
+$('sheet').addEventListener('click', (event) => { if (event.target === $('sheet')) $('sheet').close(); });
 $('refresh').onclick = () => update(true);
 // Pick up the hourly refresh while the page stays open, and when you return to it.
 setInterval(() => update(false), 5 * 60 * 1000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) update(false); });
+drawMap();
 render();
 update(false);
 </script>

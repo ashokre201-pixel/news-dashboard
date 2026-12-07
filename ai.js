@@ -80,13 +80,14 @@ async function label(batch, apiKey, model) {
 }
 
 // Apply saved labels and hide stories the AI rejected or that repeat a deal.
+// Stories about other countries are shown only in the World view.
 function apply(stories) {
   const deals = new Set();
   for (const story of stories) {
     if (!story.ai) continue;
     story.category = story.ai.category;
-    story.hidden = !story.ai.keep || story.ai.region === 'OTHER';
-    if (story.ai.region !== 'OTHER') story.region = story.ai.region;
+    story.hidden = !story.ai.keep;
+    story.region = story.ai.region === 'OTHER' ? 'WORLD' : story.ai.region;
     if (!story.hidden && story.category === 'funding' && story.ai.company) {
       const key = story.ai.company.toLowerCase().replace(/[^a-z0-9]/g, '');
       if (deals.has(key)) story.hidden = true;

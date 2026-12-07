@@ -50,11 +50,28 @@ function linkOf(block) {
   return atom ? decodeEntities(atom[1]) : '';
 }
 
+// The picture the publisher put in the feed, if any. Article pages are never opened.
+function imageOf(block) {
+  const body = decodeEntities(block.replace(/<!\[CDATA\[|\]\]>/g, ''));
+  const tags = [
+    ...(body.match(/<media:(content|thumbnail)\b[^>]*>/gi) ?? []),
+    ...(body.match(/<enclosure\b[^>]*>/gi) ?? []),
+    ...(body.match(/<img\b[^>]*>/gi) ?? []),
+  ];
+  for (const found of tags) {
+    if (/type=["'](?!image)/i.test(found) || /\b(width|height)=["']1["']/i.test(found)) continue; // video, audio, tracking pixel
+    const url = found.match(/\b(?:url|src)=["']([^"']+)["']/i)?.[1];
+    if (url && /^https:\/\//i.test(url) && !/gravatar|feedburner|pixel|\.(mp3|mp4)\b/i.test(url)) return url;
+  }
+  return '';
+}
+
 export function parseFeed(xml) {
   const blocks = xml.match(/<(item|entry)[\s>][\s\S]*?<\/\1>/g) ?? [];
   return blocks.map((block) => ({
     title: clean(tag(block, 'title')),
     link: linkOf(block),
+    image: imageOf(block),
     summary: clean(tag(block, 'description') || tag(block, 'summary')),
     publisher: clean(tag(block, 'source')),
     date: Date.parse(clean(tag(block, 'pubDate') || tag(block, 'published') || tag(block, 'updated') || tag(block, 'dc:date'))),
@@ -87,6 +104,7 @@ function toStory(item, feed) {
   return {
     title,
     link: item.link,
+    image: item.image,
     summary,
     source: isGoogle && item.publisher ? item.publisher : feed.name,
     feed: `${feed.name} ${feed.region}`,
