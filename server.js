@@ -51,6 +51,11 @@ createServer(async (req, res) => {
       if (!news.updatedAt) await refresh();
       return sendJson(res, news);
     }
+    if (req.method === 'GET' && path === '/api/deals') {
+      // Saved deals are collected on GitHub; locally this is empty unless the file is copied here.
+      const saved = await readFile(new URL('./history/deals.json', import.meta.url), 'utf8').catch(() => '[]');
+      return send(res, 200, 'application/json; charset=utf-8', saved);
+    }
     if (req.method === 'POST' && path === '/api/refresh') {
       const skipped = !running && Date.now() - lastRun < COOLDOWN;
       if (!skipped) await refresh();

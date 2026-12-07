@@ -50,6 +50,7 @@ if (!html.includes(marker)) throw new Error('Config marker missing from public/i
 await mkdir(site, { recursive: true });
 await writeFile(new URL('index.html', site), html.replace(marker, () => `<script>window.STATIC = ${config};</script>`));
 await writeFile(new URL('news.json', site), JSON.stringify(news));
+await writeFile(new URL('deals.json', site), JSON.stringify(list));
 
 const labelled = news.stories.filter((s) => s.ai).length;
 console.log(`${news.stories.length} stories, ${news.failed.length} feeds failed, AI ${news.aiOn ? `labelled ${labelled}` : 'off (no key)'}`);

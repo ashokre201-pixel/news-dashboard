@@ -104,6 +104,19 @@ deviceDark.addEventListener('change', applyTheme);
   .text { min-width: 0; }
   .tag { font-size: 11px; font-weight: 600; color: var(--accent); margin-top: 6px; }
   #sentinel { height: 1px; }
+  .switch, .chips { display: flex; gap: 6px; margin-bottom: 10px; }
+  .switch button, .chips button { flex: 1; font-size: 13px; padding-left: 6px; padding-right: 6px; white-space: nowrap; }
+  .period { display: flex; align-items: center; justify-content: space-between; margin: 4px 0 8px; font-weight: 600; }
+  .period button { width: 40px; padding: 0; }
+  .summary { margin: 0 4px 10px; font-size: 13px; color: var(--muted); }
+  .sector { display: block; width: 100%; text-align: left; border-radius: 16px; padding: 10px 14px; margin-bottom: 8px; font-weight: 500; }
+  .sector[aria-expanded="true"] { border-color: var(--accent); }
+  .sector .row { display: flex; justify-content: space-between; gap: 8px; }
+  .bar { display: block; height: 8px; margin-top: 6px; border-radius: 4px; background: var(--grad); }
+  .sector small { display: block; margin-top: 4px; color: var(--muted); font-size: 12px; font-weight: 400; }
+  .item { display: block; margin: 0 0 8px 14px; padding: 8px 12px; border-left: 3px solid var(--accent); background: var(--card); border-radius: 0 12px 12px 0; color: inherit; text-decoration: none; font-size: 14px; overflow-wrap: anywhere; }
+  .item small { display: block; color: var(--muted); font-size: 12px; }
+  .note { margin: 16px 4px 0; font-size: 12px; color: var(--muted); }
   .empty { color: var(--muted); text-align: center; padding: 40px 0; }
   .hint { text-align: center; color: var(--muted); font-size: 12px; margin: 0 0 10px; }
   @media (hover: hover) { .hint { display: none; } }
@@ -182,6 +195,12 @@ let openLink = ''; // the card that stays expanded after a tap
 let pointer = 'mouse';
 let shown = PAGE; // how many stories are listed under the top ones
 let rest = [];
+let view = 'news'; // 'news' or 'trends', within Funding & M&A
+let deals = null;
+const trend = { period: 'month', back: 0, type: 'all', sector: '' };
+const PERIODS = [['month', 'Month'], ['quarter', 'Quarter'], ['year', 'Year']];
+const TYPES = [['all', 'All'], ['round', 'VC rounds'], ['ma', 'M&A'], ['fund', 'New funds']];
+const TYPE_NAMES = { round: 'Round', ma: 'M&A', fund: 'New fund' };
 
 function ago(iso) {
   const minutes = Math.max(0, Math.round((Date.now() - Date.parse(iso)) / 60000));
@@ -349,6 +368,8 @@ function render() {
   $('where').textContent = REGIONS.find(([id]) => id === region)[1];
   $('map').classList.toggle('picked', region !== 'all');
   document.querySelectorAll('#map .country').forEach((c) => c.classList.toggle('selected', c.dataset.region === region));
+  const trends = category === 'funding' && view === 'trends';
+  document.querySelector('.hint').hidden = trends;
   if (!news) return;
 
   const status = [news.updatedAt ? `Updated ${ago(news.updatedAt)}` : 'Not updated yet'];
@@ -357,18 +378,157 @@ function render() {
   if (note) status.push(note);
   $('status').textContent = status.join(' · ');
 
+  if (trends) {
+    rest = [];
+    $('list').replaceChildren(viewSwitch(), ...trendsView());
+    return;
+  }
+
   const stories = inWindow(news.stories.filter((s) => !s.hidden && (region === 'all' || s.region === region)))
     .filter((s) => category === 'all' || s.category === category);
   if (!stories.length) {
     rest = [];
     $('list').replaceChildren(el('div', 'empty', 'No stories here yet.'));
+    if (category === 'funding') $('list').prepend(viewSwitch());
     return;
   }
   // Established sources first; others reach the top only if there are not enough.
   const top = [...stories].sort((a, b) => (a.known === false) - (b.known === false) || rank(b) - rank(a)).slice(0, TOP);
   rest = stories.filter((s) => !top.includes(s)); // newest first
   $('list').replaceChildren(el('h2', 'section', 'Top stories'), ...top.map((s) => toCard(s, true)));
+  if (category === 'funding') $('list').prepend(viewSwitch());
   if (rest.length) $('list').append(el('h2', 'section', 'More stories'), ...rest.slice(0, shown).map((s) => toCard(s)));
+}
+
+/* ---------- Trends ---------- */
+function choices(className, options, current, pick) {
+  const row = el('div', className);
+  buttons(row, options, current, pick);
+  return row;
+}
+
+const viewSwitch = () =>
+  choices('switch', [['news', 'News'], ['trends', 'Trends']], view, (id) => {
+    view = id;
+    render();
+    window.scrollTo(0, 0);
+    if (id === 'trends') loadDeals();
+  });
+
+async function loadDeals() {
+  try {
+    const response = await fetch(STATIC ? `deals.json?t=${Date.now()}` : '/api/deals');
+    if (!response.ok) throw new Error(response.status);
+    deals = await response.json();
+  } catch {
+    deals ??= 'unavailable';
+  }
+  render();
+}
+
+// The calendar month, quarter or year, "back" steps before the current one.
+function periodRange() {
+  const now = new Date();
+  const size = { month: 1, quarter: 3, year: 12 }[trend.period];
+  const first = Math.floor(now.getMonth() / size) * size - trend.back * size;
+  const start = new Date(now.getFullYear(), first, 1);
+  const end = new Date(now.getFullYear(), first + size, 1);
+  const month = (d) => d.toLocaleString('en-US', { month: 'short' });
+  const label =
+    trend.period === 'month' ? start.toLocaleString('en-US', { month: 'long', year: 'numeric' })
+    : trend.period === 'quarter' ? `${month(start)}–${month(new Date(end - 1))} ${start.getFullYear()}`
+    : String(start.getFullYear());
+  return { start, end, label };
+}
+
+// Dollars and rupees are totalled separately, so no exchange rate is assumed.
+function totals(list) {
+  const sum = (currency) => list.filter((d) => d.currency === currency).reduce((total, d) => total + d.value, 0);
+  const parts = [];
+  const usd = sum('USD');
+  const inr = sum('INR');
+  if (usd) parts.push(usd >= 1e9 ? `$${+(usd / 1e9).toFixed(1)}B` : `$${+(usd / 1e6).toFixed(1)}M`);
+  if (inr) parts.push(`₹${Math.round(inr / 1e7).toLocaleString('en-US')} Cr`);
+  const other = list.filter((d) => d.value && !['USD', 'INR'].includes(d.currency)).length;
+  if (other) parts.push(`${other} in other currencies`);
+  const undisclosed = list.filter((d) => !d.value).length;
+  if (undisclosed) parts.push(`${undisclosed} undisclosed`);
+  return parts.join(' · ');
+}
+
+const plural = (n) => `${n} ${n === 1 ? 'deal' : 'deals'}`;
+
+function trendsView() {
+  if (deals === null) return [el('div', 'empty', 'Loading deals…')];
+  if (deals === 'unavailable') return [el('div', 'empty', 'Cannot load the deal list yet.')];
+
+  const { start, end, label } = periodRange();
+  const dayOf = (d) => new Date(`${d.date}T12:00:00`);
+  const first = deals.reduce((min, d) => (d.date < min ? d.date : min), '9999');
+  const picked = deals.filter(
+    (d) => dayOf(d) >= start && dayOf(d) < end && (region === 'all' || d.region === region) && (trend.type === 'all' || d.type === trend.type),
+  );
+
+  const step = (words, text, change, off) => {
+    const button = el('button', '', text);
+    button.setAttribute('aria-label', words);
+    button.disabled = off;
+    button.onclick = () => { trend.back += change; trend.sector = ''; render(); };
+    return button;
+  };
+  const nav = el('div', 'period');
+  const noOlder = !deals.length || new Date(`${first}T12:00:00`) >= start;
+  nav.append(step('Earlier period', '‹', 1, noOlder), el('span', '', label), step('Later period', '›', -1, trend.back === 0));
+
+  const out = [
+    choices('chips', PERIODS, trend.period, (id) => { Object.assign(trend, { period: id, back: 0, sector: '' }); render(); }),
+    choices('chips', TYPES, trend.type, (id) => { Object.assign(trend, { type: id, sector: '' }); render(); }),
+    nav,
+  ];
+
+  const groups = new Map();
+  for (const d of picked) groups.set(d.sector, [...(groups.get(d.sector) || []), d]);
+  // Most deals first, with "Other" always last.
+  const sorted = [...groups].sort((a, b) => (a[0] === 'Other') - (b[0] === 'Other') || b[1].length - a[1].length);
+  const most = Math.max(...sorted.map(([, list]) => list.length), 1);
+  const place = REGIONS.find(([id]) => id === region)[1];
+  // Adding rounds to acquisition prices and fund sizes would mean nothing, so totals need one type.
+  const showMoney = trend.type !== 'all';
+  out.push(el('p', 'summary', `${plural(picked.length)} · ${place}${showMoney && picked.length ? ` · ${totals(picked)}` : ''}`));
+  if (!picked.length) out.push(el('div', 'empty', 'No saved deals for this choice.'));
+
+  for (const [sector, list] of sorted) {
+    const open = trend.sector === sector;
+    const button = el('button', 'sector');
+    button.setAttribute('aria-expanded', String(open));
+    const row = el('span', 'row');
+    row.append(el('span', '', sector), el('span', '', plural(list.length)));
+    const bar = el('span', 'bar');
+    bar.style.width = `${Math.max(4, (list.length / most) * 100)}%`;
+    button.append(row, bar);
+    if (showMoney) button.append(el('small', '', totals(list)));
+    button.onclick = () => { trend.sector = open ? '' : sector; render(); };
+    out.push(button);
+    if (!open) continue;
+    for (const d of list) {
+      const item = el('a', 'item');
+      if (/^https?:\/\//i.test(d.link)) item.href = d.link;
+      item.target = '_blank';
+      item.rel = 'noopener noreferrer';
+      item.append(
+        el('b', '', `${d.company} · ${d.amount || 'undisclosed'}`),
+        el('small', '', [TYPE_NAMES[d.type], d.stage !== TYPE_NAMES[d.type] && d.stage, d.investors].filter(Boolean).join(' · ')),
+        el('small', '', `${dayOf(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })} · ${d.source}${d.known ? '' : ' (lesser-known source)'}`),
+      );
+      out.push(item);
+    }
+  }
+
+  if (deals.length) {
+    const since = new Date(`${first}T12:00:00`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+    out.push(el('p', 'note', `Earliest saved deal: ${since}. Counts only deals your news sources reported, labelled by AI. Not a full market record; check a deal before relying on it.`));
+  }
+  return out;
 }
 
 // Adds the next batch as the bottom of the list comes into view.
@@ -474,7 +634,7 @@ $('globe').onclick = () => $('sheet').showModal();
 $('close').onclick = () => $('sheet').close();
 // A tap on the dimmed area around the map closes it.
 $('sheet').addEventListener('click', (event) => { if (event.target === $('sheet')) $('sheet').close(); });
-$('refresh').onclick = () => update(true);
+$('refresh').onclick = () => { update(true); if (view === 'trends') loadDeals(); };
 // Pick up the hourly refresh while the page stays open, and when you return to it.
 setInterval(() => update(false), 5 * 60 * 1000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) { applyTheme(); update(false); } });
