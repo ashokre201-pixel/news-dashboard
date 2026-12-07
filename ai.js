@@ -19,7 +19,18 @@ For every story return:
 - region: "IN" if mainly about India, "US" if mainly about the United States or global news that matters to both, "OTHER" if mainly about another country
 - summary: one plain sentence under 25 words, or "" if the excerpt adds nothing to the headline
 - importance: 1 to 10 for this investor. 9-10: very large enterprise or AI rounds and acquisitions, major AI platform moves, rate or policy decisions in the US or India. 6-8: Seed to Series B rounds in enterprise software, AI or deeptech in the US or India. 4-5: other relevant company news. 1-3: minor or routine items. Score other countries lower
-- company, amount, stage, investors: for funding stories only. Amount like "$8M" or "Rs 105 Cr".`;
+- company, amount, stage, investors: for funding stories only. Amount like "$8M" or "Rs 105 Cr".
+When keep is false, return "" for summary, company, amount, stage and investors.`;
+
+// Obvious consumer gadget, crypto price and listicle headlines are hidden without
+// asking the AI, which saves paying for them. Kept narrow: when unsure, the AI decides.
+const JUNK = [
+  /\b(iphone \d+|galaxy [szam]\d+|oneplus|oppo|vivo|redmi|realme|poco|iqoo|smartphones?|smartwatch|earbuds)\b.*\b(launch(es|ed)?|price[ds]?|leaks?|leaked|specs|specifications|review|teased?)\b/i,
+  /\b(bitcoin|ethereum|dogecoin|solana|xrp|crypto)\b.*\b(price[ds]?|hovers?|slumps?|surges?|falls?|drops?|rall(y|ies)|plunges?|jumps?)\b/i,
+  /^(the )?(top )?\d+ (best|things|ways|reasons|tips|gadgets|apps)\b/i,
+  /\b\d+% off\b|\bbest .{0,30}\bdeals\b/i,
+];
+export const isJunk = (story) => story.category === 'tech' && JUNK.some((pattern) => pattern.test(story.title));
 
 const text = { type: 'string' };
 const FIELDS = {
@@ -107,6 +118,7 @@ function apply(stories) {
 
 // Returns an error message, or '' if everything went through.
 export async function enrich(stories, previous, { apiKey, model = DEFAULT_MODEL }) {
+  const junk = new Set(stories.filter(isJunk)); // checked before saved labels change categories
   const saved = new Map(previous.filter((s) => s.ai).map((s) => [s.link, s.ai]));
   for (const story of stories) if (saved.has(story.link)) story.ai = saved.get(story.link);
 
@@ -114,7 +126,7 @@ export async function enrich(stories, previous, { apiKey, model = DEFAULT_MODEL 
   if (apiKey) {
     // New stories first, then ones judged under older instructions.
     const outdated = stories.filter((s) => s.ai && s.ai.v !== VERSION);
-    const pending = [...stories.filter((s) => !s.ai), ...outdated].slice(0, MAX_PER_RUN);
+    const pending = [...stories.filter((s) => !s.ai), ...outdated].filter((s) => !junk.has(s)).slice(0, MAX_PER_RUN);
     for (let i = 0; i < pending.length; i += BATCH) {
       try {
         await label(pending.slice(i, i + BATCH), apiKey, model);
@@ -126,5 +138,6 @@ export async function enrich(stories, previous, { apiKey, model = DEFAULT_MODEL 
     }
   }
   apply(stories);
+  for (const story of junk) story.hidden = true;
   return error;
 }
