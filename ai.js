@@ -106,7 +106,8 @@ async function label(batch, apiKey, model) {
 // Stories about other countries are shown only in the World view.
 function apply(stories) {
   const deals = new Set();
-  for (const story of stories) {
+  // Established outlets first, so their copy of a deal is the one that stays.
+  for (const story of [...stories].sort((a, b) => Number(b.known === true) - Number(a.known === true))) {
     if (!story.ai) continue;
     // Older labels predate M&A counting as a deal, so the headline decides for those.
     story.category = story.ai.v !== VERSION && story.ai.category === 'tech' && isDeal(story.title) ? 'funding' : story.ai.category;

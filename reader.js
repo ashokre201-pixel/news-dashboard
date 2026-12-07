@@ -100,6 +100,11 @@ export function parseFeed(xml) {
   }));
 }
 
+// Established outlets, official bodies and press-release wires. Edit to taste.
+// Anything else is still listed, but is kept out of the top stories.
+const KNOWN = /^(the )?(reuters|techcrunch( ai| venture)?|financial times|ft\.com|bloomberg(\.com)?|economic times|et (tech|economy|retail|cfo|cio|telecom|enterprise ai)|vccircle|tech\.eu|digitimes|(live)?mint( tech| economy)?|inc42( media)?|entrackr|yourstory(\.com)?|crunchbase( news)?|pitchbook|information|axios(\.com)?|verge|cnbc( economy| tv18)?|federal reserve|rbi|wall street journal|wsj|new york times|forbes( india)?|fortune( india)?|business standard|businessline|hindu( businessline)?|moneycontrol(\.com)?|ndtv profit|venturebeat|siliconangle|tech in asia|pr newswire|business ?wire|globenewswire)\b/i;
+export const isKnown = (source) => KNOWN.test(source.trim());
+
 const keyOf = (feed) => [feed.name, feed.region, feed.topic].filter(Boolean).join(' ');
 
 function toStory(item, feed) {
@@ -131,6 +136,7 @@ function toStory(item, feed) {
     image: item.image,
     summary,
     source: isGoogle && item.publisher ? item.publisher : feed.name,
+    known: isKnown(isGoogle && item.publisher ? item.publisher : feed.name),
     feed: keyOf(feed),
     region,
     category,
@@ -210,7 +216,7 @@ export async function collectNews(previous = []) {
 
   // Publishers' own feeds go first so their link wins over the Google News copy.
   const isGoogle = (s) => s.feed.startsWith('Google News');
-  stories.sort((a, b) => isGoogle(a) - isGoogle(b) || b.date.localeCompare(a.date));
+  stories.sort((a, b) => b.known - a.known || isGoogle(a) - isGoogle(b) || b.date.localeCompare(a.date));
   const unique = dedupe(stories).sort((a, b) => b.date.localeCompare(a.date));
 
   const counts = {};

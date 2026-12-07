@@ -4,9 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>News Dashboard</title>
+<meta name="theme-color" content="#ffece4">
+<script>
+// Applied before the page draws, so there is no flash of the wrong colours.
+const deviceDark = matchMedia('(prefers-color-scheme: dark)');
+function applyTheme() {
+  const choice = localStorage.getItem('theme');
+  const dark = choice === 'dark' || (choice !== 'light' && deviceDark.matches);
+  document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+  document.querySelector('meta[name="theme-color"]').content = dark ? '#28141f' : '#ffece4';
+}
+applyTheme();
+deviceDark.addEventListener('change', applyTheme);
+</script>
 <style>
   :root {
-    color-scheme: light dark;
+    color-scheme: light;
     --bg: linear-gradient(160deg, #ffe0c7 0%, #fbdcea 45%, #ded5ff 100%);
     --bar: rgba(255, 236, 228, .82);
     --card: rgba(255, 255, 255, .78);
@@ -15,16 +28,15 @@
     --grad: linear-gradient(120deg, #c2410c, #7c3aed);
     --sea: #efe9ff; --land: #c9bfdf; --shadow: 0 6px 20px rgba(86, 40, 130, .12);
   }
-  @media (prefers-color-scheme: dark) {
-    .tile.thumb { background: linear-gradient(135deg, #5b2a14, #4c1d4f 50%, #31246b); color: #fbeeff; }
-    :root {
-      --bg: linear-gradient(160deg, #33180f 0%, #25122f 48%, #140f35 100%);
-      --bar: rgba(40, 20, 35, .82);
-      --card: rgba(255, 255, 255, .08);
-      --text: #f8f3ff; --muted: #cdc0e4; --line: rgba(216, 190, 255, .16);
-      --accent: #c4a5ff; --deal: #fdba74;
-      --sea: #1b1438; --land: #4a3f68; --shadow: 0 6px 20px rgba(0, 0, 0, .35);
-    }
+  :root[data-theme="dark"] .tile.thumb { background: linear-gradient(135deg, #5b2a14, #4c1d4f 50%, #31246b); color: #fbeeff; }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: linear-gradient(160deg, #33180f 0%, #25122f 48%, #140f35 100%);
+    --bar: rgba(40, 20, 35, .82);
+    --card: rgba(255, 255, 255, .08);
+    --text: #f8f3ff; --muted: #cdc0e4; --line: rgba(216, 190, 255, .16);
+    --accent: #c4a5ff; --deal: #fdba74;
+    --sea: #1b1438; --land: #4a3f68; --shadow: 0 6px 20px rgba(0, 0, 0, .35);
   }
   * { box-sizing: border-box; }
   body { margin: 0; color: var(--text); font: 16px/1.4 ui-rounded, -apple-system, "Segoe UI", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
@@ -41,7 +53,8 @@
   #globe { display: flex; align-items: center; gap: 6px; }
   #globe svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; }
   #refresh { width: 40px; padding: 0; font-size: 18px; }
-  .info { display: flex; flex-wrap: wrap; gap: 4px 12px; color: var(--muted); font-size: 12px; margin: 4px 0 10px; }
+  .info { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 12px; color: var(--muted); font-size: 12px; margin: 4px 0 10px; }
+  #theme { margin-left: auto; min-height: 28px; padding: 2px 10px; font-size: 12px; }
   .tabs { display: flex; gap: 6px; }
   .tabs button { flex: 1 1 auto; white-space: nowrap; padding-left: 6px; padding-right: 6px; font-size: 13px; }
   /* pan-y leaves up and down scrolling to the browser and sideways swipes to us. */
@@ -124,6 +137,7 @@
     </div>
     <div class="info">
       <span id="status" role="status">Loading…</span>
+      <button id="theme" title="Change colour theme"></button>
     </div>
     <div class="tabs" id="categories"></div>
   </div>
@@ -350,7 +364,8 @@ function render() {
     $('list').replaceChildren(el('div', 'empty', 'No stories here yet.'));
     return;
   }
-  const top = [...stories].sort((a, b) => rank(b) - rank(a)).slice(0, TOP);
+  // Established sources first; others reach the top only if there are not enough.
+  const top = [...stories].sort((a, b) => (a.known === false) - (b.known === false) || rank(b) - rank(a)).slice(0, TOP);
   rest = stories.filter((s) => !top.includes(s)); // newest first
   $('list').replaceChildren(el('h2', 'section', 'Top stories'), ...top.map((s) => toCard(s, true)));
   if (rest.length) $('list').append(el('h2', 'section', 'More stories'), ...rest.slice(0, shown).map((s) => toCard(s)));
@@ -441,6 +456,20 @@ async function update(manual) {
   render();
 }
 
+// Auto follows the phone's setting; Light and Dark override it.
+const THEMES = { auto: '◐ Auto', light: '☀ Light', dark: '☾ Dark' };
+const themeChoice = () => (localStorage.getItem('theme') in THEMES ? localStorage.getItem('theme') : 'auto');
+const showTheme = () => {
+  $('theme').textContent = THEMES[themeChoice()];
+  $('theme').setAttribute('aria-label', `Colour theme: ${themeChoice()}. Tap to change.`);
+};
+$('theme').onclick = () => {
+  const order = Object.keys(THEMES);
+  localStorage.setItem('theme', order[(order.indexOf(themeChoice()) + 1) % order.length]);
+  applyTheme();
+  showTheme();
+};
+showTheme();
 $('globe').onclick = () => $('sheet').showModal();
 $('close').onclick = () => $('sheet').close();
 // A tap on the dimmed area around the map closes it.
@@ -448,7 +477,7 @@ $('sheet').addEventListener('click', (event) => { if (event.target === $('sheet'
 $('refresh').onclick = () => update(true);
 // Pick up the hourly refresh while the page stays open, and when you return to it.
 setInterval(() => update(false), 5 * 60 * 1000);
-document.addEventListener('visibilitychange', () => { if (!document.hidden) update(false); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { applyTheme(); update(false); } });
 // Swipe left for the next section, right for the previous one.
 let start = null;
 const main = document.querySelector('main');
