@@ -41,9 +41,8 @@
   #globe svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; }
   #refresh { width: 40px; padding: 0; font-size: 18px; }
   .info { display: flex; flex-wrap: wrap; gap: 4px 12px; color: var(--muted); font-size: 12px; margin: 4px 0 10px; }
-  #run { color: var(--accent); font-weight: 600; }
   .tabs { display: flex; gap: 8px; }
-  .tabs button { flex: 1; white-space: nowrap; }
+  .tabs button { flex: 1; white-space: nowrap; padding-left: 6px; padding-right: 6px; }
   main { padding: 12px 14px calc(env(safe-area-inset-bottom) + 28px); }
 
   .card { display: block; background: var(--card); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow); padding: 10px; margin-bottom: 10px; color: inherit; text-decoration: none; overflow-wrap: anywhere; -webkit-tap-highlight-color: transparent; transition: transform .2s, border-color .2s; }
@@ -65,6 +64,18 @@
     .card:hover .more { grid-template-rows: 1fr; opacity: 1; visibility: visible; }
   }
   @media (prefers-reduced-motion: reduce) { .card, .more { transition: none; } }
+  .section { margin: 4px 4px 10px; font-size: 13px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  #list .card ~ .section { margin-top: 22px; }
+  .card.top { padding: 0; overflow: hidden; margin-bottom: 14px; border-radius: 22px; }
+  .card.top .head { display: block; }
+  .card.top .thumb { display: grid; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 0; font-size: 56px; }
+  .card.top .title { padding: 12px 14px 4px; font-size: 20px; font-weight: 800; letter-spacing: -.01em; }
+  .card.top .tag { padding: 0 14px 12px; }
+  .card.top .more > div > * { margin-left: 14px; margin-right: 14px; }
+  .card.top .source { padding-bottom: 12px; }
+  .text { min-width: 0; }
+  .tag { font-size: 11px; font-weight: 700; color: var(--accent); margin-top: 4px; }
+  #sentinel { height: 1px; }
   .empty { color: var(--muted); text-align: center; padding: 40px 0; }
   .hint { text-align: center; color: var(--muted); font-size: 12px; margin: 0 0 10px; }
   @media (hover: hover) { .hint { display: none; } }
@@ -98,7 +109,6 @@
     </div>
     <div class="info">
       <span id="status" role="status">Loading…</span>
-      <a id="run" target="_blank" rel="noopener noreferrer" hidden>Update now on GitHub ↗</a>
     </div>
     <div class="tabs" id="categories"></div>
   </div>
@@ -106,6 +116,7 @@
 <main><div class="wrap">
   <p class="hint">Tap once to preview, tap again to read</p>
   <div id="list"></div>
+  <div id="sentinel"></div>
 </div></main>
 
 <dialog id="sheet" aria-labelledby="sheet-title">
@@ -121,7 +132,11 @@
 <script>
 // Set only on the published GitHub site, where there is no app to call.
 const STATIC = window.STATIC;
-const CATEGORIES = [['tech', 'Tech & AI'], ['funding', 'Funding'], ['macro', 'Macro']];
+const CATEGORIES = [['all', 'All'], ['tech', 'Tech & AI'], ['funding', 'Funding'], ['macro', 'Macro']];
+const LABELS = Object.fromEntries(CATEGORIES);
+const TOP = 3;
+const PAGE = 10;
+const MIN_FRESH = 5; // below this many, a section reaches further back
 const REGIONS = [['all', 'World'], ['IN', 'India'], ['US', 'US']];
 const NAMES = { IN: 'India', US: 'US', WORLD: 'World' };
 const $ = (id) => document.getElementById(id);
@@ -130,12 +145,14 @@ function saved(key, options, fallback) {
   const value = localStorage.getItem(key);
   return options.some(([id]) => id === value) ? value : fallback;
 }
-let category = saved('category', CATEGORIES, 'tech');
+let category = saved('tab', CATEGORIES, 'all');
 let region = saved('region', REGIONS, 'all');
 let news = null;
 let note = '';
 let openLink = ''; // the card that stays expanded after a tap
 let pointer = 'mouse';
+let shown = PAGE; // how many stories are listed under the top ones
+let rest = [];
 
 function ago(iso) {
   const minutes = Math.max(0, Math.round((Date.now() - Date.parse(iso)) / 60000));
@@ -163,13 +180,15 @@ function buttons(container, options, current, pick) {
 }
 
 function pickCategory(id) {
-  localStorage.setItem('category', category = id);
+  localStorage.setItem('tab', category = id);
+  shown = PAGE;
   render();
   window.scrollTo(0, 0);
 }
 
 function pickRegion(id) {
   localStorage.setItem('region', region = id);
+  shown = PAGE;
   $('sheet').close();
   render();
   window.scrollTo(0, 0);
@@ -188,14 +207,42 @@ function thumbnail(story) {
   return img;
 }
 
-function toCard(story) {
-  const card = el('a', story.link === openLink ? 'card open' : 'card');
+// Uses the AI score where there is one. Older news counts for less; a photo counts a little extra.
+function rank(story) {
+  const hours = (Date.now() - Date.parse(story.date)) / 3600000;
+  return (story.ai?.importance ?? 5) - hours / 12 + (story.image ? 0.5 : 0);
+}
+
+// Last 48 hours (72 on Mondays). A section with too few stories widens to 5 days
+// and shows the date on the older ones. Nothing older than 5 days is shown.
+function inWindow(stories) {
+  const freshHours = new Date().getDay() === 1 ? 72 : 48;
+  const age = (s) => (Date.now() - Date.parse(s.date)) / 3600000;
+  const picked = new Set();
+  for (const [id] of CATEGORIES.slice(1)) {
+    const section = stories.filter((s) => s.category === id && age(s) <= 120);
+    const fresh = section.filter((s) => age(s) <= freshHours);
+    fresh.forEach((s) => picked.add(s));
+    if (fresh.length < MIN_FRESH) section.forEach((s) => picked.add(s));
+  }
+  return stories.filter((s) => picked.has(s)).map((s) => {
+    const when = new Date(s.date);
+    const older = age(s) > freshHours;
+    return { ...s, stamp: older ? `[${when.toLocaleString('en-US', { month: 'short' })}/${when.getDate()}]` : '' };
+  });
+}
+
+function toCard(story, top) {
+  const card = el('a', ['card', top ? 'top' : '', story.link === openLink ? 'open' : ''].join(' ').trim());
   card.href = story.link;
   card.target = '_blank';
   card.rel = 'noopener noreferrer';
 
   const head = el('div', 'head');
-  head.append(thumbnail(story), el('div', 'title', story.title));
+  const words = el('div', 'text');
+  words.append(el('div', 'title', story.stamp ? `${story.title} ${story.stamp}` : story.title));
+  if (category === 'all') words.append(el('div', 'tag', LABELS[story.category]));
+  head.append(thumbnail(story), words);
 
   const inner = el('div', '');
   const ai = story.ai;
@@ -236,8 +283,24 @@ function render() {
   if (note) status.push(note);
   $('status').textContent = status.join(' · ');
 
-  const stories = news.stories.filter((s) => !s.hidden && s.category === category && (region === 'all' || s.region === region));
-  $('list').replaceChildren(...(stories.length ? stories.map(toCard) : [el('div', 'empty', 'No stories here yet.')]));
+  const stories = inWindow(news.stories.filter((s) => !s.hidden && (region === 'all' || s.region === region)))
+    .filter((s) => category === 'all' || s.category === category);
+  if (!stories.length) {
+    rest = [];
+    $('list').replaceChildren(el('div', 'empty', 'No stories here yet.'));
+    return;
+  }
+  const top = [...stories].sort((a, b) => rank(b) - rank(a)).slice(0, TOP);
+  rest = stories.filter((s) => !top.includes(s)); // newest first
+  $('list').replaceChildren(el('h2', 'section', 'Top stories'), ...top.map((s) => toCard(s, true)));
+  if (rest.length) $('list').append(el('h2', 'section', 'More stories'), ...rest.slice(0, shown).map((s) => toCard(s)));
+}
+
+// Adds the next batch as the bottom of the list comes into view.
+function showMore() {
+  if (shown >= rest.length || $('sentinel').getBoundingClientRect().top > window.innerHeight + 300) return;
+  $('list').append(...rest.slice(shown, shown + PAGE).map((s) => toCard(s)));
+  shown += PAGE;
 }
 
 /* ---------- Map ---------- */
@@ -318,10 +381,6 @@ async function update(manual) {
   render();
 }
 
-if (STATIC?.repo) {
-  $('run').href = `https://github.com/${STATIC.repo}/actions/workflows/news.yml`;
-  $('run').hidden = false;
-}
 $('globe').onclick = () => $('sheet').showModal();
 $('close').onclick = () => $('sheet').close();
 // A tap on the dimmed area around the map closes it.
@@ -330,6 +389,7 @@ $('refresh').onclick = () => update(true);
 // Pick up the hourly refresh while the page stays open, and when you return to it.
 setInterval(() => update(false), 5 * 60 * 1000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) update(false); });
+window.addEventListener('scroll', showMore, { passive: true });
 drawMap();
 render();
 update(false);

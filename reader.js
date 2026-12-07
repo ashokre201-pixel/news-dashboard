@@ -1,7 +1,7 @@
 // Downloads the feeds, cleans each story, sorts it into a category and removes duplicates.
 import { FEEDS } from './feeds.js';
 
-const MAX_AGE_DAYS = 7;
+const MAX_AGE_DAYS = 5;
 const MAX_PER_GROUP = 80; // per category + region
 
 // A money word after a "raise" verb, or an explicit round name. "Raises concerns" does not match.
@@ -66,11 +66,24 @@ function imageOf(block) {
   return '';
 }
 
+// Drop tracking parameters from article addresses.
+function untracked(link) {
+  try {
+    const url = new URL(link);
+    const extra = [...url.searchParams.keys()].filter((k) => /^(utm_|fbclid$|gclid$|mc_cid$|mc_eid$)/i.test(k));
+    if (!extra.length) return link;
+    extra.forEach((k) => url.searchParams.delete(k));
+    return url.href;
+  } catch {
+    return link;
+  }
+}
+
 export function parseFeed(xml) {
   const blocks = xml.match(/<(item|entry)[\s>][\s\S]*?<\/\1>/g) ?? [];
   return blocks.map((block) => ({
     title: clean(tag(block, 'title')),
-    link: linkOf(block),
+    link: untracked(linkOf(block)),
     image: imageOf(block),
     summary: clean(tag(block, 'description') || tag(block, 'summary')),
     publisher: clean(tag(block, 'source')),

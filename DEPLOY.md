@@ -51,8 +51,7 @@ menu → Add to Home screen (Android).
 
 - **Hourly:** runs at 17 minutes past each hour. GitHub can be late.
 - **Refresh button:** loads the latest news GitHub has collected.
-- **Update now on GitHub:** opens the page where you tap **Run workflow** to
-  collect fresh news. You need to be signed in. Allow a minute or two.
+- To collect fresh news at once: **Actions → Update news → Run workflow**.
 
 ## AI behaviour and cost
 
