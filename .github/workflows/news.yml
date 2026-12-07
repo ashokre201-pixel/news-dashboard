@@ -8,7 +8,7 @@ on:
     branches: [main]
 
 permissions:
-  contents: read
+  contents: write # to save the deal list on the deals-data branch
   pages: write
   id-token: write
 
@@ -30,6 +30,17 @@ jobs:
           node-version: 24
       - id: pages
         uses: actions/configure-pages@v6
+      - name: Load saved deals
+        run: |
+          mkdir -p history
+          status=0
+          git ls-remote --exit-code --heads origin deals-data > /dev/null || status=$?
+          if [ "$status" = 0 ]; then
+            git fetch --depth=1 origin +refs/heads/deals-data:refs/remotes/origin/deals-data
+            git show refs/remotes/origin/deals-data:deals.json > history/deals.json
+          elif [ "$status" != 2 ]; then
+            exit "$status" # could not check, so do not risk starting an empty list
+          fi
       - run: node build.js
         env:
           SITE_URL: ${{ steps.pages.outputs.base_url }}
@@ -40,3 +51,6 @@ jobs:
           path: site
       - id: deploy
         uses: actions/deploy-pages@v5
+      # Last, so a problem here never stops the site from updating.
+      - name: Save deals
+        run: bash save-deals.sh

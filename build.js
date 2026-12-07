@@ -2,6 +2,7 @@
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { collectNews } from './reader.js';
 import { enrich, DEFAULT_MODEL } from './ai.js';
+import { updateDeals } from './history.js';
 
 const { SITE_URL, OPENROUTER_API_KEY, OPENROUTER_MODEL, GITHUB_REPOSITORY } = process.env;
 const site = new URL('./site/', import.meta.url);
@@ -25,6 +26,20 @@ if (news.allFailed) throw new Error('Every news source failed. Keeping the previ
 
 news.aiError = (await enrich(news.stories, previous.stories, { apiKey: OPENROUTER_API_KEY, model: OPENROUTER_MODEL || DEFAULT_MODEL })) !== '';
 news.aiOn = Boolean(OPENROUTER_API_KEY);
+
+// Add new deals to the running list. It is only missing before the very first save;
+// a damaged file stops the run rather than being overwritten.
+const historyFile = new URL('./history/deals.json', import.meta.url);
+let deals = [];
+try {
+  deals = JSON.parse(await readFile(historyFile, 'utf8'));
+} catch (error) {
+  if (error.code !== 'ENOENT') throw error;
+}
+const { added, total, list } = updateDeals(deals, news.stories);
+await mkdir(new URL('./history/', import.meta.url), { recursive: true });
+await writeFile(historyFile, JSON.stringify(list, null, 1));
+console.log(`Saved deals: ${added} new, ${total} in total`);
 
 // Tell the page it is running as a static site.
 const html = await readFile(new URL('./public/index.html', import.meta.url), 'utf8');

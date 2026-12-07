@@ -7,7 +7,9 @@ const BATCH = 20;
 const MAX_PER_RUN = 80; // caps the cost of one run; any backlog is handled next hour
 
 // Raise this when the instructions change, so saved stories are judged again.
-const VERSION = 3;
+const VERSION = 4;
+export const SECTORS = ['AI & models', 'Enterprise SaaS', 'Dev tools & data', 'Cybersecurity', 'Defence & space', 'Fintech', 'Health & bio', 'Climate & industrial', 'Other'];
+const DEAL_TYPES = ['round', 'ma', 'fund', 'none'];
 const OLDEST_CURRENT = 2; // labels from this version on are not sent again, to save cost
 
 const INSTRUCTIONS = `You select news for an enterprise software, SaaS and AI venture investor (Seed to Series B), US and India first.
@@ -16,6 +18,7 @@ Use only what the headline and excerpt say. Do not add facts from memory. Leave 
 For every story return:
 - n: its number
 - keep: true only if it is (a) tech or funding news about enterprise software, SaaS, AI or deeptech, including M&A and new venture funds that invest in them, or (b) macroeconomic or policy news that matters to the US or India.
+  Defence and space technology counts as deeptech.
   keep is false for consumer products, apps and gadgets, consumer or D2C startups, crypto prices, opinion pieces, interviews without news, listicles, roundups, adverts, entertainment and sport.
   For news mainly about another country, keep only if highly significant; funding there must be $20M or more.
 - category: "tech", "funding" or "macro". "funding" covers three kinds of deal: startup and venture rounds; venture, private equity or other investment firms raising their own funds; and mergers and acquisitions. Not IPOs
@@ -23,6 +26,8 @@ For every story return:
 - summary: one plain sentence under 25 words, or "" if the excerpt adds nothing to the headline
 - importance: 1 to 10 for this investor. 9-10: very large enterprise or AI rounds, acquisitions and new funds, major AI platform moves, rate or policy decisions in the US or India. 6-8: Seed to Series B rounds in enterprise software, AI or deeptech in the US or India. 4-5: other relevant company news. 1-3: minor or routine items. Score other countries lower
 - company, amount, stage, investors: for funding stories only. Amount like "$8M" or "Rs 105 Cr". For a new fund: company is the firm, stage is "New fund". For M&A: company is the one being bought, stage is "M&A", investors is "Buyer: <name>"
+- sector: the main sector of the company (for a new fund, its stated focus). Use "Other" if none fits or it is not clear
+- dealType: "round" (a company raising money), "ma" (acquisition or merger), "fund" (an investment firm raising its own fund), or "none" if no actual deal is reported, including rumours and weekly totals
 When keep is false, return "" for summary, company, amount, stage and investors.`;
 
 // Obvious consumer gadget, crypto price and listicle headlines are hidden without
@@ -47,6 +52,8 @@ const FIELDS = {
   amount: text,
   stage: text,
   investors: text,
+  sector: { type: 'string', enum: SECTORS },
+  dealType: { type: 'string', enum: DEAL_TYPES },
 };
 const SCHEMA = {
   type: 'object',
@@ -73,6 +80,8 @@ function toLabel(item) {
     amount: short(item.amount, 30),
     stage: short(item.stage, 30),
     investors: short(item.investors, 120),
+    sector: SECTORS.includes(item.sector) ? item.sector : 'Other',
+    dealType: DEAL_TYPES.includes(item.dealType) ? item.dealType : 'none',
   };
 }
 
@@ -110,7 +119,7 @@ function apply(stories) {
   for (const story of [...stories].sort((a, b) => Number(b.known === true) - Number(a.known === true))) {
     if (!story.ai) continue;
     // Older labels predate M&A counting as a deal, so the headline decides for those.
-    story.category = story.ai.v !== VERSION && story.ai.category === 'tech' && isDeal(story.title) ? 'funding' : story.ai.category;
+    story.category = !(story.ai.v >= 3) && story.ai.category === 'tech' && isDeal(story.title) ? 'funding' : story.ai.category;
     story.hidden = !story.ai.keep;
     story.region = story.ai.region === 'OTHER' ? 'WORLD' : story.ai.region;
     if (!story.hidden && story.category === 'funding' && story.ai.company) {
@@ -130,7 +139,8 @@ export async function enrich(stories, previous, { apiKey, model = DEFAULT_MODEL 
   let error = '';
   if (apiKey) {
     // New stories first, then ones judged under older instructions.
-    const outdated = stories.filter((s) => s.ai && !(s.ai.v >= OLDEST_CURRENT));
+    // Also re-judge kept deals that have no sector yet, so they can be saved.
+    const outdated = stories.filter((s) => s.ai && (!(s.ai.v >= OLDEST_CURRENT) || (s.ai.keep && s.ai.category === 'funding' && !s.ai.sector)));
     const pending = [...stories.filter((s) => !s.ai), ...outdated].filter((s) => !junk.has(s)).slice(0, MAX_PER_RUN);
     for (let i = 0; i < pending.length; i += BATCH) {
       try {
