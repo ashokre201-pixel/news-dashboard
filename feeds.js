@@ -18,6 +18,9 @@ export const FEEDS = [
   { name: 'Federal Reserve', region: 'US', type: 'macro', url: 'https://www.federalreserve.gov/feeds/press_all.xml',
     skip: /approval of (the )?(application|notice|proposal)|enforcement action|termination of enforcement/i },
 
+  { name: 'Google News', topic: 'M&A', region: 'US', type: 'funding', fundingOnly: true, url: googleNews('(acquires OR "to acquire" OR merger) (software OR SaaS OR AI) when:2d', 'US') },
+  { name: 'Google News', topic: 'funds', region: 'US', type: 'funding', fundingOnly: true, url: googleNews('("venture fund" OR "debut fund" OR "final close") (venture capital OR VC) when:3d', 'US') },
+
   // India
   { name: 'ET Tech', region: 'IN', type: 'tech', url: 'https://economictimes.indiatimes.com/tech/rssfeeds/13357270.cms' },
   { name: 'Mint Tech', region: 'IN', type: 'tech', url: 'https://www.livemint.com/rss/technology' },
@@ -25,6 +28,8 @@ export const FEEDS = [
   { name: 'Entrackr', region: 'IN', type: 'tech', url: 'https://entrackr.com/rss' },
   { name: 'YourStory', region: 'IN', type: 'tech', url: 'https://yourstory.com/feed' },
   { name: 'Google News', region: 'IN', type: 'funding', fundingOnly: true, url: googleNews('startup raises funding India when:2d', 'IN') },
+  { name: 'Google News', topic: 'M&A', region: 'IN', type: 'funding', fundingOnly: true, url: googleNews('India (acquires OR acquisition OR merger) (startup OR software OR SaaS OR AI) when:3d', 'IN') },
+  { name: 'Google News', topic: 'funds', region: 'IN', type: 'funding', fundingOnly: true, url: googleNews('India ("venture fund" OR "VC fund" OR "first close" OR "final close") when:5d', 'IN') },
   { name: 'ET Economy', region: 'IN', type: 'macro', url: 'https://economictimes.indiatimes.com/news/economy/rssfeeds/1373380680.cms' },
   { name: 'Mint Economy', region: 'IN', type: 'macro', url: 'https://www.livemint.com/rss/economy' },
   { name: 'RBI', region: 'IN', type: 'macro', url: 'https://www.rbi.org.in/pressreleases_rss.xml',

@@ -16,6 +16,15 @@ const FUNDING = new RegExp(
   'i',
 );
 
+// Acquisitions and mergers.
+export const MNA = /\b(acquires?|acquired|acquiring|to acquire|acquisition of|to buy|buys out|buyout|merger|merges? with|to merge|takeover)\b/i;
+// A venture or investment firm raising its own fund.
+const FUND_RAISE = /\b(closes?|closed|raises?|raised|launch(es|ed)?|unveils?|announces?)\b.{0,60}\bfund\b|\b(first|final) close\b/i;
+const RETAIL_FUND = /mutual fund|index fund|\bETFs?\b|\bNFO\b/i;
+
+export const isDeal = (title) =>
+  !IPO.test(title) && !RETAIL_FUND.test(title) && (FUNDING.test(title) || MNA.test(title) || FUND_RAISE.test(title));
+
 // Stock-market listings are not venture rounds.
 const IPO = /\bIPOs?\b|public issue|price band/i;
 const SOCIAL = /^(instagram|facebook|youtube|linkedin|x|tiktok|reddit)(\.com)?$/i;
@@ -91,6 +100,8 @@ export function parseFeed(xml) {
   }));
 }
 
+const keyOf = (feed) => [feed.name, feed.region, feed.topic].filter(Boolean).join(' ');
+
 function toStory(item, feed) {
   const isGoogle = feed.name === 'Google News';
   // Google News appends " - Publisher" to every headline.
@@ -103,7 +114,7 @@ function toStory(item, feed) {
   if (feed.skip && feed.skip.test(title)) return null;
   if (isGoogle && SOCIAL.test(item.publisher)) return null;
 
-  const looksLikeFunding = FUNDING.test(title) && !IPO.test(title);
+  const looksLikeFunding = isDeal(title);
   if (feed.fundingOnly && !looksLikeFunding) return null;
   const category = feed.type !== 'macro' && looksLikeFunding ? 'funding' : feed.type;
 
@@ -120,7 +131,7 @@ function toStory(item, feed) {
     image: item.image,
     summary,
     source: isGoogle && item.publisher ? item.publisher : feed.name,
-    feed: `${feed.name} ${feed.region}`,
+    feed: keyOf(feed),
     region,
     category,
     date: new Date(Math.min(item.date, Date.now())).toISOString(),
@@ -179,11 +190,18 @@ async function readFeed(feed) {
 
 // If a feed fails, its stories from the previous run are kept.
 export async function collectNews(previous = []) {
-  const results = await Promise.allSettled(FEEDS.map(readFeed));
+  // Google News refuses bursts, so its searches start a little apart.
+  let google = 0;
+  const results = await Promise.allSettled(
+    FEEDS.map(async (feed) => {
+      if (feed.name === 'Google News') await new Promise((done) => setTimeout(done, 1500 * google++));
+      return readFeed(feed);
+    }),
+  );
   const stories = [];
   const failed = [];
   results.forEach((result, i) => {
-    const key = `${FEEDS[i].name} ${FEEDS[i].region}`;
+    const key = keyOf(FEEDS[i]);
     if (result.status === 'fulfilled') return stories.push(...result.value);
     failed.push(key);
     console.warn(`Feed failed: ${key}: ${result.reason.message}`);

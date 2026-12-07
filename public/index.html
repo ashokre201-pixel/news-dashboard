@@ -41,9 +41,14 @@
   #globe svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; }
   #refresh { width: 40px; padding: 0; font-size: 18px; }
   .info { display: flex; flex-wrap: wrap; gap: 4px 12px; color: var(--muted); font-size: 12px; margin: 4px 0 10px; }
-  .tabs { display: flex; gap: 8px; }
-  .tabs button { flex: 1; white-space: nowrap; padding-left: 6px; padding-right: 6px; }
-  main { padding: 12px 14px calc(env(safe-area-inset-bottom) + 28px); }
+  .tabs { display: flex; gap: 6px; }
+  .tabs button { flex: 1 1 auto; white-space: nowrap; padding-left: 6px; padding-right: 6px; font-size: 13px; }
+  /* pan-y leaves up and down scrolling to the browser and sideways swipes to us. */
+  main { padding: 12px 14px calc(env(safe-area-inset-bottom) + 28px); min-height: 75vh; touch-action: pan-y; overflow-x: hidden; }
+  .from-right { animation: from-right .22s ease-out; }
+  .from-left { animation: from-left .22s ease-out; }
+  @keyframes from-right { from { opacity: 0; transform: translateX(40px); } }
+  @keyframes from-left { from { opacity: 0; transform: translateX(-40px); } }
 
   .card { display: block; background: var(--card); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow); padding: 10px; margin-bottom: 10px; color: inherit; text-decoration: none; overflow-wrap: anywhere; -webkit-tap-highlight-color: transparent; transition: transform .2s, border-color .2s; }
   .head { display: flex; align-items: center; gap: 12px; }
@@ -63,7 +68,7 @@
     .card:hover { transform: translateY(-2px); border-color: var(--accent); }
     .card:hover .more { grid-template-rows: 1fr; opacity: 1; visibility: visible; }
   }
-  @media (prefers-reduced-motion: reduce) { .card, .more { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { .card, .more { transition: none; } .from-right, .from-left { animation: none; } }
   .section { margin: 4px 4px 10px; font-size: 13px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
   #list .card ~ .section { margin-top: 22px; }
   .card.top { padding: 0; overflow: hidden; margin-bottom: 14px; border-radius: 22px; }
@@ -114,7 +119,7 @@
   </div>
 </header>
 <main><div class="wrap">
-  <p class="hint">Tap once to preview, tap again to read</p>
+  <p class="hint">Swipe to change section · tap to preview, tap again to read</p>
   <div id="list"></div>
   <div id="sentinel"></div>
 </div></main>
@@ -132,7 +137,7 @@
 <script>
 // Set only on the published GitHub site, where there is no app to call.
 const STATIC = window.STATIC;
-const CATEGORIES = [['all', 'All'], ['tech', 'Tech & AI'], ['funding', 'Funding'], ['macro', 'Macro']];
+const CATEGORIES = [['all', 'All'], ['tech', 'Tech & AI'], ['funding', 'Funding & M&A'], ['macro', 'Macro']];
 const LABELS = Object.fromEntries(CATEGORIES);
 const TOP = 3;
 const PAGE = 10;
@@ -389,6 +394,28 @@ $('refresh').onclick = () => update(true);
 // Pick up the hourly refresh while the page stays open, and when you return to it.
 setInterval(() => update(false), 5 * 60 * 1000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) update(false); });
+// Swipe left for the next section, right for the previous one.
+let start = null;
+const main = document.querySelector('main');
+main.addEventListener('touchstart', (event) => {
+  start = event.touches.length === 1 ? { x: event.touches[0].clientX, y: event.touches[0].clientY } : null;
+}, { passive: true });
+main.addEventListener('touchend', (event) => {
+  if (!start) return;
+  const dx = event.changedTouches[0].clientX - start.x;
+  const dy = event.changedTouches[0].clientY - start.y;
+  start = null;
+  // Ignore taps, short drags and mostly vertical movement.
+  if (Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+  const next = CATEGORIES[CATEGORIES.findIndex(([id]) => id === category) + (dx < 0 ? 1 : -1)];
+  if (!next) return;
+  pickCategory(next[0]);
+  const list = $('list');
+  list.classList.remove('from-right', 'from-left');
+  void list.offsetWidth; // restarts the animation
+  list.classList.add(dx < 0 ? 'from-right' : 'from-left');
+}, { passive: true });
+
 window.addEventListener('scroll', showMore, { passive: true });
 drawMap();
 render();
