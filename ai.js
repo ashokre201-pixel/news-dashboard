@@ -3,7 +3,8 @@ import { isDeal } from './reader.js';
 // Optional AI pass through OpenRouter. Each story is sent once; the result is saved with it.
 const ENDPOINT = 'https://openrouter.ai/api/v1/chat/completions';
 export const DEFAULT_MODEL = 'anthropic/claude-haiku-5.5';
-const BATCH = 20;
+const BATCH = 10; // smaller batches mean shorter replies, which break less often
+const MAX_FAILURES = 3; // give up for this run after this many lost batches
 const MAX_PER_RUN = 80; // caps the cost of one run; any backlog is handled next hour
 
 // Raise this when the instructions change, so saved stories are judged again.
@@ -104,7 +105,15 @@ async function label(batch, apiKey, model) {
   });
   if (!response.ok) throw new Error(`OpenRouter HTTP ${response.status}: ${(await response.text()).slice(0, 200)}`);
   const reply = await response.json();
-  const { items } = JSON.parse(reply.choices[0].message.content);
+  const choice = reply.choices?.[0];
+  let items;
+  try {
+    ({ items } = JSON.parse(choice.message.content));
+    if (!Array.isArray(items)) throw new Error('no list of stories');
+  } catch (e) {
+    // The finish reason shows whether the reply was cut off ("length") or just malformed.
+    throw new Error(`bad reply (finish reason: ${choice?.finish_reason ?? 'unknown'}): ${e.message}`);
+  }
   for (const item of items) {
     const result = toLabel(item);
     if (result && batch[item.n]) batch[item.n].ai = result;
@@ -142,13 +151,27 @@ export async function enrich(stories, previous, { apiKey, model = DEFAULT_MODEL 
     // Also re-judge kept deals that have no sector yet, so they can be saved.
     const outdated = stories.filter((s) => s.ai && (!(s.ai.v >= OLDEST_CURRENT) || (s.ai.keep && s.ai.category === 'funding' && !s.ai.sector)));
     const pending = [...stories.filter((s) => !s.ai), ...outdated].filter((s) => !junk.has(s)).slice(0, MAX_PER_RUN);
-    for (let i = 0; i < pending.length; i += BATCH) {
-      try {
-        await label(pending.slice(i, i + BATCH), apiKey, model);
-      } catch (e) {
-        console.warn(`AI step failed: ${e.message}`);
-        error = e.message;
-        break; // a bad key or empty balance would fail every batch
+    let failures = 0;
+    for (let i = 0; i < pending.length && failures < MAX_FAILURES; i += BATCH) {
+      const batch = pending.slice(i, i + BATCH);
+      // One more try, because a garbled reply is usually a one-off.
+      for (let attempt = 1; attempt <= 2; attempt++) {
+        try {
+          await label(batch, apiKey, model);
+          break;
+        } catch (e) {
+          console.warn(`AI step failed: ${e.message}`);
+          // A wrong key, empty balance or rate limit would fail every batch.
+          if (/HTTP (401|402|403|429)/.test(e.message)) {
+            failures = MAX_FAILURES;
+            error = e.message;
+            break;
+          }
+          if (attempt === 2) {
+            failures++; // skip this batch; its stories are tried again next run
+            error = e.message;
+          }
+        }
       }
     }
   }
