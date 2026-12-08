@@ -3,6 +3,7 @@ import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { collectNews } from './reader.js';
 import { enrich, DEFAULT_MODEL } from './ai.js';
 import { updateDeals } from './history.js';
+import { groupEvents } from './group.js';
 
 const { SITE_URL, OPENROUTER_API_KEY, OPENROUTER_MODEL, GITHUB_REPOSITORY } = process.env;
 const site = new URL('./site/', import.meta.url);
@@ -26,6 +27,8 @@ if (news.allFailed) throw new Error('Every news source failed. Keeping the previ
 
 news.aiError = (await enrich(news.stories, previous.stories, { apiKey: OPENROUTER_API_KEY, model: OPENROUTER_MODEL || DEFAULT_MODEL })) !== '';
 news.aiOn = Boolean(OPENROUTER_API_KEY);
+await groupEvents(news.stories, previous.stories, { apiKey: OPENROUTER_API_KEY, model: OPENROUTER_MODEL || DEFAULT_MODEL });
+console.log(`Repeat coverage: ${news.stories.filter((s) => s.event).length} stories share an event`);
 
 // Add new deals to the running list. It is only missing before the very first save;
 // a damaged file stops the run rather than being overwritten.

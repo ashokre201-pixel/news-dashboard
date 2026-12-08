@@ -89,7 +89,9 @@ deviceDark.addEventListener('change', applyTheme);
   }
   @media (prefers-reduced-motion: reduce) { .card, .more { transition: none; } .from-right, .from-left { animation: none; } }
   .section { margin: 4px 4px 10px; font-size: 13px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
-  #list .card ~ .section { margin-top: 22px; }
+  #list > * + .section { margin-top: 22px; }
+  .reports { display: block; margin: -4px 0 12px auto; min-height: 30px; padding: 3px 12px; font-size: 12px; color: var(--accent); }
+  .card.top + .reports { margin-top: -8px; }
   .card.top { padding: 0; overflow: hidden; margin-bottom: 14px; border-radius: 22px; }
   .card.top .head { display: block; }
   .card.top .thumb { display: grid; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 0; }
@@ -195,6 +197,7 @@ let openLink = ''; // the card that stays expanded after a tap
 let pointer = 'mouse';
 let shown = PAGE; // how many stories are listed under the top ones
 let rest = [];
+const openEvents = new Set(); // events whose other reports are showing
 let view = 'news'; // 'news' or 'trends', within Funding & M&A
 let deals = null;
 const trend = { period: 'month', back: 0, type: 'all', sector: '' };
@@ -362,6 +365,66 @@ function toCard(story, top) {
   return card;
 }
 
+// Stories about the same event become one entry. It leads with an established
+// source, then the one that scores highest; the rest are listed under it.
+function onePerEvent(stories) {
+  const groups = new Map();
+  for (const s of stories) {
+    const key = s.event || s.link;
+    groups.set(key, [...(groups.get(key) || []), s]);
+  }
+  return [...groups.values()].map((group) => {
+    const [lead, ...others] = [...group].sort((a, b) => (a.known === false) - (b.known === false) || rank(b) - rank(a));
+    return { ...lead, others };
+  }).sort((a, b) => b.date.localeCompare(a.date));
+}
+
+// A card, plus a button for the other reports when there are any.
+function toEntry(story, top) {
+  const card = toCard(story, top);
+  if (!story.others?.length) return card;
+  const box = el('div', '');
+  const key = story.event;
+  const count = story.others.length;
+  const button = el('button', 'reports');
+  const list = el('div', '');
+  const show = () => {
+    const open = openEvents.has(key);
+    button.textContent = open ? 'Hide other reports ▴' : `+${count} more ${count === 1 ? 'report' : 'reports'} ▾`;
+    button.setAttribute('aria-expanded', String(open));
+    list.replaceChildren(...(open ? story.others.map((other) => {
+      const item = el('a', 'item');
+      if (/^https?:\/\//i.test(other.link)) item.href = other.link;
+      item.target = '_blank';
+      item.rel = 'noopener noreferrer';
+      item.append(el('span', '', other.title), el('small', '', `${other.source} · ${ago(other.date)}`));
+      return item;
+    }) : []));
+  };
+  button.onclick = () => {
+    if (!openEvents.delete(key)) openEvents.add(key);
+    show();
+  };
+  show();
+  box.append(card, button, list);
+  return box;
+}
+
+// The top stories: no event or company takes more than one place.
+function pickTop(stories) {
+  const ranked = [...stories].sort((a, b) => (a.known === false) - (b.known === false) || rank(b) - rank(a));
+  const companies = new Set();
+  const top = [];
+  for (const story of ranked) {
+    const company = story.ai?.company?.toLowerCase();
+    if (company && companies.has(company)) continue;
+    companies.add(company);
+    top.push(story);
+    if (top.length === TOP) break;
+  }
+  return top;
+}
+
 function render() {
   buttons($('categories'), CATEGORIES, category, pickCategory);
   buttons($('regions'), REGIONS, region, pickRegion);
@@ -384,7 +447,7 @@ function render() {
     return;
   }
 
-  const stories = inWindow(news.stories.filter((s) => !s.hidden && (region === 'all' || s.region === region)))
+  const stories = inWindow(onePerEvent(news.stories.filter((s) => !s.hidden && (region === 'all' || s.region === region))))
     .filter((s) => category === 'all' || s.category === category);
   if (!stories.length) {
     rest = [];
@@ -393,11 +456,11 @@ function render() {
     return;
   }
   // Established sources first; others reach the top only if there are not enough.
-  const top = [...stories].sort((a, b) => (a.known === false) - (b.known === false) || rank(b) - rank(a)).slice(0, TOP);
+  const top = pickTop(stories);
   rest = stories.filter((s) => !top.includes(s)); // newest first
-  $('list').replaceChildren(el('h2', 'section', 'Top stories'), ...top.map((s) => toCard(s, true)));
+  $('list').replaceChildren(el('h2', 'section', 'Top stories'), ...top.map((s) => toEntry(s, true)));
   if (category === 'funding') $('list').prepend(viewSwitch());
-  if (rest.length) $('list').append(el('h2', 'section', 'More stories'), ...rest.slice(0, shown).map((s) => toCard(s)));
+  if (rest.length) $('list').append(el('h2', 'section', 'More stories'), ...rest.slice(0, shown).map((s) => toEntry(s)));
 }
 
 /* ---------- Trends ---------- */
@@ -534,7 +597,7 @@ function trendsView() {
 // Adds the next batch as the bottom of the list comes into view.
 function showMore() {
   if (shown >= rest.length || $('sentinel').getBoundingClientRect().top > window.innerHeight + 300) return;
-  $('list').append(...rest.slice(shown, shown + PAGE).map((s) => toCard(s)));
+  $('list').append(...rest.slice(shown, shown + PAGE).map((s) => toEntry(s)));
   shown += PAGE;
 }
 
