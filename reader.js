@@ -30,6 +30,16 @@ export const FRONTIER = /\b(Anthropic|OpenAI|xAI|Mistral|DeepSeek|Perplexity|Coh
 export const SAAS = /\bSaaS\b|\b(enterprise|business) software\b/i;
 export const PHYSICAL = /\b(physical AI|robot(s|ics|axi)?|humanoids?|self-driving|autonomous (vehicles?|driving)|drones?)\b/i;
 
+// Which of the six sections a story belongs to: a first guess until the AI judges it.
+const VC_POLICY = /\b(SEBI|AIFs?|angel tax|foreign (direct )?investment|FDI|start-?ups?|venture|antitrust|data protection|AI (act|rules?|regulation|bill|law))\b/i;
+const LISTED = /\b(shares|stock|IPOs?|earnings|quarterly results|Q[1-4] (results|earnings)|market cap|Nasdaq|Sensex|Nifty)\b/i;
+export function deskOf({ title, category }) {
+  if (category === 'macro') return VC_POLICY.test(title) ? 'vcpolicy' : 'global';
+  if (LISTED.test(title)) return 'markets';
+  if (category === 'funding') return MNA.test(title) || /\bfunds?\b|\b(first|final) close\b/i.test(title) ? 'ecosystem' : 'startup';
+  return 'tech';
+}
+
 // Stock-market listings are not venture rounds.
 const IPO = /\bIPOs?\b|public issue|price band/i;
 const SOCIAL = /^(instagram|facebook|youtube|linkedin|x|tiktok|reddit)(\.com)?$/i;
@@ -147,6 +157,7 @@ function toStory(item, feed) {
     feed: keyOf(feed),
     region,
     category,
+    desk: deskOf({ title, category }),
     cyber: feed.cyber === true || CYBER.test(title),
     frontier: FRONTIER.test(title),
     saas: feed.topic === 'SaaS' || SAAS.test(title),

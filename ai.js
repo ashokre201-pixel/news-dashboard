@@ -1,4 +1,4 @@
-import { isDeal } from './reader.js';
+import { isDeal, deskOf } from './reader.js';
 
 // Optional AI pass through OpenRouter. Each story is sent once; the result is saved with it.
 const ENDPOINT = 'https://openrouter.ai/api/v1/chat/completions';
@@ -8,9 +8,11 @@ const MAX_FAILURES = 3; // give up for this run after this many lost batches
 const MAX_PER_RUN = 80; // caps the cost of one run; any backlog is handled next hour
 
 // Raise this when the instructions change, so saved stories are judged again.
-const VERSION = 6;
+const VERSION = 7;
 export const SECTORS = ['AI & models', 'Enterprise SaaS', 'Dev tools & data', 'Cybersecurity', 'Defence & space', 'Fintech', 'Health & bio', 'Climate & industrial', 'Other'];
 const DEAL_TYPES = ['round', 'ma', 'fund', 'none'];
+// The six sections of the dashboard.
+const DESKS = ['global', 'vcpolicy', 'markets', 'tech', 'ecosystem', 'startup'];
 const AI_AREAS = ['Next-gen', 'Applied', 'Physical'];
 // Sub-sectors for the cybersecurity market map. Edit the names here; "" means not cyber.
 export const CYBER_AREAS = ['Identity & access', 'Cloud & app security', 'Data security & privacy', 'Network & zero trust', 'Endpoint & XDR', 'Security operations', 'AI security', 'Email, fraud & risk', 'OT & IoT security', 'Governance & compliance', 'Threat intel & offensive', 'Other cyber'];
@@ -23,6 +25,7 @@ For every story return:
 - n: its number
 - keep: true only if it is (a) tech or funding news about enterprise software, SaaS, AI or deeptech, including M&A and new venture funds that invest in them, or (b) macroeconomic, political or policy news that affects venture capital, startups or technology companies in the US or India: interest rates and major economic data, trade, tariffs and export controls, technology and AI regulation, antitrust, tax and rules on investment, and geopolitics that hits tech.
   Other politics, elections coverage, banking supervision routine and household-finance stories are keep false.
+  Results, share moves, filings and IPOs of listed technology companies count as relevant.
   Defence and space technology counts as deeptech.
   Cybersecurity counts as enterprise software: security companies' funding, M&A, launches, results, leadership and layoffs, and major breaches or government cyber policy that could move the security market.
   keep is false for routine threat reports: individual vulnerabilities, patches, malware or ransomware campaigns and smaller breaches.
@@ -40,6 +43,14 @@ For every story return:
 - aiArea: for stories about AI, "Next-gen" (new models, research, chips and compute breakthroughs, what comes next), "Applied" (AI put to work in business products and industries) or "Physical" (robotics, autonomous vehicles, drones, AI acting in the physical world). "" if not about AI
 - frontier: true if mainly about a large private AI company such as Anthropic, OpenAI, xAI, Mistral, Perplexity, DeepSeek or a similar model maker: its funding, acquisitions, products, partnerships or leadership. false for stock-market listed companies
 - saas: true if mainly about a company that sells business software as a service (sales, finance, HR, spend, support, collaboration, vertical software and the like), or about that market. false for cybersecurity companies and AI model makers
+- desk: the one section the story belongs in:
+  "global" = politics, economy and policy with a wide effect: rates, trade, tariffs, export controls, geopolitics;
+  "vcpolicy" = government policy, regulation or tax that directly affects venture capital, startups or their investors, including rules for funds, foreign investment, startup schemes and technology or AI regulation;
+  "markets" = stock-market listed companies, their results, shares and filings, market moves and IPOs;
+  "tech" = technology, products, research and security incidents, where no deal is the news;
+  "ecosystem" = investors and the venture market: new VC or PE funds, acquisitions, mergers, exits, investor moves, funding trends;
+  "startup" = a private startup: its funding round, launch, growth, people or shutdown.
+  For a "tech" or "startup" doubt, a funding round is "startup". An acquisition is "ecosystem"
 When keep is false, return "" for summary, company, amount, stage and investors.`;
 
 // Obvious consumer gadget, crypto price and listicle headlines are hidden without
@@ -71,6 +82,7 @@ const FIELDS = {
   aiArea: { type: 'string', enum: ['', ...AI_AREAS] },
   frontier: { type: 'boolean' },
   saas: { type: 'boolean' },
+  desk: { type: 'string', enum: DESKS },
 };
 const SCHEMA = {
   type: 'object',
@@ -104,6 +116,7 @@ function toLabel(item) {
     aiArea: AI_AREAS.includes(item.aiArea) ? item.aiArea : '',
     frontier: item.frontier === true,
     saas: item.saas === true,
+    desk: DESKS.includes(item.desk) ? item.desk : '',
   };
 }
 
@@ -156,6 +169,7 @@ function apply(stories) {
       story.saas = story.ai.saas;
       story.aiArea = story.ai.aiArea;
     }
+    story.desk = story.ai.desk || deskOf(story);
     // Older labels predate M&A counting as a deal, so the headline decides for those.
     story.category = !(story.ai.v >= 3) && story.ai.category === 'tech' && isDeal(story.title) ? 'funding' : story.ai.category;
     story.hidden = !story.ai.keep;

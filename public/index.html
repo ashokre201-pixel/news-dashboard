@@ -4,7 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>News Dashboard</title>
-<meta name="theme-color" content="#ffece4">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&display=swap">
+<meta name="theme-color" content="#ffffff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="News">
 <script>
 // Applied before the page draws, so there is no flash of the wrong colours.
 const deviceDark = matchMedia('(prefers-color-scheme: dark)');
@@ -12,7 +18,7 @@ function applyTheme() {
   const choice = localStorage.getItem('theme');
   const dark = choice === 'dark' || (choice !== 'light' && deviceDark.matches);
   document.documentElement.dataset.theme = dark ? 'dark' : 'light';
-  document.querySelector('meta[name="theme-color"]').content = dark ? '#28141f' : '#ffece4';
+  document.querySelector('meta[name="theme-color"]').content = dark ? '#000000' : '#ffffff';
 }
 applyTheme();
 deviceDark.addEventListener('change', applyTheme);
@@ -20,177 +26,207 @@ deviceDark.addEventListener('change', applyTheme);
 <style>
   :root {
     color-scheme: light;
-    --bg: linear-gradient(160deg, #ffe0c7 0%, #fbdcea 45%, #ded5ff 100%);
-    --bar: rgba(255, 236, 228, .82);
-    --card: rgba(255, 255, 255, .78);
-    --text: #22123a; --muted: #55446f; --line: rgba(109, 40, 217, .16);
-    --accent: #6d28d9; --deal: #9a3412;
-    --grad: linear-gradient(120deg, #c2410c, #7c3aed);
-    --sea: #efe9ff; --land: #c9bfdf; --shadow: 0 6px 20px rgba(86, 40, 130, .12);
+    --bg: #ffffff; --soft: #f3f3f4; --line: #e6e6e8; --text: #0a0a0b; --muted: #6b6b70;
+    --bar: rgba(255, 255, 255, .9); --ink: #0a0a0b; --on-ink: #ffffff;
+    --sea: #f3f3f4; --land: #cfcfd3;
   }
-  :root[data-theme="dark"] .tile.thumb { background: linear-gradient(135deg, #5b2a14, #4c1d4f 50%, #31246b); color: #fbeeff; }
   :root[data-theme="dark"] {
     color-scheme: dark;
-    --bg: linear-gradient(160deg, #33180f 0%, #25122f 48%, #140f35 100%);
-    --bar: rgba(40, 20, 35, .82);
-    --card: rgba(255, 255, 255, .08);
-    --text: #f8f3ff; --muted: #cdc0e4; --line: rgba(216, 190, 255, .16);
-    --accent: #c4a5ff; --deal: #fdba74;
-    --sea: #1b1438; --land: #4a3f68; --shadow: 0 6px 20px rgba(0, 0, 0, .35);
+    --bg: #000000; --soft: #141416; --line: #262629; --text: #f4f4f5; --muted: #9a9aa1;
+    --bar: rgba(0, 0, 0, .88); --ink: #f4f4f5; --on-ink: #0a0a0b;
+    --sea: #141416; --land: #3a3a3f;
   }
   * { box-sizing: border-box; }
-  body { margin: 0; color: var(--text); font: 16px/1.4 ui-rounded, -apple-system, "Segoe UI", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
-  /* A fixed layer keeps the gradient still while scrolling, including on iPhone. */
-  body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: var(--bg); }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.45 Inter, -apple-system, "Segoe UI", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
   .wrap { max-width: 640px; margin: 0 auto; }
-  header { position: sticky; top: 0; z-index: 2; background: var(--bar); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); padding: calc(env(safe-area-inset-top) + 12px) 14px 10px; }
-  .top { display: flex; align-items: center; gap: 8px; }
-  h1 { flex: 1; margin: 0; font-size: 22px; font-weight: 800; letter-spacing: -.02em; }
-  button { font: inherit; font-size: 14px; font-weight: 600; min-height: 40px; border: 1px solid var(--line); border-radius: 20px; background: var(--card); color: var(--text); padding: 6px 14px; cursor: pointer; }
-  button[aria-pressed="true"] { background: var(--grad); border-color: transparent; color: #fff; }
-  button:disabled { opacity: .6; }
-  button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-  #globe { display: flex; align-items: center; gap: 6px; }
-  #globe svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; }
-  #refresh { width: 40px; padding: 0; font-size: 18px; }
-  .info { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 12px; color: var(--muted); font-size: 12px; margin: 4px 0 10px; }
-  #theme { margin-left: auto; min-height: 28px; padding: 2px 10px; font-size: 12px; }
-  .tabs { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding: 2px; }
-  .tabs button { flex: 1 1 auto; white-space: nowrap; padding-left: 6px; padding-right: 6px; font-size: 13px; }
+  button { font: inherit; font-size: 13px; font-weight: 600; min-height: 36px; border: 1px solid var(--line); border-radius: 999px; background: transparent; color: var(--text); padding: 6px 14px; cursor: pointer; }
+  button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--on-ink); }
+  button:disabled { opacity: .4; }
+  button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+  svg.icon, #nav svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+
+  header { position: sticky; top: 0; z-index: 2; background: var(--bar); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); padding: calc(env(safe-area-inset-top) + 12px) 18px 0; }
+  .top { display: flex; align-items: center; gap: 4px; }
+  h1 { flex: 1; margin: 0; white-space: nowrap; font-size: 26px; font-weight: 800; letter-spacing: -.035em; }
+  .top button { border: 0; padding: 0; min-width: 40px; display: flex; align-items: center; justify-content: center; gap: 4px; }
+  #refresh { font-size: 19px; font-weight: 500; }
+  #status { display: block; color: var(--muted); font-size: 12px; padding-bottom: 8px; }
+  #search { width: 100%; font: inherit; font-size: 16px; color: var(--text); background: var(--soft); border: 0; border-radius: 12px; padding: 10px 14px; margin-bottom: 10px; }
+  .tabs { display: flex; gap: 22px; overflow-x: auto; scrollbar-width: none; border-bottom: 1px solid var(--line); margin: 0 -18px; padding: 0 18px; }
+  .tabs button { flex: none; border: 0; border-bottom: 2px solid transparent; border-radius: 0; padding: 6px 0 8px; font-size: 14px; color: var(--muted); white-space: nowrap; }
+  .tabs button[aria-pressed="true"] { background: none; color: var(--text); border-bottom-color: var(--text); }
+  .tabs[hidden], #search[hidden] { display: none; }
+
   /* pan-y leaves up and down scrolling to the browser and sideways swipes to us. */
-  main { padding: 12px 14px calc(env(safe-area-inset-bottom) + 28px); min-height: 75vh; touch-action: pan-y; overflow-x: hidden; }
+  main { padding: 14px 18px calc(env(safe-area-inset-bottom) + 90px); min-height: 75vh; touch-action: pan-y; overflow-x: hidden; }
   .from-right { animation: from-right .22s ease-out; }
   .from-left { animation: from-left .22s ease-out; }
   @keyframes from-right { from { opacity: 0; transform: translateX(40px); } }
   @keyframes from-left { from { opacity: 0; transform: translateX(-40px); } }
 
-  .card { display: block; background: var(--card); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow); padding: 10px; margin-bottom: 10px; color: inherit; text-decoration: none; overflow-wrap: anywhere; -webkit-tap-highlight-color: transparent; transition: transform .2s, border-color .2s; }
-  .head { display: flex; align-items: center; gap: 12px; }
-  .thumb { flex: none; width: 64px; height: 64px; border-radius: 12px; object-fit: cover; display: grid; place-items: center; }
-  /* Shown when a story has no photo. */
-  .tile { align-content: center; justify-items: center; gap: 4px; padding: 4px; text-align: center; line-height: 1.15; overflow: hidden; background: linear-gradient(135deg, #fed7aa, #fbcfe8 50%, #ddd6fe); color: #3b1769; }
-  .tile svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-  .tile b { font-size: 15px; font-weight: 700; }
-  .tile small { display: none; font-size: 13px; font-weight: 500; }
-  .title { font-weight: 550; font-size: 15px; line-height: 1.38; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
-  /* Collapsed to zero height until the card is hovered, focused or tapped. */
+  /* A story is a row: small picture, a quiet line of detail, then the headline. */
+  .entry { position: relative; border-bottom: 1px solid var(--line); }
+  .card { display: block; padding: 13px 40px 13px 0; color: inherit; text-decoration: none; overflow-wrap: anywhere; -webkit-tap-highlight-color: transparent; }
+  .head { display: flex; align-items: flex-start; gap: 13px; }
+  .text { min-width: 0; flex: 1; }
+  .eyebrow { display: flex; flex-wrap: wrap; gap: 0 8px; margin-bottom: 3px; font-size: 10.5px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); }
+  .eyebrow .strong { color: var(--text); font-weight: 800; }
+  .title { font-weight: 600; font-size: 15px; line-height: 1.35; letter-spacing: -.011em; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+  .thumb { flex: none; width: 58px; height: 58px; border-radius: 10px; object-fit: cover; display: grid; place-items: center; background: var(--soft); filter: grayscale(1); }
+  .tile { align-content: center; justify-items: center; padding: 3px; text-align: center; line-height: 1.15; overflow: hidden; color: var(--text); }
+  .tile svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  .tile b { font-size: 12.5px; font-weight: 800; letter-spacing: -.02em; }
+  .tile small { display: none; }
+  .card.read .title, .card.read .thumb { opacity: .45; }
+  .act { position: absolute; right: -7px; top: 9px; width: 36px; min-height: 30px; padding: 0; border: 0; font-size: 18px; font-weight: 400; color: var(--muted); }
+  .act[aria-pressed="true"] { background: none; color: var(--text); }
+  .act.share { top: 41px; font-size: 14px; }
   .more { display: grid; grid-template-rows: 0fr; opacity: 0; visibility: hidden; transition: grid-template-rows .25s ease, opacity .2s, visibility .25s; }
   .more > div { overflow: hidden; min-height: 0; }
-  .preview { margin: 10px 2px 0; font-size: 14px; color: var(--muted); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
-  .deal { margin: 10px 2px 0; font-size: 13px; font-weight: 700; color: var(--deal); }
-  .source { display: flex; justify-content: space-between; gap: 8px; margin: 8px 2px 0; font-size: 12px; color: var(--muted); }
-  .source b { color: var(--accent); white-space: nowrap; }
-  .card.open, .card:focus-visible { border-color: var(--accent); }
+  .preview { margin: 10px 0 0; font-size: 14px; color: var(--muted); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; }
+  .deal { margin: 10px 0 0; font-size: 13px; font-weight: 700; }
+  .source { display: flex; justify-content: space-between; gap: 8px; margin: 8px 0 0; font-size: 12px; color: var(--muted); }
+  .source b { color: var(--text); white-space: nowrap; }
   .card.open .more, .card:focus-visible .more { grid-template-rows: 1fr; opacity: 1; visibility: visible; }
   .card.open .title { -webkit-line-clamp: unset; }
-  @media (hover: hover) {
-    .card:hover { transform: translateY(-2px); border-color: var(--accent); }
-    .card:hover .more { grid-template-rows: 1fr; opacity: 1; visibility: visible; }
-  }
-  @media (prefers-reduced-motion: reduce) { .card, .more { transition: none; } .from-right, .from-left { animation: none; } }
-  .section { margin: 4px 4px 10px; font-size: 13px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
-  #list > * + .section { margin-top: 22px; }
-  .reports { display: block; margin: -4px 0 12px auto; min-height: 30px; padding: 3px 12px; font-size: 12px; color: var(--accent); }
-  .card.top + .reports { margin-top: -8px; }
-  .card.top { padding: 0; overflow: hidden; margin-bottom: 14px; border-radius: 22px; }
-  .card.top .head { display: block; }
-  .card.top .thumb { display: grid; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 0; }
-  .card.top .tile { aspect-ratio: 5 / 2; gap: 8px; }
-  .card.top .tile svg { width: 46px; height: 46px; }
-  .card.top .tile b { font-size: 38px; }
-  .card.top .tile small { display: block; }
-  .card.top .text { padding: 14px 16px 18px; }
-  .card.top .title { font-size: 18px; font-weight: 600; line-height: 1.38; }
-  .card.top .more > div > * { margin-left: 14px; margin-right: 14px; }
-  .card.top .source { padding-bottom: 14px; }
-  .text { min-width: 0; }
-  .tag { font-size: 11px; font-weight: 600; color: var(--accent); margin-top: 6px; }
-  .tags { display: flex; flex-wrap: wrap; gap: 4px 10px; }
-  .tag.watch { color: var(--deal); }
-  .chips.wrapping { flex-wrap: wrap; }
-  .filing { display: block; background: var(--card); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow); padding: 14px; margin-bottom: 10px; overflow-wrap: anywhere; }
-  .filing h3 { margin: 6px 0 0; font-size: 15px; line-height: 1.38; font-weight: 600; }
+  @media (hover: hover) { .card:hover .more { grid-template-rows: 1fr; opacity: 1; visibility: visible; } }
+  @media (prefers-reduced-motion: reduce) { .more { transition: none; } .from-right, .from-left { animation: none; } }
+
+  /* The lead story: a full-width picture with the words over its foot. */
+  .lead { border: 0; margin-bottom: 6px; }
+  .lead .card { position: relative; padding: 0; border-radius: 20px; overflow: hidden; background: #111113; color: #fff; }
+  .lead .head { display: block; position: relative; min-height: 250px; }
+  .lead .thumb { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 0; background: #111113; }
+  .lead .tile { color: #fff; align-content: start; padding-top: 26px; }
+  .lead .tile svg { width: 40px; height: 40px; opacity: .5; }
+  .lead .tile b { font-size: 46px; }
+  .lead .text { position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-height: 250px; padding: 70px 18px 18px; background: linear-gradient(transparent 20%, rgba(0, 0, 0, .55) 55%, rgba(0, 0, 0, .92)); }
+  .lead .eyebrow, .lead .eyebrow .strong { color: rgba(255, 255, 255, .8); }
+  .lead .title { font-size: 22px; font-weight: 750; line-height: 1.22; letter-spacing: -.022em; -webkit-line-clamp: 4; }
+  .lead .more > div { padding: 0 18px; }
+  .lead .preview, .lead .source { color: rgba(255, 255, 255, .72); }
+  .lead .source { padding-bottom: 16px; }
+  .lead .deal, .lead .source b { color: #fff; }
+  .lead .card.read .title, .lead .card.read .thumb { opacity: .65; }
+  .lead .act { right: 8px; top: 8px; color: #fff; background: rgba(0, 0, 0, .45); }
+  .lead .act.share { top: 48px; }
+
+  .section { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin: 26px 0 0; padding-bottom: 6px; border-bottom: 2px solid var(--text); font-size: 17px; font-weight: 800; letter-spacing: -.02em; }
+  .section small { margin-right: 8px; font-size: 11px; font-weight: 600; color: var(--muted); }
+  .section button { min-height: 28px; border: 0; padding: 0; font-size: 12px; color: var(--muted); }
+  #list > .section:first-child { margin-top: 0; }
+  .reports { display: block; margin: -6px 0 6px 71px; min-height: 28px; border: 0; padding: 0; font-size: 12px; color: var(--muted); }
+  .lead + .reports, .lead .reports { margin-left: 4px; }
+  .chips { display: flex; gap: 6px; margin-bottom: 12px; overflow-x: auto; scrollbar-width: none; padding: 2px; }
+  .chips button { flex: none; }
+  .switch { display: flex; gap: 2px; margin-bottom: 12px; padding: 3px; border-radius: 999px; background: var(--soft); }
+  .switch button { flex: 1; border: 0; }
+  .filing { display: block; border-bottom: 1px solid var(--line); padding: 14px 0; overflow-wrap: anywhere; }
+  .filing h3 { margin: 4px 0 0; font-size: 15px; line-height: 1.35; font-weight: 600; letter-spacing: -.011em; }
   .filing ul { margin: 8px 0 0; padding-left: 18px; font-size: 14px; color: var(--muted); }
-  .filing a { display: inline-block; margin-top: 8px; font-size: 12px; font-weight: 700; color: var(--accent); text-decoration: none; }
+  .filing a { display: inline-block; margin-top: 8px; font-size: 12px; font-weight: 700; color: var(--text); }
+  .tag { font-size: 10.5px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); }
+  a.row { display: block; border-bottom: 1px solid var(--line); padding: 13px 0; color: inherit; text-decoration: none; }
+  .desk { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 72px; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; padding: 14px 0; text-align: left; }
+  .desk b { display: block; font-size: 19px; font-weight: 800; letter-spacing: -.02em; }
+  .desk span { flex: 1; font-weight: 400; color: var(--muted); }
+  .desk i { font-style: normal; font-size: 13px; color: var(--muted); }
   #sentinel { height: 1px; }
-  .switch, .chips { display: flex; gap: 6px; margin-bottom: 10px; }
-  .switch button, .chips button { flex: 1; font-size: 13px; padding-left: 6px; padding-right: 6px; white-space: nowrap; }
   .period { display: flex; align-items: center; justify-content: space-between; margin: 4px 0 8px; font-weight: 600; }
   .period button { width: 40px; padding: 0; }
-  .summary { margin: 0 4px 10px; font-size: 13px; color: var(--muted); }
-  .sector { display: block; width: 100%; text-align: left; border-radius: 16px; padding: 10px 14px; margin-bottom: 8px; font-weight: 500; }
-  .sector[aria-expanded="true"] { border-color: var(--accent); }
+  .summary { margin: 0 0 12px; font-size: 13px; color: var(--muted); }
+  .sector { display: block; width: 100%; text-align: left; border-radius: 14px; padding: 10px 14px; margin-bottom: 8px; font-weight: 500; }
+  .sector[aria-expanded="true"] { border-color: var(--text); }
   .sector .row { display: flex; justify-content: space-between; gap: 8px; }
-  .bar { display: block; height: 8px; margin-top: 6px; border-radius: 4px; background: var(--grad); }
+  .bar { display: block; height: 6px; margin-top: 6px; border-radius: 3px; background: var(--ink); }
   .sector small { display: block; margin-top: 4px; color: var(--muted); font-size: 12px; font-weight: 400; }
-  .item { display: block; margin: 0 0 8px 14px; padding: 8px 12px; border-left: 3px solid var(--accent); background: var(--card); border-radius: 0 12px 12px 0; color: inherit; text-decoration: none; font-size: 14px; overflow-wrap: anywhere; }
+  .item { display: block; margin: 0 0 8px 14px; padding: 8px 12px; border-left: 2px solid var(--text); color: inherit; text-decoration: none; font-size: 14px; overflow-wrap: anywhere; }
   .item small { display: block; color: var(--muted); font-size: 12px; }
-  .note { margin: 16px 4px 0; font-size: 12px; color: var(--muted); }
+  .note { margin: 16px 0 0; font-size: 12px; color: var(--muted); }
   .empty { color: var(--muted); text-align: center; padding: 40px 0; }
-  .hint { text-align: center; color: var(--muted); font-size: 12px; margin: 0 0 10px; }
-  @media (hover: hover) { .hint { display: none; } }
 
-  dialog { width: min(680px, calc(100vw - 20px)); border: 1px solid var(--line); border-radius: 22px; padding: 14px; color: var(--text); background: Canvas; box-shadow: var(--shadow); }
-  dialog::backdrop { background: rgba(25, 10, 45, .55); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+  #nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 3; background: var(--bar); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-top: 1px solid var(--line); padding: 6px 18px calc(env(safe-area-inset-bottom) + 6px); }
+  #nav .wrap { display: flex; }
+  #nav button { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; min-height: 48px; padding: 4px; border: 0; font-size: 10.5px; color: var(--muted); }
+  #nav button[aria-pressed="true"] { background: none; color: var(--text); }
+  #nav button[aria-pressed="true"] svg { stroke-width: 2.4; }
+
+  dialog { width: min(680px, calc(100vw - 20px)); border: 1px solid var(--line); border-radius: 22px; padding: 14px; color: var(--text); background: var(--bg); }
+  dialog::backdrop { background: rgba(0, 0, 0, .6); }
   .sheet-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
   .sheet-top h2 { margin: 0; font-size: 17px; }
   #map { display: block; width: 100%; height: auto; border-radius: 14px; background: var(--sea); cursor: pointer; touch-action: manipulation; }
   #map .land { fill: var(--land); }
-  #map .country { stroke: #fff; stroke-width: .8; transition: filter .15s, opacity .15s; }
-  #map .us { fill: #8b5cf6; }
-  #map .in { fill: #f97316; }
-  #map .country:hover { filter: brightness(1.18); }
-  #map.picked .country:not(.selected) { opacity: .45; }
-  #map text { fill: var(--text); font-size: 28px; font-weight: 800; pointer-events: none; }
+  #map .country { fill: var(--text); stroke: var(--bg); stroke-width: .8; transition: opacity .15s; }
+  #map.picked .country:not(.selected) { opacity: .3; }
+  #map text { fill: var(--muted); font-size: 28px; font-weight: 800; pointer-events: none; }
   .choices { display: flex; gap: 8px; margin-top: 10px; }
   .choices button { flex: 1; }
+  #theme { width: 100%; margin-top: 8px; }
 </style>
 </head>
 <body>
 <header>
   <div class="wrap">
     <div class="top">
-      <h1>News Dashboard</h1>
-      <button id="globe" aria-haspopup="dialog" title="Choose region">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.8 5.5 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.5-3.8-9S9.5 5.5 12 3z"/></svg>
+      <h1 id="page">Today</h1>
+      <button id="globe" aria-haspopup="dialog" title="Region and theme">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.8 5.5 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.5-3.8-9S9.5 5.5 12 3z"/></svg>
         <span id="where">World</span>
       </button>
       <button id="refresh" aria-label="Refresh" title="Refresh">↻</button>
     </div>
-    <div class="info">
-      <span id="status" role="status">Loading…</span>
-      <button id="theme" title="Change colour theme"></button>
-    </div>
+    <span id="status" role="status">Loading…</span>
+    <input id="search" type="search" placeholder="Search a company or topic" aria-label="Search" hidden>
     <div class="tabs" id="categories"></div>
   </div>
 </header>
 <main><div class="wrap">
-  <p class="hint">Swipe to change section · tap to preview, tap again to read</p>
   <div id="list"></div>
   <div id="sentinel"></div>
 </div></main>
 
 <dialog id="sheet" aria-labelledby="sheet-title">
   <div class="sheet-top">
-    <h2 id="sheet-title">Pick a region</h2>
-    <button id="close" aria-label="Close map">✕</button>
+    <h2 id="sheet-title">Region and theme</h2>
+    <button id="close" aria-label="Close">✕</button>
   </div>
   <svg id="map" viewBox="0 16 720 280" role="group" aria-label="World map. Tap India or the US, or anywhere else for world news."></svg>
   <div class="choices" id="regions"></div>
+  <button id="theme" title="Change colour theme"></button>
 </dialog>
+<nav id="nav" aria-label="Sections"><div class="wrap"></div></nav>
 
 <!-- config -->
 <script>
 // Set only on the published GitHub site, where there is no app to call.
 const STATIC = window.STATIC;
-const CATEGORIES = [['all', 'All'], ['macro', 'Global & Policy'], ['public', 'Public cos'], ['frontier', 'Frontier AI'], ['tech', 'AI & Tech'],
-  ['cyber', 'Cyber'], ['saas', 'SaaS'], ['funding', 'Funding & M&A']];
-const AI_AREAS = [['all', 'All'], ['Next-gen', 'Next-gen'], ['Applied', 'Applied'], ['Physical', 'Physical']];
-// Cyber, Frontier AI and SaaS cut across the others: a cyber deal is in both Funding and Cyber.
-const LENSES = ['cyber', 'frontier', 'saas'];
-const inSection = (story, id) => id === 'all' || (LENSES.includes(id) ? story[id] === true : story.category === id);
-const hasTrends = () => category === 'funding' || category === 'cyber';
+// The six sections, in the order the team reads them.
+const DESKS = [
+  ['global', 'Global policy', 'Politics, economy, trade and rates'],
+  ['vcpolicy', 'VC policy', 'Rules and tax that affect funds and startups'],
+  ['markets', 'Public markets', 'Listed companies, results and filings'],
+  ['tech', 'Tech', 'AI, cyber, SaaS and what is new'],
+  ['ecosystem', 'Venture', 'Funds, acquisitions, exits and trends'],
+  ['startup', 'Startups', 'Rounds, launches and startup news'],
+];
+const CATEGORIES = [['all', 'All'], ...DESKS];
+const TECH = [['all', 'All'], ['Next-gen', 'Next-gen AI'], ['Applied', 'Applied AI'], ['Physical', 'Physical AI'], ['frontier', 'Frontier AI'], ['cyber', 'Cyber'], ['saas', 'SaaS']];
+const inSection = (story, id) => id === 'all' || story.desk === id;
+// Cyber, Frontier AI and SaaS take in matching stories from every section.
+const inTech = (story) => (techArea === 'all' ? story.desk === 'tech'
+  : ['cyber', 'frontier', 'saas'].includes(techArea) ? story[techArea] === true : story.aiArea === techArea);
+const hasTrends = () => category === 'ecosystem' || (category === 'tech' && techArea === 'cyber');
 const LABELS = Object.fromEntries(CATEGORIES);
+// The buttons at the bottom.
+const NAV = [
+  ['today', 'Today', 'M4 5h16v14H4zM8 9h8M8 13h8M8 17h4'],
+  ['sections', 'Sections', 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z'],
+  ['saved', 'Saved', 'M6 4h12v17l-6-4-6 4z'],
+  ['find', 'Search', 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4'],
+];
+const SECTIONS = [['today', 'Today'], ...DESKS];
+const PAGES = { today: 'Today', sections: 'Sections', saved: 'Saved' };
 const TOP = 3;
 const PAGE = 10;
 const MIN_FRESH = 5; // below this many, a section reaches further back
@@ -202,7 +238,9 @@ function saved(key, options, fallback) {
   const value = localStorage.getItem(key);
   return options.some(([id]) => id === value) ? value : fallback;
 }
-let category = saved('tab', CATEGORIES, 'all');
+let category = 'today'; // always open on the morning briefing
+let query = '';
+let techArea = 'all';
 let region = saved('region', REGIONS, 'all');
 let news = null;
 let note = '';
@@ -214,8 +252,28 @@ const openEvents = new Set(); // events whose other reports are showing
 let view = 'news'; // 'news' or 'trends', within Funding & M&A
 let deals = null;
 let filings = null;
-let aiArea = 'all';
 let filingGroup = 'all';
+
+// Kept on this device only: what you opened, what you saved, and your last visit.
+function stored(key) {
+  try {
+    const value = JSON.parse(localStorage.getItem(key));
+    return Array.isArray(value) ? value : [];
+  } catch {
+    return [];
+  }
+}
+const readLinks = new Set(stored('read'));
+let bookmarks = stored('bookmarks');
+const lastVisit = Number(localStorage.getItem('visit')) || 0;
+const leaving = () => localStorage.setItem('visit', Date.now());
+addEventListener('pagehide', leaving);
+document.addEventListener('visibilitychange', () => { if (document.hidden) leaving(); });
+
+function markRead(link) {
+  readLinks.add(link);
+  localStorage.setItem('read', JSON.stringify([...readLinks].slice(-500)));
+}
 const trend = { period: 'month', back: 0, type: 'all', sector: '' };
 const PERIODS = [['month', 'Month'], ['quarter', 'Quarter'], ['year', 'Year']];
 const TYPES = [['all', 'All'], ['round', 'VC rounds'], ['ma', 'M&A'], ['fund', 'New funds']];
@@ -247,8 +305,11 @@ function buttons(container, options, current, pick) {
 }
 
 function pickCategory(id) {
-  localStorage.setItem('tab', category = id);
-  if (id === 'public') loadFilings();
+  category = id;
+  view = 'news';
+  query = $('search').value = '';
+  $('search').hidden = true;
+  if (id === 'markets') loadFilings();
   shown = PAGE;
   render();
   window.scrollTo(0, 0);
@@ -346,20 +407,22 @@ function inWindow(stories) {
 }
 
 function toCard(story, top) {
-  const card = el('a', ['card', top ? 'top' : '', story.link === openLink ? 'open' : ''].join(' ').trim());
+  const card = el('a', story.link === openLink ? 'card open' : 'card');
   card.href = story.link;
   card.target = '_blank';
   card.rel = 'noopener noreferrer';
 
   const head = el('div', 'head');
   const words = el('div', 'text');
-  words.append(el('div', 'title', story.stamp ? `${story.title} ${story.stamp}` : story.title));
-  const tags = el('div', 'tags');
-  if (story.watch) tags.append(el('div', 'tag watch', `★ Watch list${story.watchStage ? ` · ${story.watchStage}` : ''}`));
-  if (category === 'all' || LENSES.includes(category)) tags.append(el('div', 'tag', LABELS[story.category]));
-  if (category === 'tech' && story.aiArea) tags.append(el('div', 'tag', story.aiArea));
-  if (category === 'cyber' && story.area) tags.append(el('div', 'tag', story.area));
-  if (tags.childElementCount) words.append(tags);
+  // One quiet line above the headline: what is new, how many reports, when.
+  const eyebrow = el('div', 'eyebrow');
+  if (lastVisit && Date.parse(story.date) > lastVisit) eyebrow.append(el('span', 'strong', 'New'));
+  if (story.watch) eyebrow.append(el('span', 'strong', `★ Watch${story.watchStage ? ` · ${story.watchStage}` : ''}`));
+  if (category === 'tech' && story.area) eyebrow.append(el('span', '', story.area));
+  if (story.others?.length) eyebrow.append(el('span', '', `${story.others.length + 1} reports`));
+  eyebrow.append(el('span', '', ago(story.date)));
+  words.append(eyebrow, el('div', 'title', story.stamp ? `${story.title} ${story.stamp}` : story.title));
+  if (readLinks.has(story.link)) card.classList.add('read');
   head.append(thumbnail(story), words);
 
   const inner = el('div', '');
@@ -378,7 +441,11 @@ function toCard(story, top) {
   card.addEventListener('pointerdown', (event) => { pointer = event.pointerType; });
   card.addEventListener('click', (event) => {
     // Mouse clicks and the Enter key open the story. A finger tap expands it first.
-    if (event.detail === 0 || pointer === 'mouse' || card.classList.contains('open')) return;
+    if (event.detail === 0 || pointer === 'mouse' || card.classList.contains('open')) {
+      markRead(story.link);
+      card.classList.add('read');
+      return;
+    }
     event.preventDefault();
     document.querySelectorAll('.card.open').forEach((other) => other.classList.remove('open'));
     card.classList.add('open');
@@ -401,9 +468,38 @@ function onePerEvent(stories) {
   }).sort((a, b) => b.date.localeCompare(a.date));
 }
 
+// The card with its save and share buttons beside it (not inside the link).
+function toRow(story, top) {
+  const row = el('div', top ? 'entry lead' : 'entry');
+  const save = el('button', 'act');
+  const show = () => {
+    const on = bookmarks.some((s) => s.link === story.link);
+    save.textContent = on ? '★' : '☆';
+    save.setAttribute('aria-pressed', String(on));
+    save.setAttribute('aria-label', on ? 'Remove from saved' : 'Save for later');
+  };
+  save.onclick = () => {
+    const on = bookmarks.some((s) => s.link === story.link);
+    const { others, stamp, ...plain } = story;
+    bookmarks = on ? bookmarks.filter((s) => s.link !== story.link) : [plain, ...bookmarks].slice(0, 100);
+    localStorage.setItem('bookmarks', JSON.stringify(bookmarks));
+    show();
+    if (category === 'saved') render();
+  };
+  show();
+  row.append(toCard(story, top), save);
+  if (navigator.share) {
+    const share = el('button', 'act share', '↗');
+    share.setAttribute('aria-label', 'Share');
+    share.onclick = () => navigator.share({ title: story.title, url: story.link }).catch(() => {});
+    row.append(share);
+  }
+  return row;
+}
+
 // A card, plus a button for the other reports when there are any.
 function toEntry(story, top) {
-  const card = toCard(story, top);
+  const card = toRow(story, top);
   if (!story.others?.length) return card;
   const box = el('div', '');
   const key = story.event;
@@ -447,61 +543,111 @@ function pickTop(stories) {
   return top;
 }
 
+function heading(text, action, onclick, number) {
+  const node = el('h2', 'section');
+  const words = el('span', '');
+  if (number) words.append(el('small', '', String(number).padStart(2, '0')));
+  words.append(text);
+  node.append(words);
+  if (action) {
+    const button = el('button', '', action);
+    button.onclick = onclick;
+    node.append(button);
+  }
+  return node;
+}
+
+const goTo = (id) => { pickCategory(id); window.scrollTo(0, 0); };
+// A lead picture is chosen from stories that have one, where possible.
+const leadOf = (stories) => pickTop(stories.filter((s) => s.image))[0] || pickTop(stories)[0];
+
+// Today: the lead story, then a few from each of the six sections.
+function briefingView(stories) {
+  const lead = leadOf(stories);
+  if (!lead) return [el('div', 'empty', 'No stories here yet.')];
+  const out = [toEntry(lead, true)];
+  DESKS.forEach(([id, label], i) => {
+    const all = stories.filter((s) => s.desk === id);
+    const picked = pickTop(all.filter((s) => s.link !== lead.link));
+    out.push(heading(label, all.length ? `All ${all.length}` : '', () => goTo(id), i + 1));
+    out.push(...(picked.length ? picked.map((s) => toEntry(s)) : [el('p', 'note', 'Nothing new today.')]));
+  });
+  return out;
+}
+
+function sectionsView(stories) {
+  return DESKS.map(([id, label, about]) => {
+    const button = el('button', 'desk');
+    const words = el('span', '');
+    words.append(el('b', '', label), about);
+    button.append(words, el('i', '', `${stories.filter((s) => s.desk === id).length} ›`));
+    button.onclick = () => goTo(id);
+    return button;
+  });
+}
+
+function searchView(stories) {
+  const words = query.toLowerCase();
+  if (!words) return [el('div', 'empty', 'Type a company or topic.')];
+  const hits = stories.filter((s) => [s.title, s.summary, s.ai?.company, s.ai?.summary].join(' ').toLowerCase().includes(words));
+  if (!hits.length) return [el('div', 'empty', 'Nothing matches in the last 5 days.')];
+  return [el('p', 'summary', `${hits.length} ${hits.length === 1 ? 'story' : 'stories'}`), ...hits.slice(0, 50).map((s) => toEntry(s))];
+}
+
 function render() {
-  buttons($('categories'), CATEGORIES, category, pickCategory);
+  const searching = !$('search').hidden;
+  const inDesk = DESKS.some(([id]) => id === category);
+  buttons($('categories'), SECTIONS, category, goTo);
+  $('categories').hidden = searching || !(inDesk || category === 'today');
+  $('page').textContent = searching ? 'Search' : PAGES[category] || LABELS[category];
+  const here = searching ? 'find' : category === 'saved' ? 'saved' : category === 'today' ? 'today' : 'sections';
+  document.querySelectorAll('#nav button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.page === here)));
   buttons($('regions'), REGIONS, region, pickRegion);
   $('where').textContent = REGIONS.find(([id]) => id === region)[1];
   $('map').classList.toggle('picked', region !== 'all');
   document.querySelectorAll('#map .country').forEach((c) => c.classList.toggle('selected', c.dataset.region === region));
-  const trends = hasTrends() && view === 'trends';
-  document.querySelector('.hint').hidden = trends || category === 'public';
-  document.querySelector('#categories [aria-pressed="true"]')?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  document.querySelector('#categories [aria-pressed="true"]')?.scrollIntoView({ block: 'nearest', inline: 'center' });
   if (!news) return;
 
   const status = [news.updatedAt ? `Updated ${ago(news.updatedAt)}` : 'Not updated yet'];
   if (news.failed.length) status.push(`${news.failed.length} of ${news.feedCount} sources unavailable`);
   if (news.aiError) status.push('AI summaries unavailable');
   if (note) status.push(note);
-  $('status').textContent = status.join(' · ');
+  const date = new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
+  $('status').textContent = [date, ...status].join(' · ');
 
-  if (category === 'public') {
-    rest = [];
-    $('list').replaceChildren(...filingsView());
-    return;
-  }
+  const everything = () => inWindow(onePerEvent(news.stories.filter((s) => !s.hidden && (region === 'all' || s.region === region))));
+  rest = [];
+  const show = (nodes) => $('list').replaceChildren(...nodes);
+  if (searching) return show(searchView(everything()));
+  if (category === 'today') return show(briefingView(everything()));
+  if (category === 'sections') return show(sectionsView(everything()));
+  if (category === 'saved') return show(bookmarks.length ? bookmarks.map((s) => toEntry(s)) : [el('div', 'empty', 'Tap ☆ on a story to keep it here.')]);
 
-  if (trends) {
-    rest = [];
-    $('list').replaceChildren(viewSwitch(), ...trendsView());
-    return;
+  // Rows above the stories: the kinds of tech, and a switch to filings or trends.
+  const above = [];
+  if (category === 'tech') {
+    above.push(choices('chips', TECH, techArea, (id) => {
+      techArea = id;
+      view = 'news';
+      shown = PAGE;
+      render();
+    }));
   }
+  if (category === 'markets') above.push(viewSwitch([['news', 'News'], ['filings', 'Filings']]));
+  if (hasTrends()) above.push(viewSwitch([['news', 'News'], ['trends', 'Trends']]));
+  if (view === 'filings') return show([...above, ...filingsView()]);
+  if (view === 'trends') return show([...above, ...trendsView()]);
 
-  const stories = inWindow(onePerEvent(news.stories.filter((s) => !s.hidden && (region === 'all' || s.region === region))))
-    .filter((s) => inSection(s, category) && (category !== 'tech' || aiArea === 'all' || s.aiArea === aiArea));
-  // In AI & Tech, a row to narrow to one kind of AI.
-  const areas = category !== 'tech' ? null : choices('chips wrapping', AI_AREAS, aiArea, (id) => {
-    aiArea = id;
-    shown = PAGE;
-    render();
-  });
-  if (!stories.length) {
-    rest = [];
-    $('list').replaceChildren(el('div', 'empty', 'No stories here yet.'));
-    if (hasTrends()) $('list').prepend(viewSwitch());
-    if (areas) $('list').prepend(areas);
-    return;
-  }
-  // In Cyber, stories about companies on the watch list come first, under their own heading.
-  const watched = category === 'cyber' ? stories.filter((s) => s.watch) : [];
-  const others = stories.filter((s) => !watched.includes(s));
-  // Established sources first; others reach the top only if there are not enough.
-  const top = pickTop(others);
-  rest = others.filter((s) => !top.includes(s)); // newest first
-  $('list').replaceChildren(el('h2', 'section', 'Top stories'), ...top.map((s) => toEntry(s, true)));
-  if (watched.length) $('list').prepend(el('h2', 'section', 'On the watch list'), ...watched.map((s) => toEntry(s, true)));
-  if (hasTrends()) $('list').prepend(viewSwitch());
-  if (areas) $('list').prepend(areas);
-  if (rest.length) $('list').append(el('h2', 'section', 'More stories'), ...rest.slice(0, shown).map((s) => toEntry(s)));
+  const stories = everything().filter((s) => (category === 'tech' ? inTech(s) : inSection(s, category)));
+  if (!stories.length) return show([...above, el('div', 'empty', 'No stories here yet.')]);
+  // Companies on the watch list come first, under their own heading.
+  const watched = stories.filter((s) => s.watch);
+  const others = stories.filter((s) => !s.watch);
+  const lead = leadOf(others);
+  rest = others.filter((s) => s !== lead); // newest first
+  if (watched.length) above.push(heading('On the watch list'), ...watched.map((s) => toEntry(s)), heading('Latest'));
+  show([...above, ...(lead ? [toEntry(lead, true)] : []), ...rest.slice(0, shown).map((s) => toEntry(s))]);
 }
 
 /* ---------- Public company filings ---------- */
@@ -556,8 +702,8 @@ function choices(className, options, current, pick) {
   return row;
 }
 
-const viewSwitch = () =>
-  choices('switch', [['news', 'News'], ['trends', 'Trends']], view, (id) => {
+const viewSwitch = (options) =>
+  choices('switch', options, view, (id) => {
     view = id;
     render();
     window.scrollTo(0, 0);
@@ -615,7 +761,7 @@ function trendsView() {
   const dayOf = (d) => new Date(`${d.date}T12:00:00`);
   const first = deals.reduce((min, d) => (d.date < min ? d.date : min), '9999');
   // In Cyber, only security deals, grouped by sub-sector: a simple market map.
-  const cyber = category === 'cyber';
+  const cyber = category === 'tech';
   const groupOf = (d) => (cyber ? d.area || 'Not yet sorted' : d.sector);
   const picked = deals.filter(
     (d) => dayOf(d) >= start && dayOf(d) < end && (region === 'all' || d.region === region) && (trend.type === 'all' || d.type === trend.type)
@@ -785,11 +931,31 @@ $('theme').onclick = () => {
   showTheme();
 };
 showTheme();
+for (const [id, label, path] of NAV) {
+  const button = el('button', '');
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  const line = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+  svg.setAttribute('viewBox', '0 0 24 24');
+  svg.setAttribute('aria-hidden', 'true');
+  line.setAttribute('d', path);
+  svg.append(line);
+  button.append(svg, el('span', '', label));
+  button.dataset.page = id;
+  button.onclick = () => {
+    if (id !== 'find') return goTo(id);
+    $('search').hidden = false;
+    render();
+    window.scrollTo(0, 0);
+    $('search').focus();
+  };
+  document.querySelector('#nav .wrap').append(button);
+}
+$('search').oninput = () => { query = $('search').value.trim(); render(); window.scrollTo(0, 0); };
 $('globe').onclick = () => $('sheet').showModal();
 $('close').onclick = () => $('sheet').close();
 // A tap on the dimmed area around the map closes it.
 $('sheet').addEventListener('click', (event) => { if (event.target === $('sheet')) $('sheet').close(); });
-$('refresh').onclick = () => { update(true); if (view === 'trends') loadDeals(); };
+$('refresh').onclick = () => { update(true); loadFilings(); if (view === 'trends') loadDeals(); };
 // Pick up the hourly refresh while the page stays open, and when you return to it.
 setInterval(() => update(false), 5 * 60 * 1000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) { applyTheme(); update(false); } });
@@ -806,8 +972,8 @@ main.addEventListener('touchend', (event) => {
   start = null;
   // Ignore taps, short drags and mostly vertical movement.
   if (Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
-  const next = CATEGORIES[CATEGORIES.findIndex(([id]) => id === category) + (dx < 0 ? 1 : -1)];
-  if (!next) return;
+  const next = SECTIONS[SECTIONS.findIndex(([id]) => id === category) + (dx < 0 ? 1 : -1)];
+  if (!next || !$('search').hidden) return;
   pickCategory(next[0]);
   const list = $('list');
   list.classList.remove('from-right', 'from-left');
@@ -819,7 +985,6 @@ window.addEventListener('scroll', showMore, { passive: true });
 drawMap();
 render();
 update(false);
-if (category === 'public') loadFilings();
 </script>
 </body>
 </html>
