@@ -1,6 +1,23 @@
 [
  {
   "date": "2026-12-13",
+  "type": "fund",
+  "sector": "Cybersecurity",
+  "area": "Other cyber",
+  "region": "US",
+  "company": "Cyberstarts",
+  "amount": "$460M",
+  "currency": "USD",
+  "value": 460000000,
+  "stage": "New fund",
+  "investors": "",
+  "title": "Cyberstarts Raises $460 Million Across Two Opportunity Funds To Back AI-Era Cybersecurity Companies",
+  "source": "Pulse 2.0",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNd0Z2LU4zUG50cS1IM1JkWnU0WnV5Q2ZIRUVIS1Vfc19hUEpzMUp2aHNZOHZSTm9zVTlPb3FjN0oyWWtZZWV3ZmVaWEU0UE1TVklndFR3bGlRaTRpWG9CbkcwYThLR3E0cUV5Ui1xN2M4NzlfSExBMW5OY2tuV2NFYWpLaE5VcVdLV1oxM012aG5LdzlQR01jUDdMaThRd19wMzk0ZWZEVVN2UWRaRElrRm15eTZBb0p5Q0E?oc=5"
+ },
+ {
+  "date": "2026-12-13",
   "type": "round",
   "sector": "Other",
   "area": "",
@@ -304,6 +321,23 @@
  },
  {
   "date": "2026-12-11",
+  "type": "round",
+  "sector": "Enterprise SaaS",
+  "area": "",
+  "region": "US",
+  "company": "Conduct",
+  "amount": "$100M",
+  "currency": "USD",
+  "value": 100000000,
+  "stage": "",
+  "investors": "",
+  "title": "Conduct Raises $100 Million To Modernize Old Enterprise Software With AI",
+  "source": "Ventureburn",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQUGpBeWRZYlFQTUEyLVA1Q0pmY1BNcl82OXg0RGZvV05UQmtGZlF0MGZIOVRpRUFDWlZjeGNMWjJCSmFTc3FSNHl3VVlkQ2ExNmhsaVVCbFpxdnZrbVd1dlZUNG5rRE5NSGlTSzdrcHhOMzNzT3ZWalF1cllsSDA0UHMwS1BwbFZD0gGIAUFVX3lxTFBQakF5ZFliUVBNQTItUDVDSmZjUE1yXzY5eDREZm9XTlRCa0ZmUXQwZkg5VGlFQUNaVmN4Y0xaMkJKYVNzcVI0eXdVWWRDYTE2aGxpVUJsWnF2dmttV3V2VlQ0bmtETk1IaVNLN2tweE4zM3NPdlZqUXVyWWxIMDRQczBLUHBsVkM?oc=5"
+ },
+ {
+  "date": "2026-12-11",
   "type": "ma",
   "sector": "Cybersecurity",
   "region": "US",
@@ -469,6 +503,23 @@
   "source": "Robotics & Automation News",
   "known": false,
   "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNNXE0eEpoQkhMa21HNDFTMy1rajBUVjB6XzdmelpIOEtuT196R3RLeGdDT19ZOEJIQXk4WVV3WUpZS0tvdjdkblZ3X1VwYnJqSXpXM0djUmQ5Wk90Xy1PWE1QQXlKS2xMUG5lUml6Y3k2ZTlhVG9sdmU2ejQ1X0ViVkRvQ3Q3X0tIWkVWd2pkdmEwaXo1dGxmRjVHRVV5RlVQRVJjeXNUOGdHbFdLMktZTFNXSDVTY2ZnVHVDX2pKSE9vSDk0QUk4X2tVQUY?oc=5"
+ },
+ {
+  "date": "2026-12-11",
+  "type": "round",
+  "sector": "Other",
+  "area": "",
+  "region": "IN",
+  "company": "Matters.AI",
+  "amount": "Rs 115 Cr",
+  "currency": "INR",
+  "value": 1150000000,
+  "stage": "Pre-Series A",
+  "investors": "",
+  "title": "Matters.AI Raises ₹115 Cr in Pre-Series A Round",
+  "source": "shattered.io",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQYVc2MWctMm1xWURESnhpcEp0aEJ4VF8yamZicHhFREw0TkR0OWhwRHVLRHZlTGFaMzh4WS1OZUxJbEJ4U2p2MXNKX3B0TFZzX2thcjROVVBrOVZERGMwdmN4djhtdFM4TTdMcjJwaFNVVzd4a2xzOUVESW1yRXlJRk51emphWm5tVXRsOVFSM1YzLXVnTy1NSlF5MEZhYVdPMVlz?oc=5"
  },
  {
   "date": "2026-12-11",
@@ -806,6 +857,23 @@
   "known": true,
   "link": "https://entrackr.com/snippets/curium-raises-9-mn-seed-round-led-by-general-catalyst-and-nexus-venture-partners-12882417",
   "area": ""
+ },
+ {
+  "date": "2026-12-10",
+  "type": "round",
+  "sector": "Climate & industrial",
+  "area": "",
+  "region": "IN",
+  "company": "GroKalp H2CNT",
+  "amount": "Rs 6 Cr",
+  "currency": "INR",
+  "value": 60000000,
+  "stage": "Seed",
+  "investors": "YourNest Venture Capital, FITT, IIT Delhi",
+  "title": "YourNest invests Rs 6 Cr in battery materials startup GroKalp H2CNT",
+  "source": "Entrackr",
+  "known": true,
+  "link": "https://entrackr.com/snippets/yournest-invests-rs-6-cr-in-battery-materials-startup-grokalp-h2cnt-12893603"
  },
  {
   "date": "2026-12-10",
