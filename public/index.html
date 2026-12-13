@@ -49,13 +49,9 @@ deviceDark.addEventListener('change', applyTheme);
   .top { display: flex; align-items: center; gap: 4px; }
   h1 { flex: 1; margin: 0; white-space: nowrap; font-size: 26px; font-weight: 800; letter-spacing: -.035em; }
   .top button { border: 0; padding: 0; min-width: 40px; display: flex; align-items: center; justify-content: center; gap: 4px; }
-  #refresh { font-size: 19px; font-weight: 500; }
   #status { display: block; color: var(--muted); font-size: 12px; padding-bottom: 8px; }
   #search { width: 100%; font: inherit; font-size: 16px; color: var(--text); background: var(--soft); border: 0; border-radius: 12px; padding: 10px 14px; margin-bottom: 10px; }
-  .tabs { display: flex; gap: 22px; overflow-x: auto; scrollbar-width: none; border-bottom: 1px solid var(--line); margin: 0 -18px; padding: 0 18px; }
-  .tabs button { flex: none; border: 0; border-bottom: 2px solid transparent; border-radius: 0; padding: 6px 0 8px; font-size: 14px; color: var(--muted); white-space: nowrap; }
-  .tabs button[aria-pressed="true"] { background: none; color: var(--text); border-bottom-color: var(--text); }
-  .tabs[hidden], #search[hidden] { display: none; }
+  #search[hidden] { display: none; }
 
   /* pan-y leaves up and down scrolling to the browser and sideways swipes to us. */
   main { padding: 14px 18px calc(env(safe-area-inset-bottom) + 90px); min-height: 75vh; touch-action: pan-y; overflow-x: hidden; }
@@ -80,7 +76,6 @@ deviceDark.addEventListener('change', applyTheme);
   .card.read .title, .card.read .thumb { opacity: .45; }
   .act { position: absolute; right: -7px; top: 9px; width: 36px; min-height: 30px; padding: 0; border: 0; font-size: 18px; font-weight: 400; color: var(--muted); }
   .act[aria-pressed="true"] { background: none; color: var(--text); }
-  .act.share { top: 41px; font-size: 14px; }
   .more { display: grid; grid-template-rows: 0fr; opacity: 0; visibility: hidden; transition: grid-template-rows .25s ease, opacity .2s, visibility .25s; }
   .more > div { overflow: hidden; min-height: 0; }
   .preview { margin: 10px 0 0; font-size: 14px; color: var(--muted); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; }
@@ -109,7 +104,6 @@ deviceDark.addEventListener('change', applyTheme);
   .lead .deal, .lead .source b { color: #fff; }
   .lead .card.read .title, .lead .card.read .thumb { opacity: .65; }
   .lead .act { right: 8px; top: 8px; color: #fff; background: rgba(0, 0, 0, .45); }
-  .lead .act.share { top: 48px; }
 
   .section { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin: 26px 0 0; padding-bottom: 6px; border-bottom: 2px solid var(--text); font-size: 17px; font-weight: 800; letter-spacing: -.02em; }
   .section small { margin-right: 8px; font-size: 11px; font-weight: 600; color: var(--muted); }
@@ -127,10 +121,21 @@ deviceDark.addEventListener('change', applyTheme);
   .filing a { display: inline-block; margin-top: 8px; font-size: 12px; font-weight: 700; color: var(--text); }
   .tag { font-size: 10.5px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); }
   a.row { display: block; border-bottom: 1px solid var(--line); padding: 13px 0; color: inherit; text-decoration: none; }
-  .desk { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 72px; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; padding: 14px 0; text-align: left; }
-  .desk b { display: block; font-size: 19px; font-weight: 800; letter-spacing: -.02em; }
-  .desk span { flex: 1; font-weight: 400; color: var(--muted); }
-  .desk i { font-style: normal; font-size: 13px; color: var(--muted); }
+  details > summary { display: flex; align-items: center; gap: 10px; min-height: 58px; padding: 10px 0; border-bottom: 1px solid var(--line); cursor: pointer; list-style: none; -webkit-tap-highlight-color: transparent; }
+  details > summary::-webkit-details-marker { display: none; }
+  details > summary::after { content: "+"; width: 16px; text-align: center; font-size: 20px; font-weight: 400; color: var(--muted); }
+  details[open] > summary::after { content: "−"; }
+  details > summary b { flex: 1; font-size: 17px; font-weight: 800; letter-spacing: -.02em; }
+  details > summary small, details > summary i { font-style: normal; font-size: 11px; font-weight: 600; color: var(--muted); }
+  details[open] > summary { border-bottom: 2px solid var(--text); }
+  .fold { padding-left: 2px; margin-bottom: 8px; }
+  details.company > summary { min-height: 50px; }
+  details.company > summary b { font-size: 15px; font-weight: 700; }
+  .all { display: block; margin: 8px 0 8px auto; min-height: 30px; border: 0; padding: 0; font-size: 12px; color: var(--muted); }
+  .back { border: 0; padding: 0; min-height: 30px; margin-bottom: 6px; color: var(--muted); }
+  .add { display: flex; gap: 8px; margin-bottom: 12px; }
+  .add input { flex: 1; min-width: 0; font: inherit; font-size: 16px; color: var(--text); background: var(--soft); border: 0; border-radius: 12px; padding: 10px 14px; }
+  .names { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
   #sentinel { height: 1px; }
   .period { display: flex; align-items: center; justify-content: space-between; margin: 4px 0 8px; font-weight: 600; }
   .period button { width: 40px; padding: 0; }
@@ -174,11 +179,9 @@ deviceDark.addEventListener('change', applyTheme);
         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.8 5.5 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.5-3.8-9S9.5 5.5 12 3z"/></svg>
         <span id="where">World</span>
       </button>
-      <button id="refresh" aria-label="Refresh" title="Refresh">↻</button>
     </div>
     <span id="status" role="status">Loading…</span>
     <input id="search" type="search" placeholder="Search a company or topic" aria-label="Search" hidden>
-    <div class="tabs" id="categories"></div>
   </div>
 </header>
 <main><div class="wrap">
@@ -221,12 +224,12 @@ const LABELS = Object.fromEntries(CATEGORIES);
 // The buttons at the bottom.
 const NAV = [
   ['today', 'Today', 'M4 5h16v14H4zM8 9h8M8 13h8M8 17h4'],
-  ['sections', 'Sections', 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z'],
-  ['saved', 'Saved', 'M6 4h12v17l-6-4-6 4z'],
+  ['markets', 'Markets', 'M4 19h16M5 15l5-5 3 3 6-7M15 6h4v4'],
+  ['watch', 'Watch list', 'M2 12s3.5-6.500 10-6.500S22 12 22 12s-3.500 6.500-10 6.500S2 12 2 12zM12 9.500a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5z'],
   ['find', 'Search', 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4'],
 ];
-const SECTIONS = [['today', 'Today'], ...DESKS];
-const PAGES = { today: 'Today', sections: 'Sections', saved: 'Saved' };
+const SECTIONS = [['today', 'Today'], ...DESKS]; // the order a swipe follows
+const PAGES = { today: 'Today', watch: 'Watch list' };
 const TOP = 3;
 const PAGE = 10;
 const MIN_FRESH = 5; // below this many, a section reaches further back
@@ -252,7 +255,6 @@ const openEvents = new Set(); // events whose other reports are showing
 let view = 'news'; // 'news' or 'trends', within Funding & M&A
 let deals = null;
 let filings = null;
-let filingGroup = 'all';
 
 // Kept on this device only: what you opened, what you saved, and your last visit.
 function stored(key) {
@@ -264,7 +266,20 @@ function stored(key) {
   }
 }
 const readLinks = new Set(stored('read'));
-let bookmarks = stored('bookmarks');
+let watching = stored('watching').filter((name) => typeof name === 'string');
+const openFolds = new Set(); // which lists are open, kept through refreshes
+
+const escapeName = (name) => name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+// Whole words only, so "Island" the company still needs the whole word.
+const mentions = (story, name) => new RegExp(`(^|[^a-z0-9])${escapeName(name)}($|[^a-z0-9])`, 'i')
+  .test([story.title, story.summary, story.ai?.company].filter(Boolean).join(' \n '));
+
+function setWatching(name, on) {
+  watching = watching.filter((n) => n.toLowerCase() !== name.toLowerCase());
+  if (on) watching.push(name);
+  localStorage.setItem('watching', JSON.stringify(watching));
+  render();
+}
 const lastVisit = Number(localStorage.getItem('visit')) || 0;
 const leaving = () => localStorage.setItem('visit', Date.now());
 addEventListener('pagehide', leaving);
@@ -468,28 +483,12 @@ function onePerEvent(stories) {
   }).sort((a, b) => b.date.localeCompare(a.date));
 }
 
-// The card with its save and share buttons beside it (not inside the link).
+// The card, with a share button beside it (not inside the link) where the phone has one.
 function toRow(story, top) {
   const row = el('div', top ? 'entry lead' : 'entry');
-  const save = el('button', 'act');
-  const show = () => {
-    const on = bookmarks.some((s) => s.link === story.link);
-    save.textContent = on ? '★' : '☆';
-    save.setAttribute('aria-pressed', String(on));
-    save.setAttribute('aria-label', on ? 'Remove from saved' : 'Save for later');
-  };
-  save.onclick = () => {
-    const on = bookmarks.some((s) => s.link === story.link);
-    const { others, stamp, ...plain } = story;
-    bookmarks = on ? bookmarks.filter((s) => s.link !== story.link) : [plain, ...bookmarks].slice(0, 100);
-    localStorage.setItem('bookmarks', JSON.stringify(bookmarks));
-    show();
-    if (category === 'saved') render();
-  };
-  show();
-  row.append(toCard(story, top), save);
+  row.append(toCard(story, top));
   if (navigator.share) {
-    const share = el('button', 'act share', '↗');
+    const share = el('button', 'act', '↗');
     share.setAttribute('aria-label', 'Share');
     share.onclick = () => navigator.share({ title: story.title, url: story.link }).catch(() => {});
     row.append(share);
@@ -561,29 +560,123 @@ const goTo = (id) => { pickCategory(id); window.scrollTo(0, 0); };
 // A lead picture is chosen from stories that have one, where possible.
 const leadOf = (stories) => pickTop(stories.filter((s) => s.image))[0] || pickTop(stories)[0];
 
-// Today: the lead story, then a few from each of the six sections.
+// A list that opens and closes, and stays that way when the page refreshes.
+function fold(id, className, summary, body) {
+  const box = el('details', className);
+  const head = el('summary', '');
+  head.append(...summary);
+  const inside = el('div', 'fold');
+  inside.append(...body);
+  box.open = openFolds.has(id);
+  box.ontoggle = () => { if (box.open) openFolds.add(id); else openFolds.delete(id); };
+  box.append(head, inside);
+  return box;
+}
+
+const FOLD = 5; // stories shown inside a list before "See all"
+
+// Today: the lead story, then the six sections as lists to open.
 function briefingView(stories) {
   const lead = leadOf(stories);
   if (!lead) return [el('div', 'empty', 'No stories here yet.')];
-  const out = [toEntry(lead, true)];
-  DESKS.forEach(([id, label], i) => {
+  return [toEntry(lead, true), ...DESKS.map(([id, label], i) => {
     const all = stories.filter((s) => s.desk === id);
-    const picked = pickTop(all.filter((s) => s.link !== lead.link));
-    out.push(heading(label, all.length ? `All ${all.length}` : '', () => goTo(id), i + 1));
-    out.push(...(picked.length ? picked.map((s) => toEntry(s)) : [el('p', 'note', 'Nothing new today.')]));
-  });
+    const rows = all.filter((s) => s.link !== lead.link);
+    const picked = pickTop(rows);
+    const shownRows = [...picked, ...rows.filter((s) => !picked.includes(s))].slice(0, FOLD);
+    const body = shownRows.length ? shownRows.map((s) => toEntry(s)) : [el('p', 'note', 'Nothing new today.')];
+    const more = el('button', 'all', `See all ${all.length} ›`);
+    more.onclick = () => goTo(id);
+    if (all.length) body.push(more);
+    return fold(id, 'desk', [el('small', '', String(i + 1).padStart(2, '0')), el('b', '', label), el('i', '', String(all.length))], body);
+  })];
+}
+
+function filingCard(f) {
+  const card = el('article', 'filing');
+  const when = new Date(`${f.date}T12:00:00`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+  card.append(el('div', 'tag', [f.form, ...f.items, when].join(' · ')));
+  if (f.summary) {
+    card.append(el('h3', '', `AI: ${f.summary.headline}`));
+    const points = el('ul', '');
+    points.append(...f.summary.points.map((point) => el('li', '', point)));
+    card.append(points);
+  } else {
+    card.append(el('h3', '', 'Summary not written yet.'));
+  }
+  const link = el('a', '', 'Read the filing ↗');
+  if (/^https:\/\/www\.sec\.gov\//.test(f.url)) link.href = f.url;
+  link.target = '_blank';
+  link.rel = 'noopener noreferrer';
+  card.append(link);
+  return card;
+}
+
+// Public markets: the market news, then each company with its filings and news.
+function marketsView(stories) {
+  const news = stories.filter((s) => s.desk === 'markets');
+  const out = [fold('market-news', 'desk', [el('b', '', 'Market news'), el('i', '', String(news.length))],
+    news.length ? news.slice(0, 15).map((s) => toEntry(s)) : [el('p', 'note', 'Nothing new today.')])];
+  if (region === 'IN') return [...out, el('p', 'note', 'Indian company filings are not covered yet.')];
+  if (filings === null) return [...out, el('div', 'empty', 'Loading companies…')];
+  if (filings === 'unavailable' || !filings.filings.length) return [...out, el('div', 'empty', 'Cannot load the company filings yet.')];
+
+  const groups = new Map();
+  for (const f of filings.filings) {
+    if (!groups.has(f.group)) groups.set(f.group, new Map());
+    const companies = groups.get(f.group);
+    companies.set(f.company, [...(companies.get(f.company) || []), f]);
+  }
+  for (const [group, companies] of groups) {
+    out.push(heading(group));
+    for (const [company, list] of [...companies].sort((a, b) => a[0].localeCompare(b[0]))) {
+      const about = stories.filter((s) => mentions(s, company));
+      const on = watching.some((n) => n.toLowerCase() === company.toLowerCase());
+      const watch = el('button', 'all', on ? '✓ On your watch list' : '+ Add to watch list');
+      watch.onclick = () => setWatching(company, !on);
+      const counts = `${list.length} ${list.length === 1 ? 'filing' : 'filings'} · ${about.length} news`;
+      out.push(fold(`co-${list[0].ticker}`, 'company', [el('b', '', company), el('i', '', counts)],
+        [watch, ...list.map(filingCard), ...about.slice(0, FOLD).map((s) => toEntry(s))]));
+    }
+  }
+  out.push(el('p', 'note', 'US filings only. Summaries are written by AI from part of each filing; check the filing before relying on a number.'));
   return out;
 }
 
-function sectionsView(stories) {
-  return DESKS.map(([id, label, about]) => {
-    const button = el('button', 'desk');
-    const words = el('span', '');
-    words.append(el('b', '', label), about);
-    button.append(words, el('i', '', `${stories.filter((s) => s.desk === id).length} ›`));
-    button.onclick = () => goTo(id);
-    return button;
-  });
+// The add box is made once, so typing survives a refresh.
+const addBox = (() => {
+  const form = el('form', 'add');
+  const input = el('input', '');
+  input.placeholder = 'Add a company';
+  input.setAttribute('aria-label', 'Add a company to the watch list');
+  form.append(input, el('button', '', 'Add'));
+  form.onsubmit = (event) => {
+    event.preventDefault();
+    const name = input.value.trim().slice(0, 60);
+    input.value = '';
+    if (name.length > 1) {
+      openFolds.add(`watch-${name.toLowerCase()}`);
+      setWatching(name, true);
+    }
+  };
+  return form;
+})();
+
+// Your companies (kept on this phone), plus matches from the team's list.
+function watchView(stories) {
+  const out = [addBox];
+  for (const name of watching) {
+    const hits = stories.filter((s) => mentions(s, name));
+    const remove = el('button', 'all', 'Remove from watch list');
+    remove.onclick = () => setWatching(name, false);
+    out.push(fold(`watch-${name.toLowerCase()}`, 'desk', [el('b', '', name), el('i', '', `${hits.length} news`)],
+      [...(hits.length ? hits.map((s) => toEntry(s)) : [el('p', 'note', 'No news in the last 5 days.')]), remove]));
+  }
+  const team = stories.filter((s) => s.watch);
+  if (team.length) out.push(heading('Team watch list'), ...team.map((s) => toEntry(s)));
+  if (!watching.length && !team.length) out.push(el('div', 'empty', 'Add a company to follow its news.'));
+  out.push(el('p', 'note', 'Your list stays on this phone.'));
+  return out;
 }
 
 function searchView(stories) {
@@ -597,16 +690,13 @@ function searchView(stories) {
 function render() {
   const searching = !$('search').hidden;
   const inDesk = DESKS.some(([id]) => id === category);
-  buttons($('categories'), SECTIONS, category, goTo);
-  $('categories').hidden = searching || !(inDesk || category === 'today');
   $('page').textContent = searching ? 'Search' : PAGES[category] || LABELS[category];
-  const here = searching ? 'find' : category === 'saved' ? 'saved' : category === 'today' ? 'today' : 'sections';
+  const here = searching ? 'find' : category === 'markets' || category === 'watch' ? category : 'today';
   document.querySelectorAll('#nav button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.page === here)));
   buttons($('regions'), REGIONS, region, pickRegion);
   $('where').textContent = REGIONS.find(([id]) => id === region)[1];
   $('map').classList.toggle('picked', region !== 'all');
   document.querySelectorAll('#map .country').forEach((c) => c.classList.toggle('selected', c.dataset.region === region));
-  document.querySelector('#categories [aria-pressed="true"]')?.scrollIntoView({ block: 'nearest', inline: 'center' });
   if (!news) return;
 
   const status = [news.updatedAt ? `Updated ${ago(news.updatedAt)}` : 'Not updated yet'];
@@ -621,11 +711,16 @@ function render() {
   const show = (nodes) => $('list').replaceChildren(...nodes);
   if (searching) return show(searchView(everything()));
   if (category === 'today') return show(briefingView(everything()));
-  if (category === 'sections') return show(sectionsView(everything()));
-  if (category === 'saved') return show(bookmarks.length ? bookmarks.map((s) => toEntry(s)) : [el('div', 'empty', 'Tap ☆ on a story to keep it here.')]);
+  if (category === 'watch') return show(watchView(everything()));
+  if (category === 'markets') return show(marketsView(everything()));
 
   // Rows above the stories: the kinds of tech, and a switch to filings or trends.
   const above = [];
+  if (inDesk) {
+    const back = el('button', 'back', '‹ Today');
+    back.onclick = () => goTo('today');
+    above.push(back);
+  }
   if (category === 'tech') {
     above.push(choices('chips', TECH, techArea, (id) => {
       techArea = id;
@@ -634,9 +729,7 @@ function render() {
       render();
     }));
   }
-  if (category === 'markets') above.push(viewSwitch([['news', 'News'], ['filings', 'Filings']]));
   if (hasTrends()) above.push(viewSwitch([['news', 'News'], ['trends', 'Trends']]));
-  if (view === 'filings') return show([...above, ...filingsView()]);
   if (view === 'trends') return show([...above, ...trendsView()]);
 
   const stories = everything().filter((s) => (category === 'tech' ? inTech(s) : inSection(s, category)));
@@ -660,39 +753,6 @@ async function loadFilings() {
     filings ??= 'unavailable';
   }
   render();
-}
-
-function filingsView() {
-  if (filings === null) return [el('div', 'empty', 'Loading filings…')];
-  if (filings === 'unavailable') return [el('div', 'empty', 'Cannot load the filings yet.')];
-  if (region === 'IN') return [el('div', 'empty', 'Indian company filings are not covered yet.')];
-  if (filings.needsSetup && !filings.filings.length) return [el('div', 'empty', 'Filings are not set up yet: the SEC_CONTACT secret is missing.')];
-
-  const groups = [['all', 'All'], ...new Set(filings.filings.map((f) => f.group))].map((g) => (Array.isArray(g) ? g : [g, g]));
-  const out = [choices('chips wrapping', groups, filingGroup, (id) => { filingGroup = id; render(); })];
-  const picked = filings.filings.filter((f) => filingGroup === 'all' || f.group === filingGroup);
-  if (!picked.length) out.push(el('div', 'empty', 'No recent filings.'));
-  for (const f of picked) {
-    const card = el('article', 'filing');
-    const when = new Date(`${f.date}T12:00:00`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
-    card.append(el('div', 'tag', [f.company, f.ticker, f.form, ...f.items, when].join(' · ')));
-    if (f.summary) {
-      card.append(el('h3', '', `AI: ${f.summary.headline}`));
-      const points = el('ul', '');
-      points.append(...f.summary.points.map((point) => el('li', '', point)));
-      card.append(points);
-    } else {
-      card.append(el('h3', '', 'Summary not written yet.'));
-    }
-    const link = el('a', '', 'Read the filing ↗');
-    if (/^https:\/\/www\.sec\.gov\//.test(f.url)) link.href = f.url;
-    link.target = '_blank';
-    link.rel = 'noopener noreferrer';
-    card.append(link);
-    out.push(card);
-  }
-  out.push(el('p', 'note', 'Annual and quarterly reports, and main announcements, from US filings. Summaries are written by AI from part of each filing; check the filing before relying on a number.'));
-  return out;
 }
 
 /* ---------- Trends ---------- */
@@ -899,10 +959,8 @@ async function update(manual) {
   note = '';
   try {
     if (STATIC) {
-      $('refresh').disabled = manual;
       await load(`news.json?t=${Date.now()}`);
     } else if (manual) {
-      $('refresh').disabled = true;
       $('status').textContent = 'Fetching the latest news…';
       await load('/api/refresh', { method: 'POST' });
       if (news.skipped) note = 'just refreshed, try again shortly';
@@ -913,7 +971,6 @@ async function update(manual) {
     note = STATIC ? 'Cannot load the news. Check your connection.' : 'Cannot reach the app. Is it still running?';
     $('status').textContent = note;
   }
-  $('refresh').disabled = false;
   render();
 }
 
@@ -955,9 +1012,8 @@ $('globe').onclick = () => $('sheet').showModal();
 $('close').onclick = () => $('sheet').close();
 // A tap on the dimmed area around the map closes it.
 $('sheet').addEventListener('click', (event) => { if (event.target === $('sheet')) $('sheet').close(); });
-$('refresh').onclick = () => { update(true); loadFilings(); if (view === 'trends') loadDeals(); };
 // Pick up the hourly refresh while the page stays open, and when you return to it.
-setInterval(() => update(false), 5 * 60 * 1000);
+setInterval(() => { update(false); loadFilings(); }, 5 * 60 * 1000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) { applyTheme(); update(false); } });
 // Swipe left for the next section, right for the previous one.
 let start = null;
@@ -972,8 +1028,10 @@ main.addEventListener('touchend', (event) => {
   start = null;
   // Ignore taps, short drags and mostly vertical movement.
   if (Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
-  const next = SECTIONS[SECTIONS.findIndex(([id]) => id === category) + (dx < 0 ? 1 : -1)];
-  if (!next || !$('search').hidden) return;
+  // Swiping moves between section pages; Today and the other pages stay put.
+  const at = SECTIONS.findIndex(([id]) => id === category);
+  const next = SECTIONS[at + (dx < 0 ? 1 : -1)];
+  if (at < 1 || !next || !$('search').hidden) return;
   pickCategory(next[0]);
   const list = $('list');
   list.classList.remove('from-right', 'from-left');
@@ -985,6 +1043,8 @@ window.addEventListener('scroll', showMore, { passive: true });
 drawMap();
 render();
 update(false);
+loadFilings(); // for the Markets page
+
 </script>
 </body>
 </html>

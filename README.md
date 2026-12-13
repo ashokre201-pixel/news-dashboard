@@ -11,14 +11,15 @@ feeds reported, so treat it as a sample, not a market record.
 
 Six, in reading order: Global policy, VC policy, Public markets, Tech, Venture
 and Startups. Tech can be narrowed to Next-gen, Applied or Physical AI,
-Frontier AI, Cyber or SaaS. Public markets has a Filings view, and Venture has
+Frontier AI, Cyber or SaaS. The Markets page lists each company with its filings,
+and the Watch list page follows companies you add on your phone. Venture has
 deal Trends. The AI decides where each story goes; the rules are in `ai.js`,
 a first guess without AI is `deskOf` in `reader.js`, and the sources are in
 `feeds.js`.
 
 ## Public company filings
 
-Public markets → Filings lists recent SEC filings (10-K, 10-Q and main 8-K
+The Markets page lists recent SEC filings (10-K, 10-Q and main 8-K
 announcements) for the companies in `companies.js`, each with a short AI summary.
 The SEC asks automated readers to identify themselves, so add a GitHub secret
 named `SEC_CONTACT` with a contact email. Without it, filings are skipped.
