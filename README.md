@@ -7,6 +7,13 @@ Each run adds new funding rounds, M&A and new funds to `deals.json` on the
 `deals-data` branch (see `history.js` and `save-deals.sh`). It holds only what the
 feeds reported, so treat it as a sample, not a market record.
 
+## Sections
+
+Global & Policy, Public cos, Frontier AI, AI & Tech (Next-gen, Applied,
+Physical), Cyber, SaaS, and Funding & M&A. Frontier AI, Cyber and SaaS gather
+stories from the other sections. The AI decides where each story goes; the
+rules are in `ai.js` and the sources in `feeds.js`.
+
 ## Public company filings
 
 The Public cos tab lists recent SEC filings (10-K, 10-Q and main 8-K

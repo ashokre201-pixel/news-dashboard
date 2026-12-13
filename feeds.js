@@ -30,6 +30,14 @@ export const FEEDS = [
   { name: 'Google News', topic: 'cyber funding', region: 'IN', type: 'funding', fundingOnly: true, cyber: true,
     url: googleNews('India (cybersecurity OR "security startup") (raises OR funding OR acquires) when:5d', 'IN') },
 
+  // Frontier AI companies, SaaS, physical AI, and policy that affects tech and venture.
+  { name: 'Google News', topic: 'frontier AI', region: 'US', type: 'tech', url: googleNews('(Anthropic OR OpenAI OR xAI OR "Mistral AI" OR Perplexity) when:1d', 'US') },
+  { name: 'Google News', topic: 'SaaS', region: 'US', type: 'funding', fundingOnly: true, url: googleNews('(SaaS OR "enterprise software") (raises OR funding OR acquires) when:3d', 'US') },
+  { name: 'Google News', topic: 'SaaS', region: 'IN', type: 'funding', fundingOnly: true, url: googleNews('India SaaS (raises OR funding OR acquires) when:5d', 'IN') },
+  { name: 'Google News', topic: 'physical AI', region: 'US', type: 'tech', url: googleNews('("physical AI" OR "humanoid robot" OR "robotics startup") when:2d', 'US') },
+  { name: 'Google News', topic: 'policy', region: 'US', type: 'macro', url: googleNews('("AI regulation" OR "export controls" OR antitrust OR tariffs) (technology OR startups OR "venture capital") when:2d', 'US') },
+  { name: 'Google News', topic: 'policy', region: 'IN', type: 'macro', url: googleNews('India (policy OR regulation OR rules) (startups OR "venture capital" OR AI OR technology) when:3d', 'IN') },
+
   // India
   { name: 'ET Tech', region: 'IN', type: 'tech', url: 'https://economictimes.indiatimes.com/tech/rssfeeds/13357270.cms' },
   { name: 'Mint Tech', region: 'IN', type: 'tech', url: 'https://www.livemint.com/rss/technology' },

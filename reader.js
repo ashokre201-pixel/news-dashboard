@@ -2,7 +2,7 @@
 import { FEEDS } from './feeds.js';
 
 const MAX_AGE_DAYS = 5;
-const MAX_PER_GROUP = 80; // per category + region
+const MAX_PER_GROUP = 100; // per category + region
 
 // A money word after a "raise" verb, or an explicit round name. "Raises concerns" does not match.
 const FUNDING = new RegExp(
@@ -24,6 +24,11 @@ const RETAIL_FUND = /mutual fund|index fund|\bETFs?\b|\bNFO\b/i;
 
 export const isDeal = (title) =>
   !IPO.test(title) && !RETAIL_FUND.test(title) && (FUNDING.test(title) || MNA.test(title) || FUND_RAISE.test(title));
+
+// First guesses for the other sections, also replaced by the AI's judgement.
+export const FRONTIER = /\b(Anthropic|OpenAI|xAI|Mistral|DeepSeek|Perplexity|Cohere|Thinking Machines|Safe Superintelligence|Sarvam)\b/;
+export const SAAS = /\bSaaS\b|\b(enterprise|business) software\b/i;
+export const PHYSICAL = /\b(physical AI|robot(s|ics|axi)?|humanoids?|self-driving|autonomous (vehicles?|driving)|drones?)\b/i;
 
 // Stock-market listings are not venture rounds.
 const IPO = /\bIPOs?\b|public issue|price band/i;
@@ -143,6 +148,9 @@ function toStory(item, feed) {
     region,
     category,
     cyber: feed.cyber === true || CYBER.test(title),
+    frontier: FRONTIER.test(title),
+    saas: feed.topic === 'SaaS' || SAAS.test(title),
+    aiArea: PHYSICAL.test(title) ? 'Physical' : '',
     date: new Date(Math.min(item.date, Date.now())).toISOString(),
   };
 }

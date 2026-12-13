@@ -183,9 +183,12 @@ deviceDark.addEventListener('change', applyTheme);
 <script>
 // Set only on the published GitHub site, where there is no app to call.
 const STATIC = window.STATIC;
-const CATEGORIES = [['all', 'All'], ['tech', 'Tech & AI'], ['funding', 'Funding & M&A'], ['cyber', 'Cyber'], ['public', 'Public cos'], ['macro', 'Macro']];
-// Cyber is a lens across the others: a cyber deal is in both Funding and Cyber.
-const inSection = (story, id) => id === 'all' || (id === 'cyber' ? story.cyber === true : story.category === id);
+const CATEGORIES = [['all', 'All'], ['macro', 'Global & Policy'], ['public', 'Public cos'], ['frontier', 'Frontier AI'], ['tech', 'AI & Tech'],
+  ['cyber', 'Cyber'], ['saas', 'SaaS'], ['funding', 'Funding & M&A']];
+const AI_AREAS = [['all', 'All'], ['Next-gen', 'Next-gen'], ['Applied', 'Applied'], ['Physical', 'Physical']];
+// Cyber, Frontier AI and SaaS cut across the others: a cyber deal is in both Funding and Cyber.
+const LENSES = ['cyber', 'frontier', 'saas'];
+const inSection = (story, id) => id === 'all' || (LENSES.includes(id) ? story[id] === true : story.category === id);
 const hasTrends = () => category === 'funding' || category === 'cyber';
 const LABELS = Object.fromEntries(CATEGORIES);
 const TOP = 3;
@@ -211,6 +214,7 @@ const openEvents = new Set(); // events whose other reports are showing
 let view = 'news'; // 'news' or 'trends', within Funding & M&A
 let deals = null;
 let filings = null;
+let aiArea = 'all';
 let filingGroup = 'all';
 const trend = { period: 'month', back: 0, type: 'all', sector: '' };
 const PERIODS = [['month', 'Month'], ['quarter', 'Quarter'], ['year', 'Year']];
@@ -352,7 +356,8 @@ function toCard(story, top) {
   words.append(el('div', 'title', story.stamp ? `${story.title} ${story.stamp}` : story.title));
   const tags = el('div', 'tags');
   if (story.watch) tags.append(el('div', 'tag watch', `★ Watch list${story.watchStage ? ` · ${story.watchStage}` : ''}`));
-  if (category === 'all' || category === 'cyber') tags.append(el('div', 'tag', LABELS[story.category]));
+  if (category === 'all' || LENSES.includes(category)) tags.append(el('div', 'tag', LABELS[story.category]));
+  if (category === 'tech' && story.aiArea) tags.append(el('div', 'tag', story.aiArea));
   if (category === 'cyber' && story.area) tags.append(el('div', 'tag', story.area));
   if (tags.childElementCount) words.append(tags);
   head.append(thumbnail(story), words);
@@ -472,11 +477,18 @@ function render() {
   }
 
   const stories = inWindow(onePerEvent(news.stories.filter((s) => !s.hidden && (region === 'all' || s.region === region))))
-    .filter((s) => inSection(s, category));
+    .filter((s) => inSection(s, category) && (category !== 'tech' || aiArea === 'all' || s.aiArea === aiArea));
+  // In AI & Tech, a row to narrow to one kind of AI.
+  const areas = category !== 'tech' ? null : choices('chips wrapping', AI_AREAS, aiArea, (id) => {
+    aiArea = id;
+    shown = PAGE;
+    render();
+  });
   if (!stories.length) {
     rest = [];
     $('list').replaceChildren(el('div', 'empty', 'No stories here yet.'));
     if (hasTrends()) $('list').prepend(viewSwitch());
+    if (areas) $('list').prepend(areas);
     return;
   }
   // In Cyber, stories about companies on the watch list come first, under their own heading.
@@ -488,6 +500,7 @@ function render() {
   $('list').replaceChildren(el('h2', 'section', 'Top stories'), ...top.map((s) => toEntry(s, true)));
   if (watched.length) $('list').prepend(el('h2', 'section', 'On the watch list'), ...watched.map((s) => toEntry(s, true)));
   if (hasTrends()) $('list').prepend(viewSwitch());
+  if (areas) $('list').prepend(areas);
   if (rest.length) $('list').append(el('h2', 'section', 'More stories'), ...rest.slice(0, shown).map((s) => toEntry(s)));
 }
 
