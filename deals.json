@@ -1,6 +1,23 @@
 [
  {
   "date": "2026-12-13",
+  "type": "round",
+  "sector": "AI & models",
+  "area": "",
+  "region": "US",
+  "company": "Blunom",
+  "amount": "$2M",
+  "currency": "USD",
+  "value": 2000000,
+  "stage": "Pre-seed",
+  "investors": "",
+  "title": "Blunom Raises $2 Million In Pre-Seed Funding To Expand Sovereign AI Operating System",
+  "source": "Pulse 2.0",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPdFh5MDlfekI4M3lnYVIxaFJGa1phSnJjdnByX25ubFNVUlItV2FVVk1YVUsyYjRHYzlRdjRTblFlRk1VMTRCTGJQalZMa1ozMHRqdFprNW1qVmZfMTlxMi1vM1J5MlpUeGtQY0d5SkF4ZHJpLWdHdEI5a296c05lcldNQWNGRW1sZEh1Sng5TnduVDRBWkNGb3I3cTFqcTF2OWxhaDFB?oc=5"
+ },
+ {
+  "date": "2026-12-13",
   "type": "fund",
   "sector": "Cybersecurity",
   "area": "Other cyber",
@@ -19,6 +36,23 @@
  {
   "date": "2026-12-13",
   "type": "round",
+  "sector": "Cybersecurity",
+  "area": "Other cyber",
+  "region": "US",
+  "company": "Defendify",
+  "amount": "$8M",
+  "currency": "USD",
+  "value": 8000000,
+  "stage": "Series B",
+  "investors": "",
+  "title": "Defendify Raises $8 Million In Series B Funding To Expand AI-Powered Cybersecurity Platform",
+  "source": "Pulse 2.0",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNd1V4eW55VzBxTlNZWVkyamZlMkhnVVB6NWVhZUd5WlZUazNrc2t2LWVKaDNhQmxvbXFRdTk2Nl9DdnhvZnFXVmdDREZxYzU5YzhxdVMyT0ppYm9qQXJZWkx0by1mSnpZM0diY25YUXpadnVhenZwWWoycEdhV2JCMW5Leld5WHNUcTkwcjM5amozeWxYZGtmWTBrUWR3bC1LaTFPZHpreE1IejRxaWc4?oc=5"
+ },
+ {
+  "date": "2026-12-13",
+  "type": "round",
   "sector": "Other",
   "area": "",
   "region": "US",
@@ -32,6 +66,40 @@
   "source": "Wowtale",
   "known": false,
   "link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE9hX1RIV1JGVUFPblpsd0JVVFA4a3VfcDU4Si0xOGJTUU9iUVY1Q3E2UF91NzFMMXdsUXVtMS1vWjduei0yRnNTSDdVQkhLMm9MSVg4?oc=5"
+ },
+ {
+  "date": "2026-12-13",
+  "type": "ma",
+  "sector": "Other",
+  "area": "",
+  "region": "US",
+  "company": "MyCartage",
+  "amount": "",
+  "currency": null,
+  "value": null,
+  "stage": "M&A",
+  "investors": "Buyer: CargoSprint",
+  "title": "CargoSprint Acquires MyCartage To Expand AI-Powered Air Cargo Logistics Platform",
+  "source": "Pulse 2.0",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNNXdvUzBqREg5XzgyN2F4SGtnblNxMjhjSG9tTmh3WFp4UlpiVVU0YlVrcGVOLXFqSktsaVRlUnpCR0w2MGJMUTlYeHZjb1VKS1JNaWthRTlnNWtyalNVTUpuM0hYRy1DenhWMG1PZ2FfYmIzTG5TendBNmhiVEE5MVBxQmEtMnFlemtPVjdnM2FvMnkySFBPS2VOZDgzb2szamc?oc=5"
+ },
+ {
+  "date": "2026-12-13",
+  "type": "ma",
+  "sector": "Enterprise SaaS",
+  "area": "",
+  "region": "US",
+  "company": "Neubus",
+  "amount": "",
+  "currency": null,
+  "value": null,
+  "stage": "M&A",
+  "investors": "Buyer: Kofile Technologies",
+  "title": "Kofile Technologies Acquires Neubus To Expand AI-Powered Government Information Management Solutions",
+  "source": "Pulse 2.0",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNcDkxcFpDeXJZcGVFZlpncjROT2MyUE9UMFlnX0xuRF9kQ2tVaEVteERKY0EwRXZtV0E0eXNYc1BIQmxFTGtKT09nSzNiOHgzR0JHUTMtcTladWdoUmpZdGJIUEhGQWxhQ2FWTjMtdWpYUW9jNDFlYm1ZYUhiT3RCMWREcl9Bc1hYTlhzdFU0Y3ZQa1JzR2g5SjlieGdBYkVDVkxKWFU4N0FyV2NaZWtaMXBKWnhKTC12R0hnTA?oc=5"
  },
  {
   "date": "2026-12-13",
@@ -497,7 +565,7 @@
   "amount": "$31M",
   "currency": "USD",
   "value": 31000000,
-  "stage": "",
+  "stage": "Seed",
   "investors": "",
   "title": "LatentWorlds raises $31 million to build data infrastructure for physical AI",
   "source": "Robotics & Automation News",
@@ -1617,7 +1685,8 @@
   "title": "GEP Acquires PureCode AI to Accelerate Quantum Intelligence Platform",
   "source": "Supply & Demand Chain Executive",
   "known": false,
-  "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNWktncG9PdVdmSW9qRGYwZFROcjAxTHdScjQ0RzMwOGZPMEVpZjJzWWFOSEFqSkkxRDVNLVZLRHBoQjFhcUpzMGR2R0VMUHAyUjE2cFZsYWZ5dFdnR2h4cUlfc0RfQk9UeGpDR2lqSHgtaDVRam9WR3U1NU4waDVtYlM2cDM2dHlUNzlXM0M4cTJQbGpJeDBoRDFzS0tFTkVQSFBwREhiM1FHRmZfek95Rg?oc=5"
+  "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNWktncG9PdVdmSW9qRGYwZFROcjAxTHdScjQ0RzMwOGZPMEVpZjJzWWFOSEFqSkkxRDVNLVZLRHBoQjFhcUpzMGR2R0VMUHAyUjE2cFZsYWZ5dFdnR2h4cUlfc0RfQk9UeGpDR2lqSHgtaDVRam9WR3U1NU4waDVtYlM2cDM2dHlUNzlXM0M4cTJQbGpJeDBoRDFzS0tFTkVQSFBwREhiM1FHRmZfek95Rg?oc=5",
+  "area": ""
  },
  {
   "date": "2026-12-08",
@@ -2018,7 +2087,8 @@
   "title": "Chinese AI Materials Startup Kairos Raises Nearly USD100 Million in Latest Funding Round",
   "source": "Yicai Global",
   "known": false,
-  "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOSG5MUkwtcHJ5Q3JZU3UzaUM0ZVBsLTFPeXpUVmg1UEdudlpYNUJ3N1FMMEx5ZnN4TlRGUjRnMU5nVks4TW1Lc2lDQVlFU0p6T2E1MEpmTDdqOURpT0ZDc01UZnJtWmpocUdsVDUyNzFGdlE5c2VwTVhTVWRKMVQteFdBWXV0NXd0UWFlT0lzMmxuSDN0bldBWW1kOXNjVk43bzBKdVlyV0ludmpQUllnSEtZWlRyLW83UDhzS2dR?oc=5"
+  "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOSG5MUkwtcHJ5Q3JZU3UzaUM0ZVBsLTFPeXpUVmg1UEdudlpYNUJ3N1FMMEx5ZnN4TlRGUjRnMU5nVks4TW1Lc2lDQVlFU0p6T2E1MEpmTDdqOURpT0ZDc01UZnJtWmpocUdsVDUyNzFGdlE5c2VwTVhTVWRKMVQteFdBWXV0NXd0UWFlT0lzMmxuSDN0bldBWW1kOXNjVk43bzBKdVlyV0ludmpQUllnSEtZWlRyLW83UDhzS2dR?oc=5",
+  "area": ""
  },
  {
   "date": "2026-12-07",
@@ -2387,7 +2457,8 @@
   "title": "Google acquires Crusoe's Wyoming data center site",
   "source": "Digg",
   "known": false,
-  "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9KRkQ5MGp6ZHZrbHNUTFdqSXlzQ2dSWkRDR1F2MW50cmQ3U0dDS2FNbXdGYUJYdDZmbzZIRVF0Q0RCQjM2dmRVVVU1TXU0a1o2NlE?oc=5"
+  "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9KRkQ5MGp6ZHZrbHNUTFdqSXlzQ2dSWkRDR1F2MW50cmQ3U0dDS2FNbXdGYUJYdDZmbzZIRVF0Q0RCQjM2dmRVVVU1TXU0a1o2NlE?oc=5",
+  "area": ""
  },
  {
   "date": "2026-12-06",
