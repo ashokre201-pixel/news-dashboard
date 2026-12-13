@@ -69,6 +69,23 @@
  },
  {
   "date": "2026-12-12",
+  "type": "round",
+  "sector": "Enterprise SaaS",
+  "area": "",
+  "region": "US",
+  "company": "Broccoli AI",
+  "amount": "$52M",
+  "currency": "USD",
+  "value": 52000000,
+  "stage": "",
+  "investors": "",
+  "title": "Broccoli AI raises $52 million across two rounds for home-services AI agents",
+  "source": "Digg",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMiREFVX3lxTFBUd1VjT3JydlB2WjZPS205c1AwNVdMdFRKWGliVHFNU1VWWjJWdjVmYkVQc0xXNFluV3pjck1ZcW5ZTHBx?oc=5"
+ },
+ {
+  "date": "2026-12-12",
   "type": "ma",
   "sector": "Dev tools & data",
   "region": "US",
@@ -438,6 +455,23 @@
  },
  {
   "date": "2026-12-11",
+  "type": "round",
+  "sector": "Dev tools & data",
+  "area": "",
+  "region": "US",
+  "company": "LatentWorlds",
+  "amount": "$31M",
+  "currency": "USD",
+  "value": 31000000,
+  "stage": "",
+  "investors": "",
+  "title": "LatentWorlds raises $31 million to build data infrastructure for physical AI",
+  "source": "Robotics & Automation News",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNNXE0eEpoQkhMa21HNDFTMy1rajBUVjB6XzdmelpIOEtuT196R3RLeGdDT19ZOEJIQXk4WVV3WUpZS0tvdjdkblZ3X1VwYnJqSXpXM0djUmQ5Wk90Xy1PWE1QQXlKS2xMUG5lUml6Y3k2ZTlhVG9sdmU2ejQ1X0ViVkRvQ3Q3X0tIWkVWd2pkdmEwaXo1dGxmRjVHRVV5RlVQRVJjeXNUOGdHbFdLMktZTFNXSDVTY2ZnVHVDX2pKSE9vSDk0QUk4X2tVQUY?oc=5"
+ },
+ {
+  "date": "2026-12-11",
   "type": "ma",
   "sector": "Cybersecurity",
   "area": "Security operations",
@@ -803,7 +837,8 @@
   "title": "Aussie expat who sold his last startup to AWS, aged 25, raises $62m Series A for his Salesforce rival, Hercules",
   "source": "Startup Daily",
   "known": false,
-  "link": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxOMFdONUpvbVpFaFBtUjRJVUJ2MWdZaHE4YVliMGpQNnlINExqeGt3dVNHMkU2cUc3Yy00Zk0wdGRzU3JTS1VGMVpINVFFNHFieUZadERnVWx3bGZiYko5N1BuNUsydXM0OU80YXdqRUJJSFVISy1jV3phdjBZZldYWk4xUGJ2djNBbmxETmFJTllabTM3ZlBPSFpzVF9tRTQ0b3YyUmI5YkQtMExhVTVZR1VDd1B5SEdwblJhUHN2WDE4YnhGT09tZXctd0lOSG43dE9rMm1kN2t0dkpvZGJqRDM4ZkVPdw?oc=5"
+  "link": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxOMFdONUpvbVpFaFBtUjRJVUJ2MWdZaHE4YVliMGpQNnlINExqeGt3dVNHMkU2cUc3Yy00Zk0wdGRzU3JTS1VGMVpINVFFNHFieUZadERnVWx3bGZiYko5N1BuNUsydXM0OU80YXdqRUJJSFVISy1jV3phdjBZZldYWk4xUGJ2djNBbmxETmFJTllabTM3ZlBPSFpzVF9tRTQ0b3YyUmI5YkQtMExhVTVZR1VDd1B5SEdwblJhUHN2WDE4YnhGT09tZXctd0lOSG43dE9rMm1kN2t0dkpvZGJqRDM4ZkVPdw?oc=5",
+  "area": ""
  },
  {
   "date": "2026-12-10",
