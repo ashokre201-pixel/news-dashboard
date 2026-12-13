@@ -129,7 +129,7 @@ async function summarise(filing, text, apiKey, model) {
     signal: AbortSignal.timeout(90000),
     body: JSON.stringify({
       model,
-      max_tokens: 1500,
+      max_tokens: 3000,
       messages: [
         { role: 'system', content: INSTRUCTIONS },
         { role: 'user', content: `${about}\n\n${text}` },
