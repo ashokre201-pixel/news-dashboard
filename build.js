@@ -5,23 +5,24 @@ import { enrich, DEFAULT_MODEL } from './ai.js';
 import { updateDeals } from './history.js';
 import { groupEvents } from './group.js';
 import { loadWatchlist, markWatched } from './watch.js';
+import { collectFilings } from './filings.js';
 
-const { SITE_URL, OPENROUTER_API_KEY, OPENROUTER_MODEL, GITHUB_REPOSITORY } = process.env;
+const { SITE_URL, OPENROUTER_API_KEY, OPENROUTER_MODEL, GITHUB_REPOSITORY, SEC_CONTACT } = process.env;
 const site = new URL('./site/', import.meta.url);
 
 // The last published news, so each story is only sent to the AI once.
-async function loadPrevious() {
+async function loadPrevious(name, empty) {
   try {
-    if (!SITE_URL) return JSON.parse(await readFile(new URL('news.json', site), 'utf8'));
-    const response = await fetch(`${SITE_URL.replace(/\/$/, '')}/news.json?t=${Date.now()}`, { signal: AbortSignal.timeout(15000) });
+    if (!SITE_URL) return JSON.parse(await readFile(new URL(name, site), 'utf8'));
+    const response = await fetch(`${SITE_URL.replace(/\/$/, '')}/${name}?t=${Date.now()}`, { signal: AbortSignal.timeout(15000) });
     if (response.ok) return await response.json();
   } catch {
     // First run: nothing published yet.
   }
-  return { updatedAt: null, stories: [] };
+  return empty;
 }
 
-const previous = await loadPrevious();
+const previous = await loadPrevious('news.json', { updatedAt: null, stories: [] });
 const news = await collectNews(previous.stories);
 // Stop here so the site that is already published stays up.
 if (news.allFailed) throw new Error('Every news source failed. Keeping the previous site.');
@@ -32,6 +33,13 @@ await groupEvents(news.stories, previous.stories, { apiKey: OPENROUTER_API_KEY, 
 const watchlist = await loadWatchlist();
 console.log(`Watch list: ${watchlist.length} companies, ${markWatched(news.stories, watchlist)} stories name one`);
 console.log(`Repeat coverage: ${news.stories.filter((s) => s.event).length} stories share an event`);
+
+const filings = await collectFilings(await loadPrevious('filings.json', {}), {
+  contact: SEC_CONTACT,
+  apiKey: OPENROUTER_API_KEY,
+  model: OPENROUTER_MODEL || DEFAULT_MODEL,
+});
+console.log(filings.needsSetup ? 'Filings: skipped, SEC_CONTACT is not set' : `Filings: ${filings.filings.length}, ${filings.filings.filter((f) => f.summary).length} summarised`);
 
 // Add new deals to the running list. It is only missing before the very first save;
 // a damaged file stops the run rather than being overwritten.
@@ -57,6 +65,7 @@ await mkdir(site, { recursive: true });
 await writeFile(new URL('index.html', site), html.replace(marker, () => `<script>window.STATIC = ${config};</script>`));
 await writeFile(new URL('news.json', site), JSON.stringify(news));
 await writeFile(new URL('deals.json', site), JSON.stringify(list));
+await writeFile(new URL('filings.json', site), JSON.stringify(filings));
 
 const labelled = news.stories.filter((s) => s.ai).length;
 console.log(`${news.stories.length} stories, ${news.failed.length} feeds failed, AI ${news.aiOn ? `labelled ${labelled}` : 'off (no key)'}`);

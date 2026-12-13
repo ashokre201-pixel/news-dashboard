@@ -7,6 +7,15 @@ Each run adds new funding rounds, M&A and new funds to `deals.json` on the
 `deals-data` branch (see `history.js` and `save-deals.sh`). It holds only what the
 feeds reported, so treat it as a sample, not a market record.
 
+## Public company filings
+
+The Public cos tab lists recent SEC filings (10-K, 10-Q and main 8-K
+announcements) for the companies in `companies.js`, each with a short AI summary.
+The SEC asks automated readers to identify themselves, so add a GitHub secret
+named `SEC_CONTACT` with a contact email. Without it, filings are skipped.
+At most 6 new summaries are written per hourly run. Indian filings are not
+covered yet.
+
 ## Cyber section and watch list
 
 The Cyber tab collects cybersecurity news and deals from every section, and its

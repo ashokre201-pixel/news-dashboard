@@ -55,7 +55,7 @@ deviceDark.addEventListener('change', applyTheme);
   #refresh { width: 40px; padding: 0; font-size: 18px; }
   .info { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 12px; color: var(--muted); font-size: 12px; margin: 4px 0 10px; }
   #theme { margin-left: auto; min-height: 28px; padding: 2px 10px; font-size: 12px; }
-  .tabs { display: flex; gap: 6px; }
+  .tabs { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding: 2px; }
   .tabs button { flex: 1 1 auto; white-space: nowrap; padding-left: 6px; padding-right: 6px; font-size: 13px; }
   /* pan-y leaves up and down scrolling to the browser and sideways swipes to us. */
   main { padding: 12px 14px calc(env(safe-area-inset-bottom) + 28px); min-height: 75vh; touch-action: pan-y; overflow-x: hidden; }
@@ -107,6 +107,11 @@ deviceDark.addEventListener('change', applyTheme);
   .tag { font-size: 11px; font-weight: 600; color: var(--accent); margin-top: 6px; }
   .tags { display: flex; flex-wrap: wrap; gap: 4px 10px; }
   .tag.watch { color: var(--deal); }
+  .chips.wrapping { flex-wrap: wrap; }
+  .filing { display: block; background: var(--card); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow); padding: 14px; margin-bottom: 10px; overflow-wrap: anywhere; }
+  .filing h3 { margin: 6px 0 0; font-size: 15px; line-height: 1.38; font-weight: 600; }
+  .filing ul { margin: 8px 0 0; padding-left: 18px; font-size: 14px; color: var(--muted); }
+  .filing a { display: inline-block; margin-top: 8px; font-size: 12px; font-weight: 700; color: var(--accent); text-decoration: none; }
   #sentinel { height: 1px; }
   .switch, .chips { display: flex; gap: 6px; margin-bottom: 10px; }
   .switch button, .chips button { flex: 1; font-size: 13px; padding-left: 6px; padding-right: 6px; white-space: nowrap; }
@@ -178,7 +183,7 @@ deviceDark.addEventListener('change', applyTheme);
 <script>
 // Set only on the published GitHub site, where there is no app to call.
 const STATIC = window.STATIC;
-const CATEGORIES = [['all', 'All'], ['tech', 'Tech & AI'], ['funding', 'Funding & M&A'], ['cyber', 'Cyber'], ['macro', 'Macro']];
+const CATEGORIES = [['all', 'All'], ['tech', 'Tech & AI'], ['funding', 'Funding & M&A'], ['cyber', 'Cyber'], ['public', 'Public cos'], ['macro', 'Macro']];
 // Cyber is a lens across the others: a cyber deal is in both Funding and Cyber.
 const inSection = (story, id) => id === 'all' || (id === 'cyber' ? story.cyber === true : story.category === id);
 const hasTrends = () => category === 'funding' || category === 'cyber';
@@ -205,6 +210,8 @@ let rest = [];
 const openEvents = new Set(); // events whose other reports are showing
 let view = 'news'; // 'news' or 'trends', within Funding & M&A
 let deals = null;
+let filings = null;
+let filingGroup = 'all';
 const trend = { period: 'month', back: 0, type: 'all', sector: '' };
 const PERIODS = [['month', 'Month'], ['quarter', 'Quarter'], ['year', 'Year']];
 const TYPES = [['all', 'All'], ['round', 'VC rounds'], ['ma', 'M&A'], ['fund', 'New funds']];
@@ -237,6 +244,7 @@ function buttons(container, options, current, pick) {
 
 function pickCategory(id) {
   localStorage.setItem('tab', category = id);
+  if (id === 'public') loadFilings();
   shown = PAGE;
   render();
   window.scrollTo(0, 0);
@@ -441,7 +449,8 @@ function render() {
   $('map').classList.toggle('picked', region !== 'all');
   document.querySelectorAll('#map .country').forEach((c) => c.classList.toggle('selected', c.dataset.region === region));
   const trends = hasTrends() && view === 'trends';
-  document.querySelector('.hint').hidden = trends;
+  document.querySelector('.hint').hidden = trends || category === 'public';
+  document.querySelector('#categories [aria-pressed="true"]')?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
   if (!news) return;
 
   const status = [news.updatedAt ? `Updated ${ago(news.updatedAt)}` : 'Not updated yet'];
@@ -449,6 +458,12 @@ function render() {
   if (news.aiError) status.push('AI summaries unavailable');
   if (note) status.push(note);
   $('status').textContent = status.join(' · ');
+
+  if (category === 'public') {
+    rest = [];
+    $('list').replaceChildren(...filingsView());
+    return;
+  }
 
   if (trends) {
     rest = [];
@@ -474,6 +489,51 @@ function render() {
   if (watched.length) $('list').prepend(el('h2', 'section', 'On the watch list'), ...watched.map((s) => toEntry(s, true)));
   if (hasTrends()) $('list').prepend(viewSwitch());
   if (rest.length) $('list').append(el('h2', 'section', 'More stories'), ...rest.slice(0, shown).map((s) => toEntry(s)));
+}
+
+/* ---------- Public company filings ---------- */
+async function loadFilings() {
+  try {
+    const response = await fetch(STATIC ? `filings.json?t=${Date.now()}` : '/api/filings');
+    if (!response.ok) throw new Error(response.status);
+    filings = await response.json();
+  } catch {
+    filings ??= 'unavailable';
+  }
+  render();
+}
+
+function filingsView() {
+  if (filings === null) return [el('div', 'empty', 'Loading filings…')];
+  if (filings === 'unavailable') return [el('div', 'empty', 'Cannot load the filings yet.')];
+  if (region === 'IN') return [el('div', 'empty', 'Indian company filings are not covered yet.')];
+  if (filings.needsSetup && !filings.filings.length) return [el('div', 'empty', 'Filings are not set up yet: the SEC_CONTACT secret is missing.')];
+
+  const groups = [['all', 'All'], ...new Set(filings.filings.map((f) => f.group))].map((g) => (Array.isArray(g) ? g : [g, g]));
+  const out = [choices('chips wrapping', groups, filingGroup, (id) => { filingGroup = id; render(); })];
+  const picked = filings.filings.filter((f) => filingGroup === 'all' || f.group === filingGroup);
+  if (!picked.length) out.push(el('div', 'empty', 'No recent filings.'));
+  for (const f of picked) {
+    const card = el('article', 'filing');
+    const when = new Date(`${f.date}T12:00:00`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+    card.append(el('div', 'tag', [f.company, f.ticker, f.form, ...f.items, when].join(' · ')));
+    if (f.summary) {
+      card.append(el('h3', '', `AI: ${f.summary.headline}`));
+      const points = el('ul', '');
+      points.append(...f.summary.points.map((point) => el('li', '', point)));
+      card.append(points);
+    } else {
+      card.append(el('h3', '', 'Summary not written yet.'));
+    }
+    const link = el('a', '', 'Read the filing ↗');
+    if (/^https:\/\/www\.sec\.gov\//.test(f.url)) link.href = f.url;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    card.append(link);
+    out.push(card);
+  }
+  out.push(el('p', 'note', 'Annual and quarterly reports, and main announcements, from US filings. Summaries are written by AI from part of each filing; check the filing before relying on a number.'));
+  return out;
 }
 
 /* ---------- Trends ---------- */
@@ -746,6 +806,7 @@ window.addEventListener('scroll', showMore, { passive: true });
 drawMap();
 render();
 update(false);
+if (category === 'public') loadFilings();
 </script>
 </body>
 </html>

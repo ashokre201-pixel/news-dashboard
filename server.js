@@ -3,6 +3,7 @@ import { createServer } from 'node:http';
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { collectNews } from './reader.js';
 import { loadWatchlist, markWatched } from './watch.js';
+import { collectFilings } from './filings.js';
 
 const PORT = Number(process.env.PORT) || 4173;
 // 127.0.0.1 = this Mac only. Use HOST=0.0.0.0 to open it from a phone on the same Wi-Fi.
@@ -21,6 +22,7 @@ try {
   // First run: nothing saved yet.
 }
 
+let filings = {};
 let running = null;
 let lastRun = 0;
 
@@ -57,6 +59,11 @@ createServer(async (req, res) => {
       // Saved deals are collected on GitHub; locally this is empty unless the file is copied here.
       const saved = await readFile(new URL('./history/deals.json', import.meta.url), 'utf8').catch(() => '[]');
       return send(res, 200, 'application/json; charset=utf-8', saved);
+    }
+    if (req.method === 'GET' && path === '/api/filings') {
+      // Collected here only when SEC_CONTACT is set; summaries are written on GitHub.
+      filings = await collectFilings(filings, { contact: process.env.SEC_CONTACT });
+      return sendJson(res, filings);
     }
     if (req.method === 'POST' && path === '/api/refresh') {
       const skipped = !running && Date.now() - lastRun < COOLDOWN;
