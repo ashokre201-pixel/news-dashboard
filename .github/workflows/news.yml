@@ -46,6 +46,7 @@ jobs:
           SITE_URL: ${{ steps.pages.outputs.base_url }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           OPENROUTER_MODEL: ${{ vars.OPENROUTER_MODEL }}
+          WATCHLIST: ${{ secrets.WATCHLIST }} # the team's watch list, kept out of the public repo
       - uses: actions/upload-pages-artifact@v5
         with:
           path: site

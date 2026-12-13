@@ -32,6 +32,7 @@ function toDeal(story) {
     date: story.date.slice(0, 10),
     type: ai.dealType,
     sector: ai.sector,
+    area: ai.cyberArea || '', // cybersecurity sub-sector, for the market map
     region: story.region,
     company: ai.company,
     amount: ai.amount,
@@ -68,7 +69,7 @@ export function updateDeals(saved, stories) {
     }
     if (deal.date < match.date) match.date = deal.date;
     if (match.value === null && deal.value !== null) Object.assign(match, { amount: deal.amount, currency: deal.currency, value: deal.value });
-    for (const field of ['stage', 'investors']) match[field] ||= deal[field];
+    for (const field of ['stage', 'investors', 'area']) match[field] ||= deal[field];
     if (!match.known && deal.known) Object.assign(match, { title: deal.title, source: deal.source, link: deal.link, known: true });
   }
   list.sort((a, b) => b.date.localeCompare(a.date) || a.company.localeCompare(b.company));

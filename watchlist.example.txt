@@ -1,0 +1,16 @@
+# Watch list format. One company per line; lines starting with # are ignored.
+#
+#   Name / Other name | area | stage | note
+#
+# Only the name is required. Spell names with their capitals, as they appear in headlines.
+# "area" is a cybersecurity sub-sector (any text, e.g. "Identity & access"). Filling it in
+# puts the company's stories in the Cyber section even when the AI misses them.
+#
+# Do NOT put the real list in this file: the repository is public.
+#   On this Mac: copy this file to watchlist.txt (git ignores it).
+#   On GitHub:   Settings → Secrets and variables → Actions → New repository secret,
+#                name WATCHLIST, paste the lines as the value.
+#
+# Examples (well-known companies, for testing only):
+Wiz | Cloud & app security | Acquired | test entry
+Snyk | Cloud & app security | Late stage | test entry

@@ -29,6 +29,8 @@ export const isDeal = (title) =>
 const IPO = /\bIPOs?\b|public issue|price band/i;
 const SOCIAL = /^(instagram|facebook|youtube|linkedin|x|tiktok|reddit)(\.com)?$/i;
 const INDIA = /\bIndia(n)?\b|₹|\bRs\.?\s?\d|\bcrore\b|\bCr\b/;
+// A first guess at cybersecurity stories, used until the AI has judged them.
+export const CYBER = /\bcyber|\binfosec\b|\b(security (startup|company|firm|vendor|platform))\b|\b(ransomware|zero[- ]trust|SIEM|XDR|EDR|SASE|identity security|AI security|application security|cloud security|data security)\b|\b(CrowdStrike|Palo Alto Networks|Zscaler|Fortinet|SentinelOne|Okta|Check Point|Rapid7|Tenable|Wiz)\b/i;
 
 const ENTITIES = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', rsquo: '’', lsquo: '‘', rdquo: '”', ldquo: '“', ndash: '–', mdash: '—', hellip: '…' };
 
@@ -102,7 +104,7 @@ export function parseFeed(xml) {
 
 // Established outlets, official bodies and press-release wires. Edit to taste.
 // Anything else is still listed, but is kept out of the top stories.
-const KNOWN = /^(the )?(reuters|techcrunch( ai| venture)?|financial times|ft\.com|bloomberg(\.com)?|economic times|et (tech|economy|retail|cfo|cio|telecom|enterprise ai)|vccircle|tech\.eu|digitimes|(live)?mint( tech| economy)?|inc42( media)?|entrackr|yourstory(\.com)?|crunchbase( news)?|pitchbook|information|axios(\.com)?|verge|cnbc( economy| tv18)?|federal reserve|rbi|wall street journal|wsj|new york times|forbes( india)?|fortune( india)?|business standard|businessline|hindu( businessline)?|moneycontrol(\.com)?|ndtv profit|venturebeat|siliconangle|tech in asia|pr newswire|business ?wire|globenewswire)\b/i;
+const KNOWN = /^(the )?(reuters|techcrunch( ai| venture)?|financial times|ft\.com|bloomberg(\.com)?|economic times|et (tech|economy|retail|cfo|cio|telecom|enterprise ai)|vccircle|tech\.eu|digitimes|(live)?mint( tech| economy)?|inc42( media)?|entrackr|yourstory(\.com)?|crunchbase( news)?|pitchbook|information|axios(\.com)?|verge|cnbc( economy| tv18)?|federal reserve|rbi|wall street journal|wsj|new york times|forbes( india)?|fortune( india)?|business standard|businessline|hindu( businessline)?|moneycontrol(\.com)?|ndtv profit|venturebeat|siliconangle|cybersecurity dive|securityweek|sc media|dark reading|the record|tech in asia|pr newswire|business ?wire|globenewswire)\b/i;
 export const isKnown = (source) => KNOWN.test(source.trim());
 
 const keyOf = (feed) => [feed.name, feed.region, feed.topic].filter(Boolean).join(' ');
@@ -140,6 +142,7 @@ function toStory(item, feed) {
     feed: keyOf(feed),
     region,
     category,
+    cyber: feed.cyber === true || CYBER.test(title),
     date: new Date(Math.min(item.date, Date.now())).toISOString(),
   };
 }

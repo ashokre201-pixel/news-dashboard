@@ -1,4 +1,4 @@
-import { isDeal } from './reader.js';
+import { isDeal, CYBER } from './reader.js';
 
 // Optional AI pass through OpenRouter. Each story is sent once; the result is saved with it.
 const ENDPOINT = 'https://openrouter.ai/api/v1/chat/completions';
@@ -8,9 +8,11 @@ const MAX_FAILURES = 3; // give up for this run after this many lost batches
 const MAX_PER_RUN = 80; // caps the cost of one run; any backlog is handled next hour
 
 // Raise this when the instructions change, so saved stories are judged again.
-const VERSION = 4;
+const VERSION = 5;
 export const SECTORS = ['AI & models', 'Enterprise SaaS', 'Dev tools & data', 'Cybersecurity', 'Defence & space', 'Fintech', 'Health & bio', 'Climate & industrial', 'Other'];
 const DEAL_TYPES = ['round', 'ma', 'fund', 'none'];
+// Sub-sectors for the cybersecurity market map. Edit the names here; "" means not cyber.
+export const CYBER_AREAS = ['Identity & access', 'Cloud & app security', 'Data security & privacy', 'Network & zero trust', 'Endpoint & XDR', 'Security operations', 'AI security', 'Email, fraud & risk', 'OT & IoT security', 'Governance & compliance', 'Threat intel & offensive', 'Other cyber'];
 const OLDEST_CURRENT = 2; // labels from this version on are not sent again, to save cost
 
 const INSTRUCTIONS = `You select news for an enterprise software, SaaS and AI venture investor (Seed to Series B), US and India first.
@@ -20,6 +22,8 @@ For every story return:
 - n: its number
 - keep: true only if it is (a) tech or funding news about enterprise software, SaaS, AI or deeptech, including M&A and new venture funds that invest in them, or (b) macroeconomic or policy news that matters to the US or India.
   Defence and space technology counts as deeptech.
+  Cybersecurity counts as enterprise software: security companies' funding, M&A, launches, results, leadership and layoffs, and major breaches or government cyber policy that could move the security market.
+  keep is false for routine threat reports: individual vulnerabilities, patches, malware or ransomware campaigns and smaller breaches.
   keep is false for consumer products, apps and gadgets, consumer or D2C startups, crypto prices, opinion pieces, interviews without news, listicles, roundups, adverts, entertainment and sport.
   For news mainly about another country, keep only if highly significant; funding there must be $20M or more.
 - category: "tech", "funding" or "macro". "funding" covers three kinds of deal: startup and venture rounds; venture, private equity or other investment firms raising their own funds; and mergers and acquisitions. Not IPOs
@@ -29,6 +33,8 @@ For every story return:
 - company, amount, stage, investors: for funding stories only. Amount like "$8M" or "Rs 105 Cr". For a new fund: company is the firm, stage is "New fund". For M&A: company is the one being bought, stage is "M&A", investors is "Buyer: <name>"
 - sector: the main sector of the company (for a new fund, its stated focus). Use "Other" if none fits or it is not clear
 - dealType: "round" (a company raising money), "ma" (acquisition or merger), "fund" (an investment firm raising its own fund), or "none" if no actual deal is reported, including rumours and weekly totals
+- cyber: true if the story is mainly about the cybersecurity industry, a security company or product, or security policy; false otherwise
+- cyberArea: when cyber is true, the security sub-sector of the company or topic: ${CYBER_AREAS.map((a) => `"${a}"`).join(', ')}; use "Other cyber" if none fits. "" when cyber is false
 When keep is false, return "" for summary, company, amount, stage and investors.`;
 
 // Obvious consumer gadget, crypto price and listicle headlines are hidden without
@@ -55,6 +61,8 @@ const FIELDS = {
   investors: text,
   sector: { type: 'string', enum: SECTORS },
   dealType: { type: 'string', enum: DEAL_TYPES },
+  cyber: { type: 'boolean' },
+  cyberArea: { type: 'string', enum: ['', ...CYBER_AREAS] },
 };
 const SCHEMA = {
   type: 'object',
@@ -83,6 +91,8 @@ function toLabel(item) {
     investors: short(item.investors, 120),
     sector: SECTORS.includes(item.sector) ? item.sector : 'Other',
     dealType: DEAL_TYPES.includes(item.dealType) ? item.dealType : 'none',
+    cyber: item.cyber === true,
+    cyberArea: item.cyber === true ? (CYBER_AREAS.includes(item.cyberArea) ? item.cyberArea : 'Other cyber') : '',
   };
 }
 
@@ -127,6 +137,9 @@ function apply(stories) {
   // Established outlets first, so their copy of a deal is the one that stays.
   for (const story of [...stories].sort((a, b) => Number(b.known === true) - Number(a.known === true))) {
     if (!story.ai) continue;
+    // Labels from before version 5 say nothing about cyber, so the first guess stays.
+    if (typeof story.ai.cyber === 'boolean') story.cyber = story.ai.cyber;
+    story.area = story.ai.cyberArea || '';
     // Older labels predate M&A counting as a deal, so the headline decides for those.
     story.category = !(story.ai.v >= 3) && story.ai.category === 'tech' && isDeal(story.title) ? 'funding' : story.ai.category;
     story.hidden = !story.ai.keep;
@@ -149,7 +162,9 @@ export async function enrich(stories, previous, { apiKey, model = DEFAULT_MODEL 
   if (apiKey) {
     // New stories first, then ones judged under older instructions.
     // Also re-judge kept deals that have no sector yet, so they can be saved.
-    const outdated = stories.filter((s) => s.ai && (!(s.ai.v >= OLDEST_CURRENT) || (s.ai.keep && s.ai.category === 'funding' && !s.ai.sector)));
+    // And kept stories that look like cyber but were judged before cyber was asked about.
+    const outdated = stories.filter((s) => s.ai && (!(s.ai.v >= OLDEST_CURRENT) || (s.ai.keep && s.ai.category === 'funding' && !s.ai.sector)
+      || (s.ai.keep && typeof s.ai.cyber !== 'boolean' && (s.cyber || CYBER.test(s.title)))));
     const pending = [...stories.filter((s) => !s.ai), ...outdated].filter((s) => !junk.has(s)).slice(0, MAX_PER_RUN);
     let failures = 0;
     for (let i = 0; i < pending.length && failures < MAX_FAILURES; i += BATCH) {

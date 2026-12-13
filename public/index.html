@@ -105,6 +105,8 @@ deviceDark.addEventListener('change', applyTheme);
   .card.top .source { padding-bottom: 14px; }
   .text { min-width: 0; }
   .tag { font-size: 11px; font-weight: 600; color: var(--accent); margin-top: 6px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 4px 10px; }
+  .tag.watch { color: var(--deal); }
   #sentinel { height: 1px; }
   .switch, .chips { display: flex; gap: 6px; margin-bottom: 10px; }
   .switch button, .chips button { flex: 1; font-size: 13px; padding-left: 6px; padding-right: 6px; white-space: nowrap; }
@@ -176,7 +178,10 @@ deviceDark.addEventListener('change', applyTheme);
 <script>
 // Set only on the published GitHub site, where there is no app to call.
 const STATIC = window.STATIC;
-const CATEGORIES = [['all', 'All'], ['tech', 'Tech & AI'], ['funding', 'Funding & M&A'], ['macro', 'Macro']];
+const CATEGORIES = [['all', 'All'], ['tech', 'Tech & AI'], ['funding', 'Funding & M&A'], ['cyber', 'Cyber'], ['macro', 'Macro']];
+// Cyber is a lens across the others: a cyber deal is in both Funding and Cyber.
+const inSection = (story, id) => id === 'all' || (id === 'cyber' ? story.cyber === true : story.category === id);
+const hasTrends = () => category === 'funding' || category === 'cyber';
 const LABELS = Object.fromEntries(CATEGORIES);
 const TOP = 3;
 const PAGE = 10;
@@ -316,7 +321,7 @@ function inWindow(stories) {
   const age = (s) => (Date.now() - Date.parse(s.date)) / 3600000;
   const picked = new Set();
   for (const [id] of CATEGORIES.slice(1)) {
-    const section = stories.filter((s) => s.category === id && age(s) <= 120);
+    const section = stories.filter((s) => inSection(s, id) && age(s) <= 120);
     const fresh = section.filter((s) => age(s) <= freshHours);
     fresh.forEach((s) => picked.add(s));
     if (fresh.length < MIN_FRESH) section.forEach((s) => picked.add(s));
@@ -337,7 +342,11 @@ function toCard(story, top) {
   const head = el('div', 'head');
   const words = el('div', 'text');
   words.append(el('div', 'title', story.stamp ? `${story.title} ${story.stamp}` : story.title));
-  if (category === 'all') words.append(el('div', 'tag', LABELS[story.category]));
+  const tags = el('div', 'tags');
+  if (story.watch) tags.append(el('div', 'tag watch', `★ Watch list${story.watchStage ? ` · ${story.watchStage}` : ''}`));
+  if (category === 'all' || category === 'cyber') tags.append(el('div', 'tag', LABELS[story.category]));
+  if (category === 'cyber' && story.area) tags.append(el('div', 'tag', story.area));
+  if (tags.childElementCount) words.append(tags);
   head.append(thumbnail(story), words);
 
   const inner = el('div', '');
@@ -431,7 +440,7 @@ function render() {
   $('where').textContent = REGIONS.find(([id]) => id === region)[1];
   $('map').classList.toggle('picked', region !== 'all');
   document.querySelectorAll('#map .country').forEach((c) => c.classList.toggle('selected', c.dataset.region === region));
-  const trends = category === 'funding' && view === 'trends';
+  const trends = hasTrends() && view === 'trends';
   document.querySelector('.hint').hidden = trends;
   if (!news) return;
 
@@ -448,18 +457,22 @@ function render() {
   }
 
   const stories = inWindow(onePerEvent(news.stories.filter((s) => !s.hidden && (region === 'all' || s.region === region))))
-    .filter((s) => category === 'all' || s.category === category);
+    .filter((s) => inSection(s, category));
   if (!stories.length) {
     rest = [];
     $('list').replaceChildren(el('div', 'empty', 'No stories here yet.'));
-    if (category === 'funding') $('list').prepend(viewSwitch());
+    if (hasTrends()) $('list').prepend(viewSwitch());
     return;
   }
+  // In Cyber, stories about companies on the watch list come first, under their own heading.
+  const watched = category === 'cyber' ? stories.filter((s) => s.watch) : [];
+  const others = stories.filter((s) => !watched.includes(s));
   // Established sources first; others reach the top only if there are not enough.
-  const top = pickTop(stories);
-  rest = stories.filter((s) => !top.includes(s)); // newest first
+  const top = pickTop(others);
+  rest = others.filter((s) => !top.includes(s)); // newest first
   $('list').replaceChildren(el('h2', 'section', 'Top stories'), ...top.map((s) => toEntry(s, true)));
-  if (category === 'funding') $('list').prepend(viewSwitch());
+  if (watched.length) $('list').prepend(el('h2', 'section', 'On the watch list'), ...watched.map((s) => toEntry(s, true)));
+  if (hasTrends()) $('list').prepend(viewSwitch());
   if (rest.length) $('list').append(el('h2', 'section', 'More stories'), ...rest.slice(0, shown).map((s) => toEntry(s)));
 }
 
@@ -528,8 +541,12 @@ function trendsView() {
   const { start, end, label } = periodRange();
   const dayOf = (d) => new Date(`${d.date}T12:00:00`);
   const first = deals.reduce((min, d) => (d.date < min ? d.date : min), '9999');
+  // In Cyber, only security deals, grouped by sub-sector: a simple market map.
+  const cyber = category === 'cyber';
+  const groupOf = (d) => (cyber ? d.area || 'Not yet sorted' : d.sector);
   const picked = deals.filter(
-    (d) => dayOf(d) >= start && dayOf(d) < end && (region === 'all' || d.region === region) && (trend.type === 'all' || d.type === trend.type),
+    (d) => dayOf(d) >= start && dayOf(d) < end && (region === 'all' || d.region === region) && (trend.type === 'all' || d.type === trend.type)
+      && (!cyber || d.area || d.sector === 'Cybersecurity'),
   );
 
   const step = (words, text, change, off) => {
@@ -550,9 +567,10 @@ function trendsView() {
   ];
 
   const groups = new Map();
-  for (const d of picked) groups.set(d.sector, [...(groups.get(d.sector) || []), d]);
-  // Most deals first, with "Other" always last.
-  const sorted = [...groups].sort((a, b) => (a[0] === 'Other') - (b[0] === 'Other') || b[1].length - a[1].length);
+  for (const d of picked) groups.set(groupOf(d), [...(groups.get(groupOf(d)) || []), d]);
+  // Most deals first, with the catch-all groups always last.
+  const last = (name) => ['Other', 'Other cyber', 'Not yet sorted'].indexOf(name) + 1;
+  const sorted = [...groups].sort((a, b) => last(a[0]) - last(b[0]) || b[1].length - a[1].length);
   const most = Math.max(...sorted.map(([, list]) => list.length), 1);
   const place = REGIONS.find(([id]) => id === region)[1];
   // Adding rounds to acquisition prices and fund sizes would mean nothing, so totals need one type.
@@ -589,6 +607,7 @@ function trendsView() {
 
   if (deals.length) {
     const since = new Date(`${first}T12:00:00`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+    if (cyber) out.push(el('p', 'note', 'Sub-sectors are labelled by AI. Cyber deals saved before sub-sectors were added show as “Not yet sorted”.'));
     out.push(el('p', 'note', `Earliest saved deal: ${since}. Counts only deals your news sources reported, labelled by AI. Not a full market record; check a deal before relying on it.`));
   }
   return out;

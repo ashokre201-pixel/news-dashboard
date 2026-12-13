@@ -21,6 +21,15 @@ export const FEEDS = [
   { name: 'Google News', topic: 'M&A', region: 'US', type: 'funding', fundingOnly: true, url: googleNews('(acquires OR "to acquire" OR merger) (software OR SaaS OR AI) when:2d', 'US') },
   { name: 'Google News', topic: 'funds', region: 'US', type: 'funding', fundingOnly: true, url: googleNews('("venture fund" OR "debut fund" OR "final close") (venture capital OR VC) when:3d', 'US') },
 
+  // Cybersecurity. cyber: true puts every story from the feed in the Cyber section.
+  { name: 'Cybersecurity Dive', region: 'US', type: 'tech', cyber: true, url: 'https://www.cybersecuritydive.com/feeds/news/' },
+  { name: 'Google News', topic: 'cyber funding', region: 'US', type: 'funding', fundingOnly: true, cyber: true,
+    url: googleNews('(cybersecurity OR "security startup" OR "AI security") (raises OR funding OR seed OR "Series A" OR "Series B") when:2d', 'US') },
+  { name: 'Google News', topic: 'cyber M&A', region: 'US', type: 'funding', fundingOnly: true, cyber: true,
+    url: googleNews('(cybersecurity OR "security company" OR "security startup") (acquires OR "to acquire" OR acquisition) when:3d', 'US') },
+  { name: 'Google News', topic: 'cyber funding', region: 'IN', type: 'funding', fundingOnly: true, cyber: true,
+    url: googleNews('India (cybersecurity OR "security startup") (raises OR funding OR acquires) when:5d', 'IN') },
+
   // India
   { name: 'ET Tech', region: 'IN', type: 'tech', url: 'https://economictimes.indiatimes.com/tech/rssfeeds/13357270.cms' },
   { name: 'Mint Tech', region: 'IN', type: 'tech', url: 'https://www.livemint.com/rss/technology' },

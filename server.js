@@ -2,6 +2,7 @@
 import { createServer } from 'node:http';
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { collectNews } from './reader.js';
+import { loadWatchlist, markWatched } from './watch.js';
 
 const PORT = Number(process.env.PORT) || 4173;
 // 127.0.0.1 = this Mac only. Use HOST=0.0.0.0 to open it from a phone on the same Wi-Fi.
@@ -29,6 +30,7 @@ function refresh() {
     const next = await collectNews(news.stories);
     // With no connection at all, keep the old timestamp so the page does not claim to be fresh.
     if (next.allFailed) next.updatedAt = news.updatedAt;
+    markWatched(next.stories, await loadWatchlist()); // read each time, so edits show on the next refresh
     news = next;
     await mkdir(dataDir, { recursive: true });
     await writeFile(dataFile, JSON.stringify(news));
