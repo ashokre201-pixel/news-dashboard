@@ -171,6 +171,23 @@
  },
  {
   "date": "2026-12-16",
+  "type": "round",
+  "sector": "Dev tools & data",
+  "area": "",
+  "region": "US",
+  "company": "Databricks",
+  "amount": "$4B",
+  "currency": "USD",
+  "value": 4000000000,
+  "stage": "",
+  "investors": "",
+  "title": "Databricks Closes $4 Billion Funding Round to Expand Genie and Unity Ontology",
+  "source": "Unite.AI",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE9zSjQzX3ZmUmRXT1RMbE8xU1diUGxGMko2UFhLMHFRclVMVExPWlE1LWd1UzhIRndJMUxobGZWREd3Q2dOTDBGQnRYS090bzFNZ3JCNnFuN0N2NFVDblhRaGJFSG9PeTF1TmNZZTZiVUZEQTNlUkxtcVAzZw?oc=5"
+ },
+ {
+  "date": "2026-12-16",
   "type": "ma",
   "sector": "Cybersecurity",
   "area": "Security operations",
@@ -202,6 +219,23 @@
   "source": "Inc42",
   "known": true,
   "link": "https://inc42.com/buzz/deeptech-startup-dynolt-raises-5-mn-to-scale-ev-charger-manufacturing/"
+ },
+ {
+  "date": "2026-12-16",
+  "type": "ma",
+  "sector": "AI & models",
+  "area": "",
+  "region": "US",
+  "company": "Foxtrot",
+  "amount": "",
+  "currency": null,
+  "value": null,
+  "stage": "M&A",
+  "investors": "Buyer: Washington Harbour Partners",
+  "title": "Washington Harbour Partners Acquires Foxtrot to Scale Mission-Critical AI",
+  "source": "PR Newswire",
+  "known": true,
+  "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQS1BTeE1IVGVNTWpUS24zbVhVMTI4MGRNYkZPX3pHblgxMUc2WkJPc0kyZkUyYTVHRTlPU1hVVUpXSTZYWUd1U0dTZ19COFF5SzEtU0RuaTJsaG1yLWw2cWphRlZ2T1pTV0NXb01RLWxWekNnbXB5WGw0WDNwSV9HeGN2NFRtMGdpWjhubThZQVBjRk9IYm9ZUGN4Q1QtUjYtT2hrSmFYYUYzQzlQaWU1RDlkbWM2QXpicWNQYkY2RzZ0eTVJZnpJVQ?oc=5"
  },
  {
   "date": "2026-12-16",
@@ -525,6 +559,23 @@
   "source": "Greater Geneva Bern area (GGBa)",
   "known": false,
   "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNc25NZjFQQWFhd3BsUzM1T0Z6aUpUdmZrQm9KVkR5UzlvNGZxR1V0b2s1RVM2eXMxeS01ZEd6LVlsRUx5dHJtS2hVSFNzRjVqdF9KQ2RVaWpMSEVxZFdRWmU2N0JqRDhxa0QzS19XMm1NTVV6dUZPbnVXZl85MTIzamVTNkZ1VlRhTDljWEtCbmRYVWxxQ0hKZQ?oc=5"
+ },
+ {
+  "date": "2026-12-16",
+  "type": "fund",
+  "sector": "AI & models",
+  "area": "",
+  "region": "US",
+  "company": "Orange Collective",
+  "amount": "$56M",
+  "currency": "USD",
+  "value": 56000000,
+  "stage": "New fund",
+  "investors": "",
+  "title": "Orange Collective has a new playbook for AI-native venture capital",
+  "source": "TechCrunch Venture",
+  "known": true,
+  "link": "https://techcrunch.com/2026/12/16/orange-collective-has-a-new-playbook-for-ai-native-venture-capital/"
  },
  {
   "date": "2026-12-16",
