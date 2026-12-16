@@ -75,6 +75,9 @@ if (!html.includes(marker)) throw new Error('Config marker missing from public/i
 
 await mkdir(site, { recursive: true });
 await writeFile(new URL('index.html', site), html.replace(marker, () => `<script>window.STATIC = ${config};</script>`));
+for (const name of ['sw.js', 'manifest.webmanifest', 'push.json']) {
+  await writeFile(new URL(name, site), await readFile(new URL(`./public/${name}`, import.meta.url)));
+}
 await writeFile(new URL('news.json', site), JSON.stringify(news));
 await writeFile(new URL('deals.json', site), JSON.stringify(list));
 await writeFile(new URL('filings.json', site), JSON.stringify(filings));

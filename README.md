@@ -52,3 +52,11 @@ To add a company, add a line with an area to the `WATCHLIST` secret, e.g.
 `Island | Network & zero trust | Series E`. Searches repeat every 3 hours, at most 15
 per run, and at most 8 AI notes are written per run. The company names are visible to
 anyone with the site's link.
+
+## 8 AM alerts
+
+Phones that tap "Turn on" get a notification at 8 AM in their own timezone with the
+top headline. A Cloudflare Worker (`alerts/`) keeps the registered phones and pings
+them every morning; `public/sw.js` shows the alert, reading the headline from the
+published news. `public/push.json` holds the worker's address and public key.
+To change the worker, edit `alerts/worker.js` and run `npx wrangler deploy` in `alerts/`.

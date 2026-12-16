@@ -11,6 +11,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="News">
+<link rel="manifest" href="manifest.webmanifest">
 <script>
 // Applied before the page draws, so there is no flash of the wrong colours.
 const deviceDark = matchMedia('(prefers-color-scheme: dark)');
@@ -137,6 +138,9 @@ deviceDark.addEventListener('change', applyTheme);
   .brief { margin: 12px 0 4px; font-size: 14px; }
   .who { flex: 1; display: grid; min-width: 0; }
   .who b { overflow-wrap: anywhere; }
+  .alerts { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; padding: 12px 14px; border-radius: 14px; background: var(--soft); font-size: 13px; }
+  .alerts span { flex: 1; }
+  .alerts button { flex: none; background: var(--ink); border-color: var(--ink); color: var(--on-ink); }
   .all { display: block; margin: 8px 0 8px auto; min-height: 30px; border: 0; padding: 0; font-size: 12px; color: var(--muted); }
   .back { border: 0; padding: 0; min-height: 30px; margin-bottom: 6px; color: var(--muted); }
   .add { display: flex; gap: 8px; margin-bottom: 12px; }
@@ -724,7 +728,7 @@ function render() {
   rest = [];
   const show = (nodes) => $('list').replaceChildren(...nodes);
   if (searching) return show(searchView(everything()));
-  if (category === 'today') return show(briefingView(everything()));
+  if (category === 'today') return show([...alertsBanner(), ...briefingView(everything())]);
   if (category === 'watch') return show(watchView(everything()));
   if (category === 'markets') return show(marketsView(everything()));
   if (category === 'cyber') return show(cyberView());
@@ -756,6 +760,78 @@ function render() {
   rest = others.filter((s) => s !== lead); // newest first
   if (watched.length) above.push(heading('On the watch list'), ...watched.map((s) => toEntry(s)), heading('Latest'));
   show([...above, ...(lead ? [toEntry(lead, true)] : []), ...rest.slice(0, shown).map((s) => toEntry(s))]);
+}
+
+/* ---------- 8 AM alerts ---------- */
+let push = null; // { url, key, state }, once alerts are set up for this site
+const onIPhone = /iPhone|iPad/.test(navigator.userAgent);
+const installed = navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
+
+async function registerPhone(subscription) {
+  const response = await fetch(push.url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ endpoint: subscription.endpoint, timezone: Intl.DateTimeFormat().resolvedOptions().timeZone }),
+  });
+  if (!response.ok) throw new Error(response.status);
+}
+
+async function loadAlerts() {
+  if (!STATIC) return;
+  try {
+    const config = await (await fetch(`push.json?t=${Date.now()}`)).json();
+    if (!config.url || !config.key) return;
+    push = { ...config, state: 'off' };
+    if (!isSecureContext) push.state = 'insecure';
+    else if (!('serviceWorker' in navigator) || !('PushManager' in window)) push.state = onIPhone && !installed ? 'install' : 'unsupported';
+    else {
+      const worker = await navigator.serviceWorker.register('sw.js');
+      const subscription = await worker.pushManager.getSubscription();
+      if (subscription && Notification.permission === 'granted') {
+        push.state = 'on';
+        registerPhone(subscription).catch(() => {});
+      } else if (Notification.permission === 'denied') push.state = 'denied';
+    }
+  } catch {
+    // Alerts are extra: the news still works without them.
+  }
+  render();
+}
+
+async function turnOnAlerts() {
+  try {
+    if ((await Notification.requestPermission()) !== 'granted') {
+      push.state = Notification.permission === 'denied' ? 'denied' : 'off';
+      return render();
+    }
+    const worker = await navigator.serviceWorker.ready;
+    const raw = atob(push.key.replace(/-/g, '+').replace(/_/g, '/'));
+    const subscription = await worker.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: Uint8Array.from(raw, (c) => c.charCodeAt(0)) });
+    await registerPhone(subscription);
+    push.state = 'on';
+  } catch {
+    push.state = 'failed';
+  }
+  render();
+}
+
+function alertsBanner() {
+  if (!push || push.state === 'on' || push.state === 'unsupported') return [];
+  const words = {
+    off: 'Get your news summary at 8 AM every morning.',
+    failed: 'Alerts could not be turned on. Check your connection and try again.',
+    denied: 'Alerts are blocked. Allow them for News in your phone’s Settings → Notifications.',
+    install: 'For an 8 AM alert, add this page to your home screen and open it from there.',
+    insecure: 'For an 8 AM alert, open the https:// version of this link and add that to your home screen.',
+  };
+  const box = el('div', 'alerts');
+  box.append(el('span', '', words[push.state]));
+  if (push.state === 'off' || push.state === 'failed') {
+    const button = el('button', '', 'Turn on');
+    button.onclick = turnOnAlerts;
+    box.append(button);
+  }
+  return [box];
 }
 
 /* ---------- Cyber companies ---------- */
@@ -1129,6 +1205,7 @@ drawMap();
 render();
 update(false);
 loadFilings(); // for the Markets page
+loadAlerts();
 
 </script>
 </body>

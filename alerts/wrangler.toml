@@ -1,0 +1,17 @@
+# The 8 AM alerts job. Deploy with: npx wrangler deploy
+# The signing key is a Cloudflare secret (VAPID_PRIVATE_JWK) and is not stored here.
+name = "dvc-news-alerts"
+main = "worker.js"
+compatibility_date = "2026-06-01"
+workers_dev = true
+
+[triggers]
+crons = ["*/15 * * * *"]
+
+[[kv_namespaces]]
+binding = "PHONES"
+id = "8ce7b55d118a47d9ae01d6db5135a9f2"
+
+[vars]
+SITE_URL = "https://ashokre201-pixel.github.io/news-dashboard/"
+VAPID_PUBLIC_KEY = "BFHRXKhul97xCzNP2FrlXplyalXCgjLBlzMnk0513ie8VXeW4kLugbNI3LD2n4lA3vrxWfhLiq_puKCS-2hIBxw"

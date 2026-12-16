@@ -1,0 +1,9 @@
+{
+  "name": "DVC News",
+  "short_name": "News",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff"
+}
