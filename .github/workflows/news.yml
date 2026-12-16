@@ -51,6 +51,8 @@ jobs:
       - uses: actions/upload-pages-artifact@v5
         with:
           path: site
+      # GitHub sometimes cannot see the upload for a few seconds, and the deploy fails.
+      - run: sleep 15
       - id: deploy
         uses: actions/deploy-pages@v5
       # Last, so a problem here never stops the site from updating.
