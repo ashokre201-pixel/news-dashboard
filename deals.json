@@ -36,6 +36,23 @@
  {
   "date": "2026-12-16",
   "type": "ma",
+  "sector": "Cybersecurity",
+  "area": "AI security",
+  "region": "US",
+  "company": "AISLE",
+  "amount": "",
+  "currency": null,
+  "value": null,
+  "stage": "M&A",
+  "investors": "Buyer: Cohere",
+  "title": "Cohere acquires AI security lab AISLE, co-founder Stanislav Fort says",
+  "source": "Digg",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMiQkFVX3lxTE9KM1Voak1OTTc3VUJRblpESV8zckdQTGpQVS1faVk3UkVGM3BqbVBfa3gxMHZjMWtlOVF6dWdBY3BoQQ?oc=5"
+ },
+ {
+  "date": "2026-12-16",
+  "type": "ma",
   "sector": "Other",
   "area": "",
   "region": "US",
@@ -712,6 +729,23 @@
   "source": "Greater Geneva Bern area (GGBa)",
   "known": false,
   "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNc25NZjFQQWFhd3BsUzM1T0Z6aUpUdmZrQm9KVkR5UzlvNGZxR1V0b2s1RVM2eXMxeS01ZEd6LVlsRUx5dHJtS2hVSFNzRjVqdF9KQ2RVaWpMSEVxZFdRWmU2N0JqRDhxa0QzS19XMm1NTVV6dUZPbnVXZl85MTIzamVTNkZ1VlRhTDljWEtCbmRYVWxxQ0hKZQ?oc=5"
+ },
+ {
+  "date": "2026-12-16",
+  "type": "ma",
+  "sector": "Enterprise SaaS",
+  "area": "",
+  "region": "WORLD",
+  "company": "OneBlink",
+  "amount": "Up to $20 Million",
+  "currency": "USD",
+  "value": 20000000,
+  "stage": "M&A",
+  "investors": "Buyer: Objective Corporation",
+  "title": "Objective Corporation Acquires OneBlink for Up to $20 Million to Expand AI Process Automation for Government",
+  "source": "Kalkine",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxPdTRZSHg4SDFLQ2twOGxjMUJjNW1ic3V1VkJiekw3NDZfdm5Rb1FTczkzaXNIZzRFSzlDZ3VSYXQ2Y1pTbENxY0ptMWRfWWtSWGdHUUdNd1I1dHh6cE9WUUFCdFJYMnRRcVJobFB0S1FZOGlXaXhQTXRCZG1tODNndGRXM3V5RngwNWhCWk9CLXBRemg3TUxTQno1OFFqQWVnS0E3bkYtNjZPTUhsN0ZEUDBaVE1yTmhaM3ZqUEZpQVpLVU5PajB1QU5ZclNzdlRpek5MUlkyNmZJdkx3RUdLbjQwYw?oc=5"
  },
  {
   "date": "2026-12-16",
@@ -2440,7 +2474,8 @@
   "title": "GoodVision AI completes merger ahead of expected December 11 Nasdaq debut",
   "source": "Superpower Daily",
   "known": false,
-  "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPSnUwYjdodS1CSWxVejNhMng4WFh1MjdHTDZfSnh6Q1RFem5ub3U4UVNFb1JvQ2N0X0JzdHQ0SDJscEtGaWJDQndUM1RKbVhSNzZES202NmNTVzNTeEJvWE5NNmVsckNOZHVSQ0JxQ3dxOTEtWXlYZ09rdzdzYUI3ODRBU1d1Q1gwX0E2dXNWQVRfbVBYWklndzhsOEZDX3FnLXdYX3FtMkhtV2M?oc=5"
+  "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPSnUwYjdodS1CSWxVejNhMng4WFh1MjdHTDZfSnh6Q1RFem5ub3U4UVNFb1JvQ2N0X0JzdHQ0SDJscEtGaWJDQndUM1RKbVhSNzZES202NmNTVzNTeEJvWE5NNmVsckNOZHVSQ0JxQ3dxOTEtWXlYZ09rdzdzYUI3ODRBU1d1Q1gwX0E2dXNWQVRfbVBYWklndzhsOEZDX3FnLXdYX3FtMkhtV2M?oc=5",
+  "area": ""
  },
  {
   "date": "2026-12-11",
