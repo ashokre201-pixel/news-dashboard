@@ -87,6 +87,23 @@
  {
   "date": "2026-12-16",
   "type": "round",
+  "sector": "Cybersecurity",
+  "area": "Other cyber",
+  "region": "US",
+  "company": "AmericanFortress",
+  "amount": "$10.35M",
+  "currency": "USD",
+  "value": 10350000,
+  "stage": "",
+  "investors": "",
+  "title": "AmericanFortress raises $10.35M in funding to prevent quantum attacks on bitcoin",
+  "source": "SiliconANGLE",
+  "known": true,
+  "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQeGRfMWI5ay10U0FVaVpaLVFvWW9HdVdKR0VWYkVRSVpvR1RrbkRLVVRUNU9qclA2UmQxMDF6SGJkTDI0aG1FcFZOT25adjIzWUlmcVlsZWY5TkVhTUJnV1JjOEZ6YUZsSHU5MGNOeENqbTZ1ZTVVNWc2OU5nWXFETUliWVg0TmI4ZF9DYnVTOGlCXzJOM1BOdHNrWkw5Vk14RTd1dnVoUzJoSERSRmhJLWtxV0RXaEk?oc=5"
+ },
+ {
+  "date": "2026-12-16",
+  "type": "round",
   "sector": "Fintech",
   "area": "",
   "region": "WORLD",
@@ -100,6 +117,23 @@
   "source": "Techeconomy",
   "known": false,
   "link": "https://news.google.com/rss/articles/CBMickFVX3lxTFBFempsY2F5RndQRGpjSUcyUkg4Y1pHLTlKaE91cU1KeWMzWWVDN19FY1BtcEo2dVRnLXJKR2lXWjZoQlI0Q2FFZmtXcXcxSlA1Wi1OU29hTEFEbUtLS2pZVUU0ZTBCQ2NhbHZrYm05NzJjdw?oc=5"
+ },
+ {
+  "date": "2026-12-16",
+  "type": "round",
+  "sector": "AI & models",
+  "area": "",
+  "region": "WORLD",
+  "company": "Calcore",
+  "amount": "€31M",
+  "currency": "EUR",
+  "value": 31000000,
+  "stage": "Seed",
+  "investors": "",
+  "title": "Calcore Raises €31M Seed to Build AI Factories Next to Europe’s Power",
+  "source": "Wowtale",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE9JLUtIMnVwdU92Ny01bjhKV0JsTldrY254NU5RZW5QLWJSX3BQR1JDcWZpZ2NsV1VQNE5TeHBwdFJtSEROQU5mYjh3ZlQ2TmUxcHVR?oc=5"
  },
  {
   "date": "2026-12-16",
