@@ -55,6 +55,22 @@ export async function sendDue(env, now = new Date()) {
   }
 }
 
+// GitHub's own schedule skips most hours, so the news refresh is started from here,
+// at quarter to each hour so it has finished before an 8 AM alert goes out.
+export async function refreshNews(env, now) {
+  if (!env.GITHUB_TOKEN || now.getUTCMinutes() !== 45) return;
+  try {
+    const response = await fetch(`https://api.github.com/repos/${env.GITHUB_REPO}/actions/workflows/news.yml/dispatches`, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${env.GITHUB_TOKEN}`, Accept: 'application/vnd.github+json', 'User-Agent': 'dvc-news-alerts' },
+      body: JSON.stringify({ ref: 'main' }),
+    });
+    if (!response.ok) console.error(`News refresh failed: GitHub ${response.status}`);
+  } catch (error) {
+    console.error(`News refresh failed: ${error.message}`);
+  }
+}
+
 export default {
   async fetch(request, env) {
     const origin = new URL(env.SITE_URL).origin;
@@ -78,6 +94,7 @@ export default {
     return reply(204);
   },
   scheduled(event, env, ctx) {
-    ctx.waitUntil(sendDue(env, new Date(event.scheduledTime)));
+    const now = new Date(event.scheduledTime);
+    ctx.waitUntil(Promise.all([sendDue(env, now), refreshNews(env, now)]));
   },
 };

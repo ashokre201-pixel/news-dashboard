@@ -59,4 +59,8 @@ Phones that tap "Turn on" get a notification at 8 AM in their own timezone with 
 top headline. A Cloudflare Worker (`alerts/`) keeps the registered phones and pings
 them every morning; `public/sw.js` shows the alert, reading the headline from the
 published news. `public/push.json` holds the worker's address and public key.
+The same worker starts the news refresh at quarter to every hour, using a GitHub
+token (Actions: read and write, this repo only) stored as the Cloudflare secret
+`GITHUB_TOKEN`. When the token expires, make a new one and run
+`npx wrangler secret put GITHUB_TOKEN` in `alerts/`.
 To change the worker, edit `alerts/worker.js` and run `npx wrangler deploy` in `alerts/`.
