@@ -1269,10 +1269,10 @@
   "value": null,
   "stage": "New fund",
   "investors": "",
-  "title": "Artha India Ventures brings domestic institutional LP into second VC fund",
-  "source": "FlipItMoney",
-  "known": false,
-  "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNQWJ3XzhWVjNBT19EVkgtMkRhaGN2UlFCZURScERFc29QRjBLTzc1dS15Z1M3amJkSmE1RGlHcUt3WHQ5VDRvUkhnWlc1MkRUcF8zc1hma0xUUWJ6czludnZLZV9LTjJ2RmpvUzZXWmM4Z1cyTll1UkNZZEJrS2E2VXVIdWlta2s1RWx1SDA3aXpEZWlJaG80NmNUY2ZxUTFDaFE?oc=5"
+  "title": "Artha India Ventures ropes in domestic institutional LP for second flagship VC fund",
+  "source": "VCCircle",
+  "known": true,
+  "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNU21MVV9QN2p4enZOSXluQkFMaEJYUmVPVVRqbTJ5a3hQbmJUNE1SMk9Wa0ZUYTdEckl6LTNFcHhER0w2a0dkWlFFZHdlS001VXd6cnhDaGVVeVhEMng4aWE0OEZWQnA5RVdUc1Q0bHh5QkJPYmhySlUwRU53c2NKb0hmVllpRjU5cWNOZU5ZNW1IczJtNHAxa3VSQlduZW9ITTJQaThqUWJTWE3SAbMBQVVfeXFMUDZReFBRMDZURGx2RFRLTkFvSW0td2tjQmRjZVk3ci1ySUd0ekNjNFRZaHUwOXBELXM2TjRhbHBuYXN5dU1kNjFTLVR0elFHUkxrNFZfOWVoYXZaa205UTRILUdKQW9FWEgxS3NvcFpLQjdSWHFNUVZJZl9MUmprWGNnUWxrZVN2Z2ZhdF82QWlOelp3ZnpfeHNaME9ZRGdHSFd1LW1sX2dHODA2b19iNFhneE0?oc=5"
  },
  {
   "date": "2026-12-14",
@@ -1290,6 +1290,23 @@
   "source": "Entrackr",
   "known": true,
   "link": "https://entrackr.com/news/constl-raises-60-mn-led-by-360-one-asset-to-expand-ai-ready-network-infrastructure-12906281"
+ },
+ {
+  "date": "2026-12-14",
+  "type": "round",
+  "sector": "Defence & space",
+  "area": "",
+  "region": "IN",
+  "company": "Nabhdrishti Aerospace",
+  "amount": "Rs 77 Cr",
+  "currency": "INR",
+  "value": 770000000,
+  "stage": "",
+  "investors": "35North Ventures, Ronnie Screwvala and others",
+  "title": "Nabhdrishti Aerospace raises Rs 77 Cr from 35North, Ronnie Screwvala and others",
+  "source": "Entrackr",
+  "known": true,
+  "link": "https://entrackr.com/news/nabhdrishti-aerospace-raises-rs-77-cr-from-35north-ronnie-screwvala-and-others-12905998"
  },
  {
   "date": "2026-12-14",
