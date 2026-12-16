@@ -129,6 +129,8 @@ deviceDark.addEventListener('change', applyTheme);
   details > summary small, details > summary i { font-style: normal; font-size: 11px; font-weight: 600; color: var(--muted); }
   details[open] > summary { border-bottom: 2px solid var(--text); }
   .fold { padding-left: 2px; margin-bottom: 8px; }
+  .peek { margin-bottom: 10px; }
+  details[open] + .peek { display: none; }
   details.company > summary { min-height: 50px; }
   details.company > summary b { font-size: 15px; font-weight: 700; }
   .all { display: block; margin: 8px 0 8px auto; min-height: 30px; border: 0; padding: 0; font-size: 12px; color: var(--muted); }
@@ -573,7 +575,7 @@ function fold(id, className, summary, body) {
   return box;
 }
 
-const FOLD = 5; // stories shown inside a list before "See all"
+const FOLD = 10; // stories shown inside an open list before "See all"
 
 // Today: the lead story, then the six sections as lists to open.
 function briefingView(stories) {
@@ -588,8 +590,12 @@ function briefingView(stories) {
     const more = el('button', 'all', `See all ${all.length} ›`);
     more.onclick = () => goTo(id);
     if (all.length) body.push(more);
-    return fold(id, 'desk', [el('small', '', String(i + 1).padStart(2, '0')), el('b', '', label), el('i', '', String(all.length))], body);
-  })];
+    const box = fold(id, 'desk', [el('small', '', String(i + 1).padStart(2, '0')), el('b', '', label), el('i', '', String(all.length))], body);
+    // While the list is closed, its top three stay in view.
+    const peek = el('div', 'peek');
+    peek.append(...shownRows.slice(0, 3).map((s) => toEntry(s)));
+    return [box, peek];
+  }).flat()];
 }
 
 function filingCard(f) {
