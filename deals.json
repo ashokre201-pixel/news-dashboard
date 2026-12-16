@@ -113,10 +113,10 @@
   "value": 1000000000,
   "stage": "",
   "investors": "",
-  "title": "Cyera raises $1 billion at $20 billion valuation, bringing 2026 funding to $2.4 billi",
-  "source": "CTech",
-  "known": false,
-  "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5ZeUN0UGFtMXl0NVg4aWVkWDl2SXZ4THZyY3AyZlFFRXk4LWZjR05WT3ByUGtGd3BwUmdNeF9ONGRsRkdvdkRrN1ZQdHM1S3I4eHZESHJnMVZFeWpORkppZktFR19iNHBu?oc=5"
+  "title": "Cybersecurity company Cyera valued at $20 billion in latest funding round",
+  "source": "The Economic Times",
+  "known": true,
+  "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxOblVJM1R2d2p5cERPUUFkMENhUkYybUZUWWc5S1ZNd3A3QW5PRTZDS2JRMmdkOWhzTTdkLThfOTQ4eFJuTTVvOEZLUkYzOHM5czdVSi1mZnZ2eFc0NmFYdFIwWXFSQmdqSkdqS2JsVHlnRENVa0V4bHZpZzl6Q1d4Q3B4VnhvOXZWRER1VEZmcE5LNnJ1aE04Q0xvcTF6cnR6aTBMX0RpSFd3TG9MX1FtQ3ZodE9EY2ZrM29HZWFEZ3lwbk50aWw4MzREc25sSTQ4WXlnamd30gHbAUFVX3lxTE5OQVF5Y1c3bXpMVG91TXVZVGhoNk9lMEk2aVVpQ1N4UjlKYU9rNm9sUDVhZEdMLXFqeHZpM3RfdFdpZ25ERkV0YkJ6SDN4cFRoaEVSZDhKR2dsNElYeWpfbmFNSHprSHUzWUU1UDF2RjJzSjNGNTVVMnBjRmFXNWlzZWk0WnRjRXV2S1pRM2Q2bi0yeklkRU1CMzl5cFd4WDV2Sm1UbjlEWFRKUEdkUTljaGRKVk5TRVNkS0dZc0tOaFpCZDhLVlVGV0RidWF4WTA4bkNNMlE2c2paNA?oc=5"
  },
  {
   "date": "2026-12-16",
@@ -253,6 +253,23 @@
   "source": "Digg",
   "known": false,
   "link": "https://news.google.com/rss/articles/CBMiREFVX3lxTE1mMTNUTV9KSHVVeWZES1hNSDAyMHlCX0ZRR09ORnF1d1J5MFpodlFVTzRMeUx4Tk5jN2NWQlczRlBsUVJr?oc=5"
+ },
+ {
+  "date": "2026-12-16",
+  "type": "ma",
+  "sector": "Enterprise SaaS",
+  "area": "",
+  "region": "US",
+  "company": "Hyperexponential",
+  "amount": "$1.7B",
+  "currency": "USD",
+  "value": 1700000000,
+  "stage": "M&A",
+  "investors": "Buyer: Guidewire",
+  "title": "Guidewire Acquires Hyperexponential for $1.7 Billion, Reaffirms Fiscal 2027 Guidance",
+  "source": "BigGo Finance",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE84MDd3THZOTGNtWFpFTE1wLW41Ny1Mbno1N2Jna3RCUTRmQVBGaThXeWhlaElmZkFmU0t2cDE4TTJmZjdUZl9hZzVIdHdzWmhiZ3FXWk9rZmJ5T2dkODJnWGNFU2gza0ZyOE5qb2JJNWc4S09sY3c?oc=5"
  },
  {
   "date": "2026-12-16",
