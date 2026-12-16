@@ -63,4 +63,6 @@ The same worker starts the news refresh at quarter to every hour, using a GitHub
 token (Actions: read and write, this repo only) stored as the Cloudflare secret
 `GITHUB_TOKEN`. When the token expires, make a new one and run
 `npx wrangler secret put GITHUB_TOKEN` in `alerts/`.
+Duplicate stories are grouped by AI only four times a day, to keep the cost down
+(see `groupingDue` in `group.js`).
 To change the worker, edit `alerts/worker.js` and run `npx wrangler deploy` in `alerts/`.

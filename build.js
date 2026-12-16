@@ -3,7 +3,7 @@ import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { collectNews } from './reader.js';
 import { enrich, DEFAULT_MODEL } from './ai.js';
 import { updateDeals } from './history.js';
-import { groupEvents } from './group.js';
+import { groupEvents, groupingDue } from './group.js';
 import { loadWatchlist, markWatched } from './watch.js';
 import { collectFilings } from './filings.js';
 import { collectCyber, cyberSheets } from './cyber.js';
@@ -31,7 +31,13 @@ if (news.allFailed) throw new Error('Every news source failed. Keeping the previ
 
 news.aiError = (await enrich(news.stories, previous.stories, { apiKey: OPENROUTER_API_KEY, model: OPENROUTER_MODEL || DEFAULT_MODEL })) !== '';
 news.aiOn = Boolean(OPENROUTER_API_KEY);
-await groupEvents(news.stories, previous.stories, { apiKey: OPENROUTER_API_KEY, model: OPENROUTER_MODEL || DEFAULT_MODEL });
+news.groupedAt = previous.groupedAt ?? null;
+await groupEvents(news.stories, previous.stories, {
+  apiKey: OPENROUTER_API_KEY,
+  model: OPENROUTER_MODEL || DEFAULT_MODEL,
+  due: groupingDue(news.groupedAt, Date.now()),
+  onGrouped: () => { news.groupedAt = new Date().toISOString(); },
+});
 const watchlist = await loadWatchlist();
 console.log(`Watch list: ${watchlist.length} companies, ${markWatched(news.stories, watchlist)} stories name one`);
 console.log(`Repeat coverage: ${news.stories.filter((s) => s.event).length} stories share an event`);
