@@ -38,3 +38,17 @@ on GitHub it comes from the `WATCHLIST` secret, and on this Mac from
 `watchlist.txt` (ignored by git). See `watchlist.example.txt` for the format.
 Note that matched stories, with their badge, are visible to anyone who has the
 site's link.
+
+## Cyber companies page
+
+The Cyber button lists every company in the cyber thesis: the public cyber names in
+`companies.js`, plus each watch-list entry that has an area. Each company gets its own
+news search over the last 30 days (M&A and funding headlines are tagged), any saved
+deals with their investors, its SEC filings, and a short AI note on what to know.
+"Download Excel" gives the same data as a spreadsheet with Companies, News, Deals and
+Filings sheets (`cyber.xlsx`, built by `cyber.js` and `xlsx.js`).
+
+To add a company, add a line with an area to the `WATCHLIST` secret, e.g.
+`Island | Network & zero trust | Series E`. Searches repeat every 3 hours, at most 15
+per run, and at most 8 AI notes are written per run. The company names are visible to
+anyone with the site's link.

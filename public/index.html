@@ -133,6 +133,10 @@ deviceDark.addEventListener('change', applyTheme);
   details[open] + .peek { display: none; }
   details.company > summary { min-height: 50px; }
   details.company > summary b { font-size: 15px; font-weight: 700; }
+  .download { display: inline-flex; align-items: center; min-height: 36px; padding: 6px 14px; margin-bottom: 12px; border-radius: 999px; background: var(--ink); color: var(--on-ink); font-size: 13px; font-weight: 600; text-decoration: none; }
+  .brief { margin: 12px 0 4px; font-size: 14px; }
+  .who { flex: 1; display: grid; min-width: 0; }
+  .who b { overflow-wrap: anywhere; }
   .all { display: block; margin: 8px 0 8px auto; min-height: 30px; border: 0; padding: 0; font-size: 12px; color: var(--muted); }
   .back { border: 0; padding: 0; min-height: 30px; margin-bottom: 6px; color: var(--muted); }
   .add { display: flex; gap: 8px; margin-bottom: 12px; }
@@ -227,11 +231,12 @@ const LABELS = Object.fromEntries(CATEGORIES);
 const NAV = [
   ['today', 'Today', 'M4 5h16v14H4zM8 9h8M8 13h8M8 17h4'],
   ['markets', 'Markets', 'M4 19h16M5 15l5-5 3 3 6-7M15 6h4v4'],
+  ['cyber', 'Cyber', 'M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z'],
   ['watch', 'Watch list', 'M2 12s3.5-6.500 10-6.500S22 12 22 12s-3.500 6.500-10 6.500S2 12 2 12zM12 9.500a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5z'],
   ['find', 'Search', 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4'],
 ];
 const SECTIONS = [['today', 'Today'], ...DESKS]; // the order a swipe follows
-const PAGES = { today: 'Today', watch: 'Watch list' };
+const PAGES = { today: 'Today', watch: 'Watch list', cyber: 'Cyber companies' };
 const TOP = 3;
 const PAGE = 10;
 const MIN_FRESH = 5; // below this many, a section reaches further back
@@ -257,6 +262,8 @@ const openEvents = new Set(); // events whose other reports are showing
 let view = 'news'; // 'news' or 'trends', within Funding & M&A
 let deals = null;
 let filings = null;
+let cyber = null; // the Cyber companies page
+let cyberFilter = 'all';
 
 // Kept on this device only: what you opened, what you saved, and your last visit.
 function stored(key) {
@@ -327,6 +334,7 @@ function pickCategory(id) {
   query = $('search').value = '';
   $('search').hidden = true;
   if (id === 'markets') loadFilings();
+  if (id === 'cyber') loadCyber();
   shown = PAGE;
   render();
   window.scrollTo(0, 0);
@@ -697,7 +705,7 @@ function render() {
   const searching = !$('search').hidden;
   const inDesk = DESKS.some(([id]) => id === category);
   $('page').textContent = searching ? 'Search' : PAGES[category] || LABELS[category];
-  const here = searching ? 'find' : category === 'markets' || category === 'watch' ? category : 'today';
+  const here = searching ? 'find' : ['markets', 'watch', 'cyber'].includes(category) ? category : 'today';
   document.querySelectorAll('#nav button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.page === here)));
   buttons($('regions'), REGIONS, region, pickRegion);
   $('where').textContent = REGIONS.find(([id]) => id === region)[1];
@@ -719,6 +727,7 @@ function render() {
   if (category === 'today') return show(briefingView(everything()));
   if (category === 'watch') return show(watchView(everything()));
   if (category === 'markets') return show(marketsView(everything()));
+  if (category === 'cyber') return show(cyberView());
 
   // Rows above the stories: the kinds of tech, and a switch to filings or trends.
   const above = [];
@@ -747,6 +756,76 @@ function render() {
   rest = others.filter((s) => s !== lead); // newest first
   if (watched.length) above.push(heading('On the watch list'), ...watched.map((s) => toEntry(s)), heading('Latest'));
   show([...above, ...(lead ? [toEntry(lead, true)] : []), ...rest.slice(0, shown).map((s) => toEntry(s))]);
+}
+
+/* ---------- Cyber companies ---------- */
+async function loadCyber() {
+  try {
+    const response = await fetch(STATIC ? `cyber.json?t=${Date.now()}` : '/api/cyber');
+    if (!response.ok) throw new Error(response.status);
+    cyber = await response.json();
+  } catch {
+    cyber ??= 'unavailable';
+  }
+  render();
+}
+
+const CYBER_FILTERS = [['all', 'All'], ['Public', 'Public'], ['Private', 'Private'], ['M&A', 'M&A news'], ['Funding', 'Funding news']];
+const shortDate = (iso) => new Date(iso.length === 10 ? `${iso}T12:00:00` : iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+
+function outLink(className, href) {
+  const a = el('a', className);
+  if (/^https?:\/\//i.test(href)) a.href = href;
+  a.target = '_blank';
+  a.rel = 'noopener noreferrer';
+  return a;
+}
+
+// One row per company in the cyber thesis: AI note, deals, filings and its own news.
+function cyberView() {
+  if (cyber === null) return [el('div', 'empty', 'Loading companies…')];
+  if (cyber === 'unavailable') return [el('div', 'empty', 'Cannot load the cyber companies yet.')];
+  const download = el('a', 'download', '↓ Download Excel');
+  download.href = STATIC ? `cyber.xlsx?t=${Date.now()}` : '/api/cyber.xlsx';
+  download.download = `cyber-companies-${new Date().toISOString().slice(0, 10)}.xlsx`;
+  const out = [download, choices('chips', CYBER_FILTERS, cyberFilter, (id) => { cyberFilter = id; render(); })];
+
+  const latest = (c) => c.news[0]?.date || '';
+  const list = cyber.companies
+    .filter((c) => cyberFilter === 'all' || c.type === cyberFilter || c.news.some((n) => n.kind === cyberFilter))
+    .sort((a, b) => latest(b).localeCompare(latest(a)) || a.name.localeCompare(b.name));
+  const counts = (kind) => cyber.companies.filter((c) => c.news.some((n) => n.kind === kind)).length;
+  out.push(el('p', 'summary', `${cyber.companies.length} companies · ${counts('M&A')} with M&A news · ${counts('Funding')} with funding news · updated ${ago(cyber.updatedAt)}`));
+  if (!cyber.companies.length) out.push(el('div', 'empty', 'No companies yet. Add cyber companies, with an area, to the team watch list.'));
+  else if (!list.length) out.push(el('div', 'empty', 'No companies match.'));
+
+  for (const c of list) {
+    const flags = [...new Set(c.news.map((n) => n.kind).filter((k) => k !== 'News'))];
+    const about = [c.type === 'Public' && c.ticker ? c.ticker : c.type, c.area, c.type === 'Private' && c.stage].filter(Boolean).join(' · ');
+    const tally = [`${c.news.length} news`, ...flags].join(' · ');
+    const body = [];
+    body.push(el('p', 'brief', c.brief ? `AI: ${c.brief}` : 'No AI note yet.'));
+    for (const d of c.deals.slice(0, 5)) {
+      const item = outLink('item', d.link);
+      item.append(
+        el('b', '', `${TYPE_NAMES[d.type] || 'Deal'} · ${d.amount || 'undisclosed'}${d.stage && d.stage !== TYPE_NAMES[d.type] ? ` · ${d.stage}` : ''}`),
+        el('small', '', [shortDate(d.date), d.investors && `Investors: ${d.investors}`, d.source].filter(Boolean).join(' · ')),
+      );
+      body.push(item);
+    }
+    body.push(...c.filings.map(filingCard));
+    for (const n of c.news) {
+      const item = outLink('item', n.link);
+      item.append(el('b', '', n.title), el('small', '', [n.kind !== 'News' && n.kind, shortDate(n.date), n.source].filter(Boolean).join(' · ')));
+      body.push(item);
+    }
+    if (!c.news.length && !c.deals.length && !c.filings.length) body.push(el('p', 'note', 'Nothing found in the last 30 days.'));
+    const who = el('span', 'who');
+    who.append(el('b', '', c.name), el('small', '', about));
+    out.push(fold(`cy-${c.name.toLowerCase()}`, 'company', [who, el('i', '', tally)], body));
+  }
+  out.push(el('p', 'note', 'News comes from a search for each company over the last 30 days; M&A and funding are tagged from the headline. Deals are those your news sources reported. AI notes can be wrong: check the source before relying on them.'));
+  return out;
 }
 
 /* ---------- Public company filings ---------- */
@@ -1019,7 +1098,7 @@ $('close').onclick = () => $('sheet').close();
 // A tap on the dimmed area around the map closes it.
 $('sheet').addEventListener('click', (event) => { if (event.target === $('sheet')) $('sheet').close(); });
 // Pick up the hourly refresh while the page stays open, and when you return to it.
-setInterval(() => { update(false); loadFilings(); }, 5 * 60 * 1000);
+setInterval(() => { update(false); loadFilings(); if (category === 'cyber') loadCyber(); }, 5 * 60 * 1000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) { applyTheme(); update(false); } });
 // Swipe left for the next section, right for the previous one.
 let start = null;

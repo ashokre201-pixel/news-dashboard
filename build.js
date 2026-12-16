@@ -6,6 +6,8 @@ import { updateDeals } from './history.js';
 import { groupEvents } from './group.js';
 import { loadWatchlist, markWatched } from './watch.js';
 import { collectFilings } from './filings.js';
+import { collectCyber, cyberSheets } from './cyber.js';
+import { workbook } from './xlsx.js';
 
 const { SITE_URL, OPENROUTER_API_KEY, OPENROUTER_MODEL, GITHUB_REPOSITORY, SEC_CONTACT } = process.env;
 const site = new URL('./site/', import.meta.url);
@@ -55,6 +57,16 @@ await mkdir(new URL('./history/', import.meta.url), { recursive: true });
 await writeFile(historyFile, JSON.stringify(list, null, 1));
 console.log(`Saved deals: ${added} new, ${total} in total`);
 
+// The Cyber companies page and its Excel download.
+const cyber = await collectCyber(await loadPrevious('cyber.json', {}), {
+  watchlist,
+  deals: list,
+  filings: filings.filings,
+  apiKey: OPENROUTER_API_KEY,
+  model: OPENROUTER_MODEL || DEFAULT_MODEL,
+});
+console.log(`Cyber companies: ${cyber.companies.length}, ${cyber.searched} searched, ${cyber.failed} searches failed`);
+
 // Tell the page it is running as a static site.
 const html = await readFile(new URL('./public/index.html', import.meta.url), 'utf8');
 const config = JSON.stringify({ repo: GITHUB_REPOSITORY || '' }).replace(/</g, '\\u003c');
@@ -66,6 +78,8 @@ await writeFile(new URL('index.html', site), html.replace(marker, () => `<script
 await writeFile(new URL('news.json', site), JSON.stringify(news));
 await writeFile(new URL('deals.json', site), JSON.stringify(list));
 await writeFile(new URL('filings.json', site), JSON.stringify(filings));
+await writeFile(new URL('cyber.json', site), JSON.stringify(cyber));
+await writeFile(new URL('cyber.xlsx', site), workbook(cyberSheets(cyber)));
 
 const labelled = news.stories.filter((s) => s.ai).length;
 console.log(`${news.stories.length} stories, ${news.failed.length} feeds failed, AI ${news.aiOn ? `labelled ${labelled}` : 'off (no key)'}`);

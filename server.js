@@ -4,6 +4,8 @@ import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { collectNews } from './reader.js';
 import { loadWatchlist, markWatched } from './watch.js';
 import { collectFilings } from './filings.js';
+import { collectCyber, cyberSheets } from './cyber.js';
+import { workbook } from './xlsx.js';
 
 const PORT = Number(process.env.PORT) || 4173;
 // 127.0.0.1 = this Mac only. Use HOST=0.0.0.0 to open it from a phone on the same Wi-Fi.
@@ -23,6 +25,7 @@ try {
 }
 
 let filings = {};
+let cyber = {};
 let running = null;
 let lastRun = 0;
 
@@ -64,6 +67,13 @@ createServer(async (req, res) => {
       // Collected here only when SEC_CONTACT is set; summaries are written on GitHub.
       filings = await collectFilings(filings, { contact: process.env.SEC_CONTACT });
       return sendJson(res, filings);
+    }
+    if (req.method === 'GET' && (path === '/api/cyber' || path === '/api/cyber.xlsx')) {
+      // Company news is searched here; AI notes are written on GitHub.
+      const deals = JSON.parse(await readFile(new URL('./history/deals.json', import.meta.url), 'utf8').catch(() => '[]'));
+      cyber = await collectCyber(cyber, { watchlist: await loadWatchlist(), deals, filings: filings.filings ?? [] });
+      if (path === '/api/cyber') return sendJson(res, cyber);
+      return send(res, 200, 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', workbook(cyberSheets(cyber)));
     }
     if (req.method === 'POST' && path === '/api/refresh') {
       const skipped = !running && Date.now() - lastRun < COOLDOWN;
