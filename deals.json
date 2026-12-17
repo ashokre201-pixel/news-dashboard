@@ -392,6 +392,23 @@
  },
  {
   "date": "2026-12-17",
+  "type": "round",
+  "sector": "AI & models",
+  "area": "",
+  "region": "US",
+  "company": "KIME",
+  "amount": "€5.8M",
+  "currency": "EUR",
+  "value": 5800000,
+  "stage": "Seed",
+  "investors": "",
+  "title": "KIME Raises €5.8M Seed Round to Scale AI Search Platform",
+  "source": "Unite.AI",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQeGRELXE5eTNfTXNEYVZiUXlZbWg4SVZOU3hUNXRaeWZkV3Bha0czaW0zLW9FLWYzdGxTV0diUFV3aE9sbmF0UldHcXl0QnBiWV9IZzJIUmQzMWtqYldVdTJZbGZhZElidUhzWWdleVJXVFNVeEdCZDg5SlM4azRoV0VObw?oc=5"
+ },
+ {
+  "date": "2026-12-17",
   "type": "ma",
   "sector": "Enterprise SaaS",
   "area": "",
@@ -440,6 +457,23 @@
   "source": "Crypto Briefing",
   "known": false,
   "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxORzJraVp1SDRYelhuSUpCZHhMb0trZHdVLWFwemZLNE11czJyQzRZWUU5T2hlcmlsVko5VUUzd0RUaVVvYWtKcVlja3R4ZjFCaTJZZzNWbjZZYmN1Qi1IUnQ0X29MWl9Ybktkck9SZEtIVWd0VGlyQjh4WkYtTTFuYw?oc=5"
+ },
+ {
+  "date": "2026-12-17",
+  "type": "ma",
+  "sector": "Enterprise SaaS",
+  "area": "",
+  "region": "IN",
+  "company": "Mindpool Technologies",
+  "amount": "",
+  "currency": null,
+  "value": null,
+  "stage": "M&A",
+  "investors": "Buyer: S A Tech Software India",
+  "title": "S A Tech merger plan would raise public holding to 33.33%",
+  "source": "Multibagg AI",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPZnlDLUwtT2dkWXA3OWNfRkFyQ2VPcUctckVqZzZoQzV6NWtwdkxuX2thNGdpODBWaWdVUS1VRTdVNlhJc204WjdveGFsWk5oWV8wd1lld2xRdnh0WlZMUzZ2V19xb2EyMGhGVnVyMV9YQ0FxZFJqaW4zT1N1UUZnOHM2T3dnM1ZncUR6REVQODNNb3M?oc=5"
  },
  {
   "date": "2026-12-17",
