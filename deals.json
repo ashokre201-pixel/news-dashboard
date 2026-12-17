@@ -291,6 +291,23 @@
  {
   "date": "2026-12-17",
   "type": "ma",
+  "sector": "Health & bio",
+  "area": "",
+  "region": "US",
+  "company": "Full Spectrum Software",
+  "amount": "",
+  "currency": null,
+  "value": null,
+  "stage": "M&A",
+  "investors": "Buyer: Perficient",
+  "title": "Perficient Acquires Full Spectrum Software, Deepening Healthcare and Medical Device Expertise",
+  "source": "Yahoo Finance",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOU2MwUEtzcFp3R1ZzZkRwY1dYaGJyMDRIUWt2d0FmcWFCcjFUQ2czR21LX2FyY2pPcTNPalZaZ1k3dXpxcEVlTlQ1TFp4SnZ6YWhia2JuUUtOaTJ3RVY3ZUNiZGVyM3JVYVEtZkE1ZzBRSkkxcEs3bXRkUmQ5SmpzVktBRjBvNkRlTEhOakhJQVg0ODI5MUpUSlVGQWJwN3FwbTdUZ1N3?oc=5"
+ },
+ {
+  "date": "2026-12-17",
+  "type": "ma",
   "sector": "Enterprise SaaS",
   "area": "",
   "region": "US",
