@@ -138,6 +138,23 @@
  {
   "date": "2026-12-17",
   "type": "ma",
+  "sector": "Enterprise SaaS",
+  "area": "",
+  "region": "US",
+  "company": "Carbon60",
+  "amount": "",
+  "currency": null,
+  "value": null,
+  "stage": "M&A",
+  "investors": "Buyer: Opti9",
+  "title": "Opti9 Acquires Carbon60 Canadian Private Cloud Business And Becomes VMware Pinnacle Partner",
+  "source": "Pulse 2.0",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNWTA5YWtBYTFaY0NuQV9tUGhJSEZmSEJOekp0OURpbGEyRGFKbmF4NThIU3pDR0dta3BIRmVyMFBiSmdfUElOV2FmM3NiU2RIOGh6M2hwLVFPRlVyZ2FuWVFxOGloaE9ncWEzZUhTQVdqSzdTb1ZnRWlfZDhwakRjZGFjMG9rd2tuUEwtNGdQcTNUbWhWQjVJektITnRWcTJLZ25uNTlmeDBfR1VPYTJsag?oc=5"
+ },
+ {
+  "date": "2026-12-17",
+  "type": "ma",
   "sector": "AI & models",
   "area": "",
   "region": "US",
@@ -236,6 +253,23 @@
   "source": "SCC Online",
   "known": false,
   "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQU2VDbFJPeFZYM21yb1pWeWFoaWtfOU15NEVwNlREYVJzaTRvOGJzQkxfQ2U4UC1JeUlIVUxqc0RIb1NMRmlreVVLVUVma0RrNEtod2tkNjVEM2lNMXhfRE5hTHdveEFsOFdrSmZhZzZNSWN0OTNDNjBhYmNvb3QtcGluZXM4RU9NV2pDSU9aY0tyUTM2SUxvLU93NjhQUkx1?oc=5"
+ },
+ {
+  "date": "2026-12-17",
+  "type": "ma",
+  "sector": "Enterprise SaaS",
+  "area": "",
+  "region": "US",
+  "company": "Golf Genius",
+  "amount": "",
+  "currency": null,
+  "value": null,
+  "stage": "M&A",
+  "investors": "Buyer: Xplor",
+  "title": "Xplor to acquire Golf Genius, deepening its golf tech stack",
+  "source": "Dealroom",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOQWtkTHBtdTJ2YVcxdjFuNFVHMlItOXNzSjRLSzFkQWtsd0hiYzYtaTE3VFhZQkQxY3lmT2l6c2RZNHlfMDRabm05SHRuUjNQMjN1dDVvNlo1MnYwSks0dmVqOHAzMXVCcXZmdTd2a1Z5M1JTczk5bzYtZThyc054QmxETlZmX2ZrbUJDMExLRGhRTU1TeTVR?oc=5"
  },
  {
   "date": "2026-12-17",
@@ -440,6 +474,23 @@
   "source": "Retail Technology Innovation Hub",
   "known": false,
   "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQLVpDRUs5N0RUdy05TmhYa2RmbUVhN3ZQYUduYXhTVHBaSV9pZXBjN3NrcVdONHRvQjl6SkF6WGN1UE5aYkVUaG1TUlU4SktXdE5yZ2VTQUJ5M1JwOFRkM21JeHp0VVIySUpQcGw4cy1aeGdpYXNiVlRyNURGdkw2M2hMb0Q1N3ZhSTR1eTR1cWpJTzRNRGpocjE0UWhoMmNVaG5SMWpSbjN1LWZKcnRXUGpoNEJzWFFXWm9kdmtSNGR5MVZwS0tSMEx6dVBrUXZuVC1NXw?oc=5"
+ },
+ {
+  "date": "2026-12-17",
+  "type": "round",
+  "sector": "Defence & space",
+  "area": "",
+  "region": "US",
+  "company": "Tera AI",
+  "amount": "$24M",
+  "currency": "USD",
+  "value": 24000000,
+  "stage": "",
+  "investors": "",
+  "title": "Tera AI Raises $24M to Expand GPS-Denied Navigation",
+  "source": "Ventureburn",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1EQnZvcWV3X2JqZGJrX09ZQW53WHJaU2xDbVpVMU1qZG55XzJ1Z3BUaDg1enJMaGc3OHFjVGpTQ3RUV2hxQkw3YnYyamFtTVB6NTJ2b0tzeXJINVd6LUp2d0VnQWF0ZjhFTWppZHg5bWxxRXfSAXNBVV95cUxNREJ2b3Fld19iamRia19PWUFud1hyWlNsQ21aVTFNamRueV8ydWdwVGg4NXpyTGhnNzhxY1RqU0N0VFdocUJMN2J2MmphbU1QejUydm9Lc3lySDVXei1KdndFZ0FhdGY4RU1qaWR4OW1scUV3?oc=5"
  },
  {
   "date": "2026-12-16",
@@ -2985,7 +3036,8 @@
   "title": "Exa Raises $500M Series D at $7B Valuation to Build Search for AI Agents",
   "source": "Wowtale",
   "known": false,
-  "link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE5Gd0otUnU1ZHQ2WXJoNldFMjc3eE5uenFwbndUNUJJS1p2a2FOUjFWNWRwNm9aSU9XWUdJVlUtd1FMYk84SGRTSnFHRzNTcE1RTGlN?oc=5"
+  "link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE5Gd0otUnU1ZHQ2WXJoNldFMjc3eE5uenFwbndUNUJJS1p2a2FOUjFWNWRwNm9aSU9XWUdJVlUtd1FMYk84SGRTSnFHRzNTcE1RTGlN?oc=5",
+  "area": ""
  },
  {
   "date": "2026-12-11",
