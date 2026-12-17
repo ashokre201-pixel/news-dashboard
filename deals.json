@@ -750,6 +750,23 @@
  {
   "date": "2026-12-16",
   "type": "ma",
+  "sector": "Fintech",
+  "area": "",
+  "region": "US",
+  "company": "Nav",
+  "amount": "$52.5M",
+  "currency": "USD",
+  "value": 52500000,
+  "stage": "M&A",
+  "investors": "Buyer: LegalZoom",
+  "title": "LegalZoom Acquires Financial Services Co. Nav For $52.5M",
+  "source": "Law360",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQbkJPUzVkLTdac2FnR0pQWFpxRS1wdlR0UFNwTENtSGtSOTVXVHZDVVRJYkhOSFhDMmo5OG9JQjYwRjFJOUxCUkZ5UnBIWndPR19Caldwdm1tZmFha1FlX2J6WmduV29kalVybWNxajR3SEQ5bjN1M1I0bkxESUNseHVOd1Q4M0U5NGNKQWF3a3BvdXR6d3h6YmpHbGVSTm94bGfSAV5BVV95cUxNWURWc1Q1OVE3S2dZakRiejZXT1gxZGEyTkVoWE5DSlQwdXIxWlBDUmg1RTBEQXIwUXhZcEZQR2E4X1dKZmVyTUFsWnRaTFNtalktNkhvR04xNUhHR1RR?oc=5"
+ },
+ {
+  "date": "2026-12-16",
+  "type": "ma",
   "sector": "Enterprise SaaS",
   "area": "",
   "region": "US",
