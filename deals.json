@@ -240,6 +240,23 @@
  {
   "date": "2026-12-17",
   "type": "ma",
+  "sector": "Other",
+  "area": "",
+  "region": "US",
+  "company": "dymaptic",
+  "amount": "",
+  "currency": null,
+  "value": null,
+  "stage": "M&A",
+  "investors": "Buyer: Bowman Consulting",
+  "title": "Bowman Consulting acquires dymaptic to expand AI geospatial capabilities",
+  "source": "scanx.trade",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNVjFITXdKNEJONDNhYXhhQXRiWXhFRFZJLThFQWxJSl9lSWNMMTNHeDFYMzhRbGVnWFRNano3YXQyMXVsdXR1X2tjUnl4MXVLU3kxcEx4cXM1cWVnX01NZ18tWDZRWDN6RC1mNllmLUpSbmpMS0NSUWRkWnZPZmxUOFFDUUwyU0lzN29sYk16ZXZFZHVwMWJhdTMySW9jN25GbTRJN1JXTzFUbjd0a1A2ajVQMnVkVDZvQnF0N1Q0c2dOcURi?oc=5"
+ },
+ {
+  "date": "2026-12-17",
+  "type": "ma",
   "sector": "Cybersecurity",
   "area": "Other cyber",
   "region": "US",
