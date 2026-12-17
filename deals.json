@@ -1191,6 +1191,23 @@
  },
  {
   "date": "2026-12-16",
+  "type": "round",
+  "sector": "Enterprise SaaS",
+  "area": "",
+  "region": "US",
+  "company": "Launchpoint",
+  "amount": "$45M",
+  "currency": "USD",
+  "value": 45000000,
+  "stage": "",
+  "investors": "",
+  "title": "Exclusive: Creator marketing startup Launchpoint raises $45M",
+  "source": "Axios",
+  "known": true,
+  "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPVzk3QldZUWZlaWpObGZVSUo1dHdNemZhZUdSRXhZNlpQUVp4akpIQUxlMUJMV0taV3piSnlZM0NxcnBzdmtYRWtCcFFwRXhkS0FzY2pWc0tLWVpFSlViUGZPbHNaa3ZWcm85NWlZRkMzQ3VtYW4tZDlXc1dOUWJIQU9INTZBQVNQUEw5djVkcGZYaC1lUG1j?oc=5"
+ },
+ {
+  "date": "2026-12-16",
   "type": "ma",
   "sector": "AI & models",
   "area": "",
