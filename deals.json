@@ -148,9 +148,9 @@
   "stage": "M&A",
   "investors": "Buyer: Go.AI",
   "title": "Go.AI to Acquire Choji.ai, Adding AI Agent Technology and Engineering Talent to Accelerate Go.OS",
-  "source": "Yahoo Finance",
-  "known": false,
-  "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNZzF6bVZXOUduN0JZQXdtNEoyV2pNVy1RMW9DUkVFbzhFclFVLWNqYUpwYWJialV3T1J4bHZfYW5DUW9rdWVYbDZqalQySUs1OW9aRHN4TGVvTk0yREQ0Y3dlY1d3TGY1TFdRSDJBSXdaTklNU09FRGw2T19Heko2aW0wb0xkYXVyM0hwWFFWamFkTlZj?oc=5"
+  "source": "Business Wire",
+  "known": true,
+  "link": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxOblpXalRITC1jczQzSWhrU3ZuMUVWVlplN2FNdlUydGdjMWJjajk1b2NnTng4dXRtcHM3bUVET1kzMGZkQUxZelJwYmxiOWJZUkJzYnVEYzZBbUNWaXllc1IyTl9ibzU1T3ZGUkgyWVA3U3FpWkZlT3NKNFVPY0hQaEVfcjRYS1l6WDhDQUQ5YkNQSTVtSlNkUjBzZTg0NVBaYkJ3MlhXeHpXdFhGemdJMm1HUGRfdDZDM0g4VVg2bFBwN1dpYVc1VEtpeGFjUlBPQ0wyZTU2bVIyUnRWRy1vQnZXTXItQkk?oc=5"
  },
  {
   "date": "2026-12-17",
@@ -185,6 +185,23 @@
   "source": "TradingView",
   "known": false,
   "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNbWRXNUhwU2FCRGIyQ0hSVzZTX0FjY2hpVGNnZ0xFejhBaE91WUNEak1scEVHMzZLLWxPWnJGN3lKdGlnSENsSU5MY1FVU2dKUnREZDBuam5mWmkzLUZqS1NfZ0huU2lEbUI4SERqVU5ETXZmc2JNeHNuRWxlSHFhelhZTGk1aXg1VHNDc2N3TmdUQWVrU0VGamdRQ0JCejI0LVQ3cDk3WXpMOTRJakFaYnJRR1hTX05YTkI5cFVtektQRHc?oc=5"
+ },
+ {
+  "date": "2026-12-17",
+  "type": "round",
+  "sector": "Climate & industrial",
+  "area": "",
+  "region": "US",
+  "company": "Crux",
+  "amount": "$100M",
+  "currency": "USD",
+  "value": 100000000,
+  "stage": "Series C",
+  "investors": "",
+  "title": "Exclusive: Crux raises $100M Series C to help finance energy for the AI buildout",
+  "source": "TechCrunch",
+  "known": true,
+  "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOa25hbXUzZFY1bEhBVjlOSDhVVmVqS09YU3pCT2ZTSV80RkVPQ09XaFVjNWlmUF9uYWJOSEw4Yzg3OGhkN2lFdFI3bXktcHBudXZlbmszRENwelAzazhKNmQ4NmxKcDd2X2ZZRU5Jc1h1WXBmY1pCQU9MVHQySXlYdWdrUVpfd0FlWTMtNi1wTjZvM2ZPOTE0alY3OFoxT2FZeWV6bnR3?oc=5"
  },
  {
   "date": "2026-12-17",
@@ -307,23 +324,6 @@
  },
  {
   "date": "2026-12-17",
-  "type": "ma",
-  "sector": "AI & models",
-  "area": "",
-  "region": "IN",
-  "company": "LTN Compute",
-  "amount": "Rs 218.6 Cr",
-  "currency": "INR",
-  "value": 2186000000,
-  "stage": "M&A",
-  "investors": "Buyer: Nvidia",
-  "title": "Nvidia acquires 14.04% stake in L&T subsidiary LTN Compute for INR 218.6 crore to expand AI infrastructure in India",
-  "source": "PropNewsTime",
-  "known": false,
-  "link": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxQbVVuRWljOGh0T3pxSU92U0NieDBfT3hpR2tPZDl5c0RFZkc3Wnp4dVozYk5nNVBRSlpYTTBGSGtsTkZNRlJSb0Z4VElabnRwVTVUdFFpN3c4STdHTXRFWGFMYXJ5Mno0RjFHX2RSWExDT3c4azlGekQ2VGVNVENzTU5lQ3V4dG9sUG5fODJQbmx2UUZsU3JPWTZDTGRWbTdsN2VjMm5ZMFphNU5sQ21sYmwxeGdITXdIVVBLalFpNS1ZNVp6ZkpWbUoyWTlPcU12a0RSQWxudC04TXdUOWxScDVNY1gtOG1fd19pZjZsQ1M0Q1YtSTBza3FKaw?oc=5"
- },
- {
-  "date": "2026-12-17",
   "type": "round",
   "sector": "Other",
   "area": "",
@@ -338,6 +338,23 @@
   "source": "EU-Startups",
   "known": false,
   "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxPakhIcDBqcmlMRkdNR1k2VklPUkl5Y1NYbHZkT25RMTMwOUswN3BKRmVBclJaaWU3MTJ1NmNHQnFBS3BxRTRpdTI4UnFtUG1EUHUyWWUzWmYwbGdSY2J3c2hDaGliZnVtaDB4NXNEb0phYl9Jd2Zlbm1ib0cyTzltbzVDLWtSdjh4emNlbXJEeDhrZ1NYNnphb2pYd1JfUWxMaFBGY0xFN0FzU0VOcF9yQ0Y3VDRWMzExYlUzRGVHOGRmdUM5VVJWRjRBQ21TM0lyakxJ?oc=5"
+ },
+ {
+  "date": "2026-12-17",
+  "type": "ma",
+  "sector": "Enterprise SaaS",
+  "area": "",
+  "region": "US",
+  "company": "OtterlyAI",
+  "amount": "",
+  "currency": null,
+  "value": null,
+  "stage": "M&A",
+  "investors": "Buyer: Team.blue",
+  "title": "Team.blue Acquires Majority Stake in OtterlyAI to Expand AI Search Tools",
+  "source": "Unite.AI",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNYlgtLWM0Q3BfX2NhTFhBRzc3cmtFT1JrOUxUbXBYeW55eklod2E2X0NKNXhEWG1JVE1nSW9UVGNTRDZIcmRhOVBISzhpX0VJYW1kclJHekxqeHRfaDhZRUtFdTJPU09qZXZ4cll6V0s1T1l1NVI0aWpGdHp3NGZEekhvVlY5RWxCS2Zxczl2cG1qZk5IeHdLMTRR?oc=5"
  },
  {
   "date": "2026-12-17",
@@ -1124,6 +1141,23 @@
  {
   "date": "2026-12-16",
   "type": "ma",
+  "sector": "AI & models",
+  "area": "",
+  "region": "IN",
+  "company": "LTN Compute",
+  "amount": "Rs 218.6 Cr",
+  "currency": "INR",
+  "value": 2186000000,
+  "stage": "M&A",
+  "investors": "Buyer: Nvidia",
+  "title": "Nvidia acquires 14.04% stake in L&T subsidiary LTN Compute for INR 218.6 crore to expand AI infrastructure in India",
+  "source": "PropNewsTime",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxQbVVuRWljOGh0T3pxSU92U0NieDBfT3hpR2tPZDl5c0RFZkc3Wnp4dVozYk5nNVBRSlpYTTBGSGtsTkZNRlJSb0Z4VElabnRwVTVUdFFpN3c4STdHTXRFWGFMYXJ5Mno0RjFHX2RSWExDT3c4azlGekQ2VGVNVENzTU5lQ3V4dG9sUG5fODJQbmx2UUZsU3JPWTZDTGRWbTdsN2VjMm5ZMFphNU5sQ21sYmwxeGdITXdIVVBLalFpNS1ZNVp6ZkpWbUoyWTlPcU12a0RSQWxudC04TXdUOWxScDVNY1gtOG1fd19pZjZsQ1M0Q1YtSTBza3FKaw?oc=5"
+ },
+ {
+  "date": "2026-12-16",
+  "type": "ma",
   "sector": "Health & bio",
   "area": "",
   "region": "US",
@@ -1777,7 +1811,7 @@
   "amount": "$15M",
   "currency": "USD",
   "value": 15000000,
-  "stage": "",
+  "stage": "Series A",
   "investors": "",
   "title": "Freebuff raises $15M as it bets ads can pay for free AI tools",
   "source": "TechCrunch AI",
