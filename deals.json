@@ -376,6 +376,23 @@
  {
   "date": "2026-12-16",
   "type": "ma",
+  "sector": "Dev tools & data",
+  "area": "",
+  "region": "US",
+  "company": "Firebolt",
+  "amount": "",
+  "currency": null,
+  "value": null,
+  "stage": "M&A",
+  "investors": "Buyer: MongoDB",
+  "title": "MongoDB acquires Firebolt to boost AI analytics capabilities",
+  "source": "scanx.trade",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNZGtibUVsdkwyV0lzNXVlcTNxMm50NHNYTzNyVngtclpjbFRkWENkVDdDZGE5aHg5WXM5Ni1ZWEVhM2V5bnZMSVlWYnhCYkRsOTVtdlRxRUlqdW1rZlR0TkVWNVJMMk1nSUY3UHJzV3dkV2Q3RV9LTFhpYXlJMktIeEtSZzV2cmJCT0xCdmw0SUxnNUlYQUVyQ0UxU01mbXl0anFndw?oc=5"
+ },
+ {
+  "date": "2026-12-16",
+  "type": "ma",
   "sector": "AI & models",
   "area": "",
   "region": "US",
@@ -644,6 +661,23 @@
   "source": "Entrackr",
   "known": true,
   "link": "https://entrackr.com/snippets/peak-xv-leads-371-mn-seed-round-in-ai-recruiting-startup-kello-12913511"
+ },
+ {
+  "date": "2026-12-16",
+  "type": "round",
+  "sector": "Dev tools & data",
+  "area": "",
+  "region": "US",
+  "company": "LanceDB",
+  "amount": "$57.5M",
+  "currency": "USD",
+  "value": 57500000,
+  "stage": "",
+  "investors": "",
+  "title": "LanceDB raises $57.5 million to tackle AI’s data-prep slog",
+  "source": "Digg",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMiREFVX3lxTE5fSWRna3FuSV9MVUtTaDBMMVV1M1pxSW43aVljYVVxc2FMUmZKVUZEM1NMUUd6SFBJQlpFWWliTDBUcE1u?oc=5"
  },
  {
   "date": "2026-12-16",
