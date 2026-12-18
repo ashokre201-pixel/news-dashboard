@@ -188,6 +188,23 @@
  },
  {
   "date": "2026-12-18",
+  "type": "ma",
+  "sector": "Enterprise SaaS",
+  "area": "",
+  "region": "WORLD",
+  "company": "me&u",
+  "amount": "",
+  "currency": null,
+  "value": null,
+  "stage": "M&A",
+  "investors": "Buyer: OpenTable",
+  "title": "OpenTable Announces Proposed Acquisition of Australian Restaurant Technology Company me&u",
+  "source": "https://hrtoday.in/",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNa2Mxak4xS0xNOVlSQm9lSFppZ0tWWEtmTksxRGxGNlZxd1c0bnVxMFZfckljYWxiazdPUUlDbUEtcTE5RHAwdkFzZ0tpNUZLV1JIVlF3MVFqVE4tSld5ZEk0UWdMOG5SWmlKLTY3NDJlUEdCSWhwNHRkTm42VlhWVy1GcmVadHBUYldGeFRDbWtEb3YzVmdfMTB3cV9qdFhIZkp6S0NxXzJqZ1FI?oc=5"
+ },
+ {
+  "date": "2026-12-18",
   "type": "round",
   "sector": "Other",
   "area": "",
@@ -899,6 +916,23 @@
   "source": "Multibagg AI",
   "known": false,
   "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPZnlDLUwtT2dkWXA3OWNfRkFyQ2VPcUctckVqZzZoQzV6NWtwdkxuX2thNGdpODBWaWdVUS1VRTdVNlhJc204WjdveGFsWk5oWV8wd1lld2xRdnh0WlZMUzZ2V19xb2EyMGhGVnVyMV9YQ0FxZFJqaW4zT1N1UUZnOHM2T3dnM1ZncUR6REVQODNNb3M?oc=5"
+ },
+ {
+  "date": "2026-12-17",
+  "type": "round",
+  "sector": "Enterprise SaaS",
+  "area": "",
+  "region": "WORLD",
+  "company": "OAASIS",
+  "amount": "€4.5M",
+  "currency": "EUR",
+  "value": 4500000,
+  "stage": "",
+  "investors": "",
+  "title": "OAASIS raises €4.5M for supply-chain AI that remembers warehouses have walls",
+  "source": "Digg",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMiREFVX3lxTE9PaFFGdkdsaWdBVFhMSm1zQlpYdzNiTlVfRUFnTVhMbUNVd3R1TkVPcFFGc0NmTUdGVlY1bzNSMVZYZU5D?oc=5"
  },
  {
   "date": "2026-12-17",
