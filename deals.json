@@ -1,5 +1,22 @@
 [
  {
+  "date": "2026-12-18",
+  "type": "fund",
+  "sector": "Other",
+  "area": "",
+  "region": "IN",
+  "company": "Blume Ventures",
+  "amount": "Rs 2,400 crore",
+  "currency": "INR",
+  "value": 24000000000,
+  "stage": "New fund",
+  "investors": "",
+  "title": "Blume Ventures announces final close of fifth fund at Rs 2,400 crore",
+  "source": "Moneycontrol.com",
+  "known": true,
+  "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNSC0wRjNNTVVwRWx5NXFuS2hiUGQ2NGxWU3BfOTlzempYY2N3dFU0TFM0QVM1U2N3LVBNV1ZKZENneEgxSmpCX1N0czFpS2Fzam9KNlNUZmFDdWVqVVB3MlFxbmc0T08zd1NHY1QzSU9TMUkxTE5yWFplTDdiQ1ZZdjFyTkVfNVY0bXBVdmpJZ1RMeldBQWtueUhiUDN6TFN1RzBUNS1wd1NKUkhkb25fUm9OSUNiRGZLMVdCYlVjZDQ0TU1oQW4zYWhqZWY3UdIB0wFBVV95cUxNQ0JWZ0RPVmg0eGVJYzBZOXNLakhmS1VrYVV6blpPRG9qNXNHYV9mcGxsZ0tvdlp4U1NFanJBRC1OaXRiSzk3UmJsTzFULTd3X1BtbXRFN0N5SUdFZ0ZESGhOQk9abm50QmlZSFkxQkFkOTBlUG5idl8yalZ1ZEZsTHlsN2daamc4S3prV290VUhxRTUweVY1NkthUGQ1aGtCQzNENlFuUlE5WUFfSnRXNTVhSlM5RURJSi1maktMcDU1Z1cwalp6NGRlQmN3Q3B0YzBR?oc=5"
+ },
+ {
   "date": "2026-12-17",
   "type": "fund",
   "sector": "Other",
@@ -301,9 +318,9 @@
   "stage": "M&A",
   "investors": "Buyer: Perficient",
   "title": "Perficient Acquires Full Spectrum Software, Deepening Healthcare and Medical Device Expertise",
-  "source": "Yahoo Finance",
-  "known": false,
-  "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOU2MwUEtzcFp3R1ZzZkRwY1dYaGJyMDRIUWt2d0FmcWFCcjFUQ2czR21LX2FyY2pPcTNPalZaZ1k3dXpxcEVlTlQ1TFp4SnZ6YWhia2JuUUtOaTJ3RVY3ZUNiZGVyM3JVYVEtZkE1ZzBRSkkxcEs3bXRkUmQ5SmpzVktBRjBvNkRlTEhOakhJQVg0ODI5MUpUSlVGQWJwN3FwbTdUZ1N3?oc=5"
+  "source": "Business Wire",
+  "known": true,
+  "link": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxOdkFBNDUzbmlsQ2xjaEhQUmhlT2VHT3FXaGJ1ZEo1ZWZLZGxmX3lQYVdJeUExOS1Ud3lSQllFWkVlTzNFazZuNFllYWo5amlOZnlMOURfMGlqVlJJZzNzOWV1S0hVdG5WY0d0RWJCSGI2ck1hZlhneER2QjRzU3MtOHVIZ19vRHl3VGVsVFBmZy11SnQyOWlMTk1UaURFYVBsbk9GMTZsbEVHSnBpc2hTWlFWbkc0dU1LQWx4SzVLZElQaXRsN0N3cFI0d1lNaHVqN3ZManVVUnNfV0xMNTNLTm9iYw?oc=5"
  },
  {
   "date": "2026-12-17",
@@ -1720,7 +1737,7 @@
   "date": "2026-12-16",
   "type": "ma",
   "sector": "Other",
-  "area": "",
+  "area": "Other cyber",
   "region": "US",
   "company": "Vetric",
   "amount": "$60M",
