@@ -18,6 +18,23 @@
  },
  {
   "date": "2026-12-18",
+  "type": "round",
+  "sector": "Defence & space",
+  "area": "",
+  "region": "US",
+  "company": "Anduril",
+  "amount": "",
+  "currency": null,
+  "value": null,
+  "stage": "",
+  "investors": "",
+  "title": "Defense Startup Anduril Is Raising at Over $105 Billion",
+  "source": "Yahoo Finance",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOeDZlSTdIWV9HNF9sazBTcHhrM0k2cFhTQUdqU1NlOVhXWlREOHl1dE1oTklDd0dMYnJMMk05Zkx4Wll2cUVvVE5rTEFJelZhd3M1ZHhGWTZGMGREenhoMjNCVUZTblZia1czX3E0eEF4OFQyMGdaaW9CTW5rNkNtbTAyUklTQl9HZXRKZVpYaGl1bHVvdmx6dWYycVYxcHFsaS1j?oc=5"
+ },
+ {
+  "date": "2026-12-18",
   "type": "ma",
   "sector": "Enterprise SaaS",
   "area": "",
