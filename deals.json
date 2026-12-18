@@ -96,10 +96,10 @@
   "value": 67100000,
   "stage": "New fund",
   "investors": "",
-  "title": "Artha closes $67.1M Fund II, beating target by 24%",
-  "source": "Dealroom",
-  "known": false,
-  "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPM2VnUTdDQmZkTkFMd0tVbkM4WGh3c3g4T1RZVTlPdmJDMDdPaXQ0c2xzTFdyaDJJUVplcnZ6ZkVsSWJ6M3RWWmg1V0MzRkNQSFlGX3JzLUY3d2RJQ3FoV3ZObWRhRUlQaVRDRTZXa09yZ0FRWElUU1FoSkpPRk9JenA0VFZrY2gw?oc=5"
+  "title": "Indian VC firm Artha closes $67.2m fund for deeptech, AI",
+  "source": "Tech in Asia",
+  "known": true,
+  "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNNkwyTDNQYmdUbWNqNXdtWm5PSURUNFl5OGlnQU85aVBleEhYN3JpRklYTGU3aHVObEtNVENpV29DOS1FdHBVcDZPZFpFSjBwNkZlQVV1cVBKSDZ0NS1WQXBEWWRIVW9hMG1tRkVGWkJTcVhNRVVIMVFJZWRqQnR1NkNJTUxveXp6?oc=5"
  },
  {
   "date": "2026-12-17",
@@ -321,6 +321,23 @@
   "source": "Business Wire",
   "known": true,
   "link": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxOdkFBNDUzbmlsQ2xjaEhQUmhlT2VHT3FXaGJ1ZEo1ZWZLZGxmX3lQYVdJeUExOS1Ud3lSQllFWkVlTzNFazZuNFllYWo5amlOZnlMOURfMGlqVlJJZzNzOWV1S0hVdG5WY0d0RWJCSGI2ck1hZlhneER2QjRzU3MtOHVIZ19vRHl3VGVsVFBmZy11SnQyOWlMTk1UaURFYVBsbk9GMTZsbEVHSnBpc2hTWlFWbkc0dU1LQWx4SzVLZElQaXRsN0N3cFI0d1lNaHVqN3ZManVVUnNfV0xMNTNLTm9iYw?oc=5"
+ },
+ {
+  "date": "2026-12-17",
+  "type": "ma",
+  "sector": "Enterprise SaaS",
+  "area": "",
+  "region": "US",
+  "company": "Global Solutions",
+  "amount": "",
+  "currency": null,
+  "value": null,
+  "stage": "M&A",
+  "investors": "Buyer: Körber",
+  "title": "Infios Hones in on AI SaaS as Körber Re-acquires Global Solutions Unit",
+  "source": "Briefs Finance",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQbnFzdGktc1JxREh0MzB0V1VMTG5nZVY5S1BqOVdRZk9SLVJjMlNhLWFZVk1aejduYk42RHdSZW43MzZ3YUpQLWwxc3ZtQk9HRmx6a1dTRF8wSGZxVWU5cDltM2puSjBIa3lWdXVHXzNpRFlwTGxUd1pZOFdWQTBacV9aUC05WkRqUHV1Q2tkQV9SQQ?oc=5"
  },
  {
   "date": "2026-12-17",
