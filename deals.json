@@ -597,6 +597,23 @@
  {
   "date": "2026-12-17",
   "type": "round",
+  "sector": "Health & bio",
+  "area": "",
+  "region": "WORLD",
+  "company": "Sencure",
+  "amount": "€8.5M",
+  "currency": "EUR",
+  "value": 8500000,
+  "stage": "Series B",
+  "investors": "",
+  "title": "Dutch chipmaker Sencure secures €8.5 million at first Series B close to bring biosensing chips to market",
+  "source": "EU-Startups",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQQUpDeUh4SDAwTGg0U28zcmpveko1UC1lZ3FDazN4MGNZckg1cTF3MWFMTnhnbGwwWUo3U2VrNXhWTW9hU0U1ZC0zSVU0QXNheVhVWHoyVU9SeHhDcm1kZVhQLTNwb0xfMVh0MVl3VE9oX3g0NkxkUkM3b3pnTWlaSDFndXhXbW1jWlEzeDZjQmRuMmVJR2VHOVR3OFVlUHJsQzR5ZF9qWkxZVHdIVVoyWm5rYUJBRnIwcUVvNG84T2FUWENWNzRJeVBHRlBrdGlJVEgwVWtqbFE?oc=5"
+ },
+ {
+  "date": "2026-12-17",
+  "type": "round",
   "sector": "Other",
   "area": "",
   "region": "US",
