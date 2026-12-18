@@ -137,6 +137,23 @@
  },
  {
   "date": "2026-12-18",
+  "type": "ma",
+  "sector": "Cybersecurity",
+  "area": "Other cyber",
+  "region": "US",
+  "company": "Nodeware",
+  "amount": "",
+  "currency": null,
+  "value": null,
+  "stage": "M&A",
+  "investors": "Buyer: Data Storage Corporation",
+  "title": "DTST to acquire Nodeware cybersecurity assets from Infinite Group By Investing.com",
+  "source": "Investing.com India",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQTHpkVUw4bG9MZGM5V2VLa3VORXp2ZzJGaG8tUk1DenhRSUNrS1Rjb0kxRExRZVBuNkVsSG5NMWs4RGxOUzg1WkFZLTFpWWVSZmpTVkhIc0dPZ0tjaHVyR2VVY2xqV3NRRU5pTGNNRDdmbW1uVndKX1dQWl9KNGd1dnZiblJtV3RhUDZndGs5YlgxTmtfVUFiRFVkMjhkVGx2S21feGhzYjBIMXM3dnNZT0QxYVpMSHM1b3NjYmxyZ2cxbEhX?oc=5"
+ },
+ {
+  "date": "2026-12-18",
   "type": "round",
   "sector": "Other",
   "area": "",
