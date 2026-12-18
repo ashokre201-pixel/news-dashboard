@@ -358,6 +358,23 @@
  },
  {
   "date": "2026-12-18",
+  "type": "fund",
+  "sector": "Other",
+  "area": "",
+  "region": "US",
+  "company": "Third Harbor Partners",
+  "amount": "$750M",
+  "currency": "USD",
+  "value": 750000000,
+  "stage": "New fund",
+  "investors": "",
+  "title": "Third Harbor Partners Closes Oversubscribed Debut Fund At $750 Million Hard Cap",
+  "source": "Pulse 2.0",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxObnU2VHloVXF0RHRsaUZrN2hjWEI1MEoxbE5wNnI2cE01TWdSS0wwS1VLVVBuWkpvYUMzWFAyRklOQTdaT3pyc2pEZHAtMWp5LVItcDVjUHdPc1NfUnFsaUs0Sk9tdUwyb1ZvYnNVeXZBUG0wWENzbk5HckZYREtrMlJvanRHV3FPMExMR0hNWXVLYThfN1hMZTNiWU8wT00?oc=5"
+ },
+ {
+  "date": "2026-12-18",
   "type": "ma",
   "sector": "Other",
   "area": "",
