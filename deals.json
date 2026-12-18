@@ -1,6 +1,23 @@
 [
  {
   "date": "2026-12-18",
+  "type": "ma",
+  "sector": "Enterprise SaaS",
+  "area": "",
+  "region": "US",
+  "company": "Aras",
+  "amount": "$2.25B",
+  "currency": "USD",
+  "value": 2250000000,
+  "stage": "M&A",
+  "investors": "Buyer: Renesas",
+  "title": "Renesas agrees to acquire PLM software maker Aras from GI Partners for $2.25B",
+  "source": "MLQ.ai",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNMjl2a1dLTkgwU0xJdk8zVHhiMlZpR2ZVeUpYY29VUm1RVi1tMWhqSHExMDV1UE9VMHByN053TXl0MUZNMHBQY1BHLVhCeGdvWWFQT2RGSHRqc1JuUkxIMS1SSE9ianNMNWJkODdhQVdiYTRDTTFlWkVBZWNyemxlenEwcG8yWWVpOE9idFpyTmM3YXV1eEJqRWIxVWk?oc=5"
+ },
+ {
+  "date": "2026-12-18",
   "type": "fund",
   "sector": "Other",
   "area": "",
@@ -15,6 +32,23 @@
   "source": "Moneycontrol.com",
   "known": true,
   "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNSC0wRjNNTVVwRWx5NXFuS2hiUGQ2NGxWU3BfOTlzempYY2N3dFU0TFM0QVM1U2N3LVBNV1ZKZENneEgxSmpCX1N0czFpS2Fzam9KNlNUZmFDdWVqVVB3MlFxbmc0T08zd1NHY1QzSU9TMUkxTE5yWFplTDdiQ1ZZdjFyTkVfNVY0bXBVdmpJZ1RMeldBQWtueUhiUDN6TFN1RzBUNS1wd1NKUkhkb25fUm9OSUNiRGZLMVdCYlVjZDQ0TU1oQW4zYWhqZWY3UdIB0wFBVV95cUxNQ0JWZ0RPVmg0eGVJYzBZOXNLakhmS1VrYVV6blpPRG9qNXNHYV9mcGxsZ0tvdlp4U1NFanJBRC1OaXRiSzk3UmJsTzFULTd3X1BtbXRFN0N5SUdFZ0ZESGhOQk9abm50QmlZSFkxQkFkOTBlUG5idl8yalZ1ZEZsTHlsN2daamc4S3prV290VUhxRTUweVY1NkthUGQ1aGtCQzNENlFuUlE5WUFfSnRXNTVhSlM5RURJSi1maktMcDU1Z1cwalp6NGRlQmN3Q3B0YzBR?oc=5"
+ },
+ {
+  "date": "2026-12-18",
+  "type": "ma",
+  "sector": "Health & bio",
+  "area": "",
+  "region": "US",
+  "company": "Counsel Health",
+  "amount": "$625M",
+  "currency": "USD",
+  "value": 625000000,
+  "stage": "M&A",
+  "investors": "Buyer: Oura",
+  "title": "Oura completes $625M acquisition of AI virtual primary care partner Counsel Health",
+  "source": "Fierce Healthcare",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOQS01R0tFeUpNc1ZTV2w3U0FsUjJjWHJkNWhmQ0FwTWJqenBnOFo0Vml2Z0xIcnNpVXp3QVhDZDc4bmhYV3RBWkJoWmkyNERiOW1lZXQ0eWV3YWR4MzMwS2VlYVRFQkw3aWxVZ3c0R1VCU0ZTRHgwYW5NTjRobVFlSldQWnlxaTg3SUFrM0ppYi10cHpVRjM5cnFBQUNIRGFPOFFkYkJ2dWQ5T2h2WWk4di1n?oc=5"
  },
  {
   "date": "2026-12-17",
@@ -460,6 +494,23 @@
  },
  {
   "date": "2026-12-17",
+  "type": "ma",
+  "sector": "AI & models",
+  "area": "",
+  "region": "IN",
+  "company": "L&T AI infra arm",
+  "amount": "Rs 218.6 Cr",
+  "currency": "INR",
+  "value": 2186000000,
+  "stage": "M&A",
+  "investors": "Buyer: Nvidia",
+  "title": "Nvidia Acquires 14% Stake In L&T’s AI Infra Arm For Rs 218.6 Cr",
+  "source": "BW Businessworld",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQc1hGSWFHcl91UUpSVVZFUlQxVkUxYnVYamV2dDNHV3hnR1NZSHBPaERwdlVndVBYQ0czUnZGSXhMd1Rsd0xmUzdjSURKYlVHQmdldDc5clI1eE5Fd3Y4amJUelVidlVjVWtVb29ENmF4SVZucFVJWlMwd19KckJ4UGlNYk51bV9WSXVuSy02RTdfYzh0dE1XVjRrZWRuR3RDVTFxY0IyRThqUQ?oc=5"
+ },
+ {
+  "date": "2026-12-17",
   "type": "round",
   "sector": "AI & models",
   "area": "",
@@ -491,6 +542,23 @@
   "source": "Crypto Briefing",
   "known": false,
   "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxORzJraVp1SDRYelhuSUpCZHhMb0trZHdVLWFwemZLNE11czJyQzRZWUU5T2hlcmlsVko5VUUzd0RUaVVvYWtKcVlja3R4ZjFCaTJZZzNWbjZZYmN1Qi1IUnQ0X29MWl9Ybktkck9SZEtIVWd0VGlyQjh4WkYtTTFuYw?oc=5"
+ },
+ {
+  "date": "2026-12-17",
+  "type": "ma",
+  "sector": "Enterprise SaaS",
+  "area": "",
+  "region": "US",
+  "company": "MavenNext",
+  "amount": "",
+  "currency": null,
+  "value": null,
+  "stage": "M&A",
+  "investors": "Buyer: Naitiv",
+  "title": "Naitiv Acquires MavenNext, Secures Funding for ServiceNow",
+  "source": "Channel Insider",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOTG1jb1RfOXQ2bG04TnRJLXVWUjNMV0dQSkpaNUZvSWNEdE5kWmUtamYwdHpxOEYzQTNJRGQzMmQ4ZV8yWkFqaWRPMFZYSmtqNEU0QlpLTkx3MG5hUmNmZ3BUNWVIYXM4eG1iNHBMdXctRXMwOTl5aG41VWJybXltOUFNb3NZcWdzM25rS21TQzRNTUlNVmYtbEVuTGVIOEdjbXhyZm0yVW5vVFJwUXJZTkIxM1FrMWtoMXB4UU93?oc=5"
  },
  {
   "date": "2026-12-17",
