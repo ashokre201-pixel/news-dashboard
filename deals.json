@@ -2,6 +2,23 @@
  {
   "date": "2026-12-18",
   "type": "ma",
+  "sector": "Health & bio",
+  "area": "",
+  "region": "US",
+  "company": "AgileMD",
+  "amount": "",
+  "currency": null,
+  "value": null,
+  "stage": "M&A",
+  "investors": "Buyer: Wolters Kluwer",
+  "title": "HealthNET Systems Consulting Joins Pixel Health | Wolters Kluwer to Acquire AgileMD",
+  "source": "Healthcare IT Today",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPS201UTNta0cxTnlBYV9oaDluTHU1d25OSnZiX2Rnd2ZxdGFaYWJILUpjR3lJY0h4dzNOenFrVWVmc1hCQ0lrZFREQ1BqbnIyLXlRZk45ZTlGMS1FODNwR254N1hFaUpvbHhxMzRha3FQVThkYWp1WU5nc1NFZ2tLT0xDN2V6NGJSVWhZVXgwbnllXzZXNjdoNXFSbWtFdHJNSUt2aE42VlM5MnZGaHlhWkVEbnNCeU5QQ2VBc1NXOERJQkkwYWc?oc=5"
+ },
+ {
+  "date": "2026-12-18",
+  "type": "ma",
   "sector": "Enterprise SaaS",
   "area": "",
   "region": "US",
