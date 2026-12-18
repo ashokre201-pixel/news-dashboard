@@ -18,6 +18,23 @@
  },
  {
   "date": "2026-12-18",
+  "type": "ma",
+  "sector": "Cybersecurity",
+  "area": "Security operations",
+  "region": "US",
+  "company": "Blue Team Alpha",
+  "amount": "",
+  "currency": null,
+  "value": null,
+  "stage": "M&A",
+  "investors": "Buyer: Koniag Cyber",
+  "title": "Koniag Cyber Acquires Blue Team Alpha, Expanding Battle-Tested Incident Response and Security as AI Speeds Up Attacks",
+  "source": "The Detroit News",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMiggJBVV95cUxOSFN0cWVnSlN1YXgzY21NTk82Y3NxTERCNF9pVC1ZaHpjdUI5Skl5VzJLcWlXQ3hiQllIUDhKQUFrX1AyeDVNYTZTTFJrM2pEY0lsN2h1b1ZEUDdCcDFVLVd1MTEtaV9Sb29aOVBHMlRyTDlHOXBELW9UUjZjZFhxQlA2alZzM3ZWSGdhZmk3NUdXbXBzMXpmZkxyOXUwdE1Vem1wOEdFSTB5dWNkQ0xyODR3bVh5QnZWc0JkblBZMHBIUXNZcUNTUmJEZ0lEZm16SXlWNEFVX1V5bUNrZ2Y1ZlRLZ3JDMWx2M2ZhOVJTRVM5c2F2VWFlME1fS1l4dUFkaUE?oc=5"
+ },
+ {
+  "date": "2026-12-18",
   "type": "fund",
   "sector": "Other",
   "area": "",
@@ -32,6 +49,23 @@
   "source": "Moneycontrol.com",
   "known": true,
   "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNSC0wRjNNTVVwRWx5NXFuS2hiUGQ2NGxWU3BfOTlzempYY2N3dFU0TFM0QVM1U2N3LVBNV1ZKZENneEgxSmpCX1N0czFpS2Fzam9KNlNUZmFDdWVqVVB3MlFxbmc0T08zd1NHY1QzSU9TMUkxTE5yWFplTDdiQ1ZZdjFyTkVfNVY0bXBVdmpJZ1RMeldBQWtueUhiUDN6TFN1RzBUNS1wd1NKUkhkb25fUm9OSUNiRGZLMVdCYlVjZDQ0TU1oQW4zYWhqZWY3UdIB0wFBVV95cUxNQ0JWZ0RPVmg0eGVJYzBZOXNLakhmS1VrYVV6blpPRG9qNXNHYV9mcGxsZ0tvdlp4U1NFanJBRC1OaXRiSzk3UmJsTzFULTd3X1BtbXRFN0N5SUdFZ0ZESGhOQk9abm50QmlZSFkxQkFkOTBlUG5idl8yalZ1ZEZsTHlsN2daamc4S3prV290VUhxRTUweVY1NkthUGQ1aGtCQzNENlFuUlE5WUFfSnRXNTVhSlM5RURJSi1maktMcDU1Z1cwalp6NGRlQmN3Q3B0YzBR?oc=5"
+ },
+ {
+  "date": "2026-12-18",
+  "type": "round",
+  "sector": "Health & bio",
+  "area": "",
+  "region": "US",
+  "company": "Case45",
+  "amount": "$8M",
+  "currency": "USD",
+  "value": 8000000,
+  "stage": "Seed",
+  "investors": "",
+  "title": "Case45 Raises $8M in Seed Funding to Advance AI Model for Precision Oncology",
+  "source": "GenomeWeb",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPNjVKbGtXMGpfNWppSlBSSDJ5YXV5c21oblZsYk9BNk5tQ1ZZSFVQNTZ0eVozdjNHdUZKcURibWNNeWdqQU5CMTFac1ZzeXdJS05MREVtRkVLZlBxaVZSQ0xYM01wclg1R2NfZ3RQMWlKVTV4LUlqWjkyTzVHcjlybElHYmZOSkxoNUlTc0NTR1RRY2dOSHVLT3Jha1BtcjdldFZJbGQ4eWl4S0hrSlhsbmR1OVF1YU1HY2dSZ2tKeVhCMGc?oc=5"
  },
  {
   "date": "2026-12-18",
@@ -270,6 +304,23 @@
   "source": "Home | Digital Health",
   "known": false,
   "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQRkkwWUxGZ01ycVB1Z1lEc0ZZTWhRSUs1Rnc4R2gtaHFVUXpEd2dEVkFTejBUb0cySjVablBWSW50cDBZSXQ2bllpSl9qaGZjTEhpd1F2NkVobVlSYUlhU1M1aE14VWl5YUVVejgyemhwNU4zMkRCRW5tcW90dnczMXBEUHotWE0?oc=5"
+ },
+ {
+  "date": "2026-12-18",
+  "type": "fund",
+  "sector": "Defence & space",
+  "area": "",
+  "region": "US",
+  "company": "Watch Point Capital",
+  "amount": "$687M",
+  "currency": "USD",
+  "value": 687000000,
+  "stage": "New fund",
+  "investors": "",
+  "title": "Watch Point Capital Closes $687 Million Debut Fund For National Security Technology",
+  "source": "Pulse 2.0",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxObm91U1lMb2FQZjRtNUdmLTR5SkZzYkowamdBOFlkY0F3eTdLLXlMSG1JMTEzSnpBSjdyRkRnbF9tbVBtZWZOVVhXX3Q4bEZGZEx0Yjh3ejdLcFp5RnRGdGtobXJYTndfQXg4MEJHMTJGbFVsbHAzWklMZDlHWnNFSVRyWEhieDZjVWR5LXRkRno0QjF4M0NtUlppa3JEOUdkM0VVbg?oc=5"
  },
  {
   "date": "2026-12-18",
