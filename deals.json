@@ -206,6 +206,23 @@
  {
   "date": "2026-12-18",
   "type": "ma",
+  "sector": "Defence & space",
+  "area": "",
+  "region": "WORLD",
+  "company": "KNDS",
+  "amount": "",
+  "currency": null,
+  "value": null,
+  "stage": "M&A",
+  "investors": "Buyer: Germany",
+  "title": "Germany Agrees to Acquire 50% Stake in KNDS",
+  "source": "dukagjini.com",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOcE1UcTV5WkRHVlZtTU1laG1RMDRvOWxiOVpqdndSNVJ3UzVJa2QwMm03cVFBSXNtNGZQRHBwV3VId3ZSeEo1LWV2UEhFeWt4d2xmVy15aHNiWVFtWlowWVRzTVlQTlZGTlJIdkFQeHQ4YXhPNEVwTTQyV19fQm1NLVpQc211MUFK?oc=5"
+ },
+ {
+  "date": "2026-12-18",
+  "type": "ma",
   "sector": "Enterprise SaaS",
   "area": "",
   "region": "WORLD",
@@ -219,6 +236,23 @@
   "source": "https://hrtoday.in/",
   "known": false,
   "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNa2Mxak4xS0xNOVlSQm9lSFppZ0tWWEtmTksxRGxGNlZxd1c0bnVxMFZfckljYWxiazdPUUlDbUEtcTE5RHAwdkFzZ0tpNUZLV1JIVlF3MVFqVE4tSld5ZEk0UWdMOG5SWmlKLTY3NDJlUEdCSWhwNHRkTm42VlhWVy1GcmVadHBUYldGeFRDbWtEb3YzVmdfMTB3cV9qdFhIZkp6S0NxXzJqZ1FI?oc=5"
+ },
+ {
+  "date": "2026-12-18",
+  "type": "round",
+  "sector": "Other",
+  "area": "",
+  "region": "US",
+  "company": "MemStera",
+  "amount": "€2.5M",
+  "currency": "EUR",
+  "value": 2500000,
+  "stage": "Pre-seed",
+  "investors": "Positron Ventures",
+  "title": "MemStera Funding: €2.5M Pre-Seed Led by Positron Ventures for Photonic Memory",
+  "source": "AI Funding Tracker",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE85MWR2bmgxZ3hyZ18zZWd3dWp4Tm5ZQnpMc3JiRmJmUGZwR0dfZGcxR3VCXzVJTjMwOFhLWTJPVHFVZXYwd2gwcWNYcmROZUNjZ0xGSFdpWTZkUQ?oc=5"
  },
  {
   "date": "2026-12-18",
@@ -244,9 +278,9 @@
   "area": "Other cyber",
   "region": "US",
   "company": "Nodeware",
-  "amount": "",
-  "currency": null,
-  "value": null,
+  "amount": "Up to $2.2M and 335,000 shares",
+  "currency": "USD",
+  "value": 2200000,
   "stage": "M&A",
   "investors": "Buyer: Data Storage Corporation",
   "title": "DTST to acquire Nodeware cybersecurity assets from Infinite Group By Investing.com",
@@ -5472,7 +5506,8 @@
   "title": "stripe acquires openrouter for 7.5 billion dollars",
   "source": "Startup Fortune",
   "known": false,
-  "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPLUppSUtYZ1pwUUVyYmZiSm4wd2dfRlYxcEdCcGh0NDFySjZ1VGY0TVVrMGxWSVJpeV82SV9WTTh3eG5QbFBPT2lubzBLTWNGcGRBdzI5LXA0bnpRcnk5N3htUTk5NHVDRkNHMVctMjNfUWtqS1VTRHJlZTFSeGJHeWxZWGdXdUtGM2c?oc=5"
+  "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPLUppSUtYZ1pwUUVyYmZiSm4wd2dfRlYxcEdCcGh0NDFySjZ1VGY0TVVrMGxWSVJpeV82SV9WTTh3eG5QbFBPT2lubzBLTWNGcGRBdzI5LXA0bnpRcnk5N3htUTk5NHVDRkNHMVctMjNfUWtqS1VTRHJlZTFSeGJHeWxZWGdXdUtGM2c?oc=5",
+  "area": ""
  },
  {
   "date": "2026-12-07",
