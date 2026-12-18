@@ -120,6 +120,23 @@
  },
  {
   "date": "2026-12-18",
+  "type": "fund",
+  "sector": "Other",
+  "area": "",
+  "region": "US",
+  "company": "Interlude Capital",
+  "amount": "",
+  "currency": null,
+  "value": null,
+  "stage": "New fund",
+  "investors": "",
+  "title": "US-Based Interlude Capital Closes Debut Fund",
+  "source": "Family Wealth Report",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOel9FaEhMU2FOekJCNE1ycUVxNTZCSWhINjNONXRGa0p0UFJOZzFTemFxMU00TF9wemlGY2dWeExLTENsQlRlZDNFVlZUUkVieWxSNFdMLUx2VHNVa3dLVGtGZlNnWmRTeC1DU1JGeE5fTXI0bWt1VV9vclQwVnp3dGM1NHJZQmN4d2FuTUVB?oc=5"
+ },
+ {
+  "date": "2026-12-18",
   "type": "round",
   "sector": "Other",
   "area": "",
@@ -168,6 +185,23 @@
   "source": "Entrackr",
   "known": true,
   "link": "https://entrackr.com/news/l-catterton-leads-rs-330-cr-series-c-round-in-supply-chain-startup-prozo-12920489"
+ },
+ {
+  "date": "2026-12-18",
+  "type": "round",
+  "sector": "Enterprise SaaS",
+  "area": "",
+  "region": "US",
+  "company": "Savitar Enterprises",
+  "amount": "$45M",
+  "currency": "USD",
+  "value": 45000000,
+  "stage": "",
+  "investors": "RMB Capitalworks",
+  "title": "SaaS company Savitar Enterprises raises $45 million from RMB Capitalworks",
+  "source": "Livemint",
+  "known": true,
+  "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxOZ1JVY2daOFlMVGs0bEZYSVZCNk5MalJFdjZWMzlXb1RyYkh2VjU0a01CMzRSQ3BnLWt6RXhtNFlKM0d3bTl4ZHp4Yi1fX0ZtTm84WFMwdGZQN191QzlubWlPMTFKc0hOajJLbnFyLWFNZ3dEdUNINnFKZzYwYm5LbFB3ZU5UcWRfXzl5cjhSVmxlTWFVdnBvVjFpX1E3MHJqaWx6dF8wYmhHekR3VDVUcUlHdXVyYWdQQlk3Y211cFpfYjdINy1QZ1IyaXh2S0JZN0tJ0gHYAUFVX3lxTE96Y1l0VzdEQm1QU1NNQUs0anFmS3YySGlmY2cxSjZ0WXFnVEQyZlliam1GNnI5cUEyYngwQl9tS25wQzBpTlMyZjFfTVVURk93d21SLUtfOWZEOG9OSHZPNzRlVzFWMUlqV01BLXBCNThZeXRQU0lPZDdwZDhVTXN4Ml9peFhMa1djaEJzdnJnNTlOUlRaYzc2Y0dEdTd0eEs4VkZ5NmFaN0FYZ3BYWkFQaVRNRnhxaXp1Y0RNcWhHV0tQR0J1dnpIbDBSVko3UGxXejVoQWRUdQ?oc=5"
  },
  {
   "date": "2026-12-18",
