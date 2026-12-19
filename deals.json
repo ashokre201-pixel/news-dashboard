@@ -52,6 +52,23 @@
  },
  {
   "date": "2026-12-18",
+  "type": "round",
+  "sector": "AI & models",
+  "area": "",
+  "region": "US",
+  "company": "Axis Robotics",
+  "amount": "$12M",
+  "currency": "USD",
+  "value": 12000000,
+  "stage": "",
+  "investors": "",
+  "title": "Axis Robotics raised $12M Funding to Build the compounding data engine accelerating physical AI",
+  "source": "Yellow.com",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE54a2MyRjJzLVVheE1uak1Xckc1Z0RQMXRjcEk2M0lYbWdEQkpDMG4tR3Nibmx4d2l0NlJwbTZKejQwTDhHUUVscXlEN1hsb1BzcnhCRlRtMVBxT0Vfb2wxRWQ3QWoxTU92YVViY09YTzhBUHdhVmVweDFKc2JySTQ?oc=5"
+ },
+ {
+  "date": "2026-12-18",
   "type": "ma",
   "sector": "Cybersecurity",
   "area": "Security operations",
@@ -134,6 +151,23 @@
   "source": "International Mining",
   "known": false,
   "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPdktjdFVRaFJ6Q1ZobVBjempHX0JxVzA1T3RvSThaMlBnbFlVeDg1YVZKRmYwUjZqcUxpZHV2UXdNd2s1NWs0dVl5SjJUQ3dFZnJITTZzWVR5UVFodF8zQXNpNXZfTUJJclRhVk82aDBrSnFyaWIxZEZ2WkV0YlQwY05JNWZoYklWOF92RzQ5TDBKcDVsUDZKWjlDcXNrQWhwT25JcXJfMHBoZlBRT2p5cHZDQ2hpU1o5WG10S3Z4MnRYTGM?oc=5"
+ },
+ {
+  "date": "2026-12-18",
+  "type": "round",
+  "sector": "Other",
+  "area": "",
+  "region": "US",
+  "company": "Ellipsis Health",
+  "amount": "$70M",
+  "currency": "USD",
+  "value": 70000000,
+  "stage": "",
+  "investors": "",
+  "title": "AI Tracker: Ellipsis Health lands $70M",
+  "source": "Modern Healthcare",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQb0Zsbm5XcmxTU0JuTzczTC1fUF9FVzB3LTJ3X2hLYVRJUFl3ZXB6TEZoMldEOXlkTXBTOVp2amNpLXFVeWlBUUd4X2dZNzlvUnB2LUoybW9LRThOY2pjN18tbnB3S2NieGMwSm9fVVBuZHprWUFrTU50Wk91ZVREV3NDZ1hvQ3RxcW9zeEMxMGs?oc=5"
  },
  {
   "date": "2026-12-18",
