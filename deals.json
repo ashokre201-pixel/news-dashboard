@@ -1,6 +1,23 @@
 [
  {
   "date": "2026-12-19",
+  "type": "round",
+  "sector": "AI & models",
+  "area": "",
+  "region": "US",
+  "company": "Apera AI",
+  "amount": "",
+  "currency": null,
+  "value": null,
+  "stage": "",
+  "investors": "Zebra Technologies",
+  "title": "Zebra Technologies invests in Apera AI to bring 4D vision to physical AI",
+  "source": "The Robot Report",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQbzNRY0U2bnJlM1BmTE9oM09TdXdxd1RsT1ZfY3BqRWhVNlNqaUg5Wmt0RHFZdE1fcDVmenF6LWlneW5NSHpXdkdWN2cxb255SWdwRkhNQnBWWUJVNkNyVlB4amVacjYyTXBCd1J2Z3VUUDVWZ0E4WDBuQXFBVWk0aVRJWXZGWU0yeVhz?oc=5"
+ },
+ {
+  "date": "2026-12-19",
   "type": "ma",
   "sector": "Other",
   "area": "",
@@ -66,6 +83,23 @@
   "source": "Multibagg AI",
   "known": false,
   "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPN1MtOGN5MXdaZmdCUWU1RkdFbjFOLTR0R0ZaWS1OSE9fdXlzUzdDUzNhd2xTNnlTZURlS3pSYUF1bTJmS01PSWRzeFdMWWdFZmhFTU1NZGhWN2Y2S3NoZjVzajhITkd5WGNwNlZMaFJ1Y01DWnZCdUhudERxZUlUY242UlRpQ1dTMjVNUUtIUUtUcDJQVGFXQ2VWMA?oc=5"
+ },
+ {
+  "date": "2026-12-18",
+  "type": "ma",
+  "sector": "Other",
+  "area": "",
+  "region": "US",
+  "company": "6 River Systems",
+  "amount": "$450M",
+  "currency": "USD",
+  "value": 450000000,
+  "stage": "M&A",
+  "investors": "Buyer: Shopify",
+  "title": "Shopify to Acquire 6 River Systems for $450M",
+  "source": "The Robot Report",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOTDFZdmxBcW00UWR2T3pLNHRmbnYtOVk4WUxHVkhuRGdaUjhkTGZObE1abWZLTlJ6ZEpUa1Zwc3V2cW05SVJCWk5RdXFpbXpFSkFaVnpvVm5WbXZsUWpGTHlmbWp5WEFOTUs2Z0NfMzhEc2xkLTktbGhJeC0xeTRtbA?oc=5"
  },
  {
   "date": "2026-12-18",
