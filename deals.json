@@ -1,5 +1,22 @@
 [
  {
+  "date": "2026-12-19",
+  "type": "ma",
+  "sector": "AI & models",
+  "area": "",
+  "region": "US",
+  "company": "Customuse and Flowstate",
+  "amount": "",
+  "currency": null,
+  "value": null,
+  "stage": "M&A",
+  "investors": "Buyer: Roblox",
+  "title": "Roblox acquires Customuse and Flowstate to bolster AI-generation capabilities",
+  "source": "GamesBeat",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPc1pKeEg3emQ0UndYVVVGQkJCMlNUV1ZnSjJiWlRfZDhiS1ZBaWFwU3BLMVpUN0ZHTXhzOWNZc3VWenh5RFVZRWZmakdEbm4xQU5LZmRJT1ZwakZ2SHFqSHIwWk9xcHVoNWtmdGhWQWd4RE1DYmJtM0gzMmhSZGpfYUNzeHRrUENCa1J4d3RSTnFNZzk4MDhELUxxZUxJTzVGSWc?oc=5"
+ },
+ {
   "date": "2026-12-18",
   "type": "ma",
   "sector": "Health & bio",
@@ -45,10 +62,10 @@
   "value": 2250000000,
   "stage": "M&A",
   "investors": "Buyer: Renesas",
-  "title": "Renesas agrees to acquire PLM software maker Aras from GI Partners for $2.25B",
-  "source": "MLQ.ai",
-  "known": false,
-  "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNMjl2a1dLTkgwU0xJdk8zVHhiMlZpR2ZVeUpYY29VUm1RVi1tMWhqSHExMDV1UE9VMHByN053TXl0MUZNMHBQY1BHLVhCeGdvWWFQT2RGSHRqc1JuUkxIMS1SSE9ianNMNWJkODdhQVdiYTRDTTFlWkVBZWNyemxlenEwcG8yWWVpOE9idFpyTmM3YXV1eEJqRWIxVWk?oc=5"
+  "title": "Chipmaker Renesas to acquire industrial software provider Aras for $2.25B",
+  "source": "SiliconANGLE",
+  "known": true,
+  "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPWUlSck1sZVNhS0x5a2ZoWmJqZmdOSjlmRWJHYVRsNXRwNk9yZVkteVN4YUE5V0hPWUdac1V6UlE3OWhEdnFFV1k4MlpEeUtzYXo2U3dzY0h5VzZtVDc3X2NxSmdzWERfRjJ1OUtoR0tRRjgteFNlNy0ybW9mVDZwN3ZvU2dkdzZTMmpPTEJPQXdzWWhpMnl3MDNLem42eHFhRk04VjhfbXJSRHRrQXc?oc=5"
  },
  {
   "date": "2026-12-18",
