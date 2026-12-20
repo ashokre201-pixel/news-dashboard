@@ -70,6 +70,23 @@
  {
   "date": "2026-12-19",
   "type": "ma",
+  "sector": "AI & models",
+  "area": "",
+  "region": "US",
+  "company": "Manus",
+  "amount": "$2B",
+  "currency": "USD",
+  "value": 2000000000,
+  "stage": "M&A",
+  "investors": "Buyer: Meta",
+  "title": "Setback for Meta: $2 billion deal to acquire Singapore-based AI startup Manus cancelled",
+  "source": "TechPana",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPeTN4ZGtxdVJVX3l5cDAxRkc0Q0h0aWRHUEhGSVhVajVZckxIWXo5YlRyYmtCck9XcnVqcWVab0xPb2ItamlaQ0xubFhPVExPQlhsc1hTVm1IclRsd1FOeDlwQ3hBdUVZQS1RQ3RaaFlsSHo5cEFNV2NmYWtfQVZuUlRJNU4ya25CWGt1WDltLTBWNVlBdktzMGpRc2I5SmxaMmdqMHFRT2FUbllEQ2c?oc=5"
+ },
+ {
+  "date": "2026-12-19",
+  "type": "ma",
   "sector": "Defence & space",
   "area": "",
   "region": "US",
