@@ -18,6 +18,23 @@
  },
  {
   "date": "2026-12-20",
+  "type": "ma",
+  "sector": "Cybersecurity",
+  "area": "Other cyber",
+  "region": "US",
+  "company": "Six Israeli cybersecurity firms",
+  "amount": "",
+  "currency": null,
+  "value": null,
+  "stage": "M&A",
+  "investors": "Buyer: Palo Alto Networks",
+  "title": "Palo Alto Networks acquires six Israeli cybersecurity firms in 2026",
+  "source": "JFeed",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNZ2M0cjZ0Z1JyVU81VUtTeUhJSlpHUzhzSk96TVNhc21JSEx3UGc2YW5ac0VSWENESnB6VVJPTDZacUNOWUlUMVZGSnBNT0JSSjFDQldWaHhQSWhCdVV1QUd2Q3Q2dUNqR3VleENnckJOX1lpTmxWUWlLazJneXh2TUtKenE4Wm5QUzlmbXJDUlpYdGtGN3B0R0w4bTJQMUdSXzlqNnkwSUdOcVk?oc=5"
+ },
+ {
+  "date": "2026-12-20",
   "type": "round",
   "sector": "Health & bio",
   "area": "",
