@@ -1,6 +1,23 @@
 [
  {
   "date": "2026-12-20",
+  "type": "fund",
+  "sector": "Defence & space",
+  "area": "",
+  "region": "US",
+  "company": "J2 Ventures",
+  "amount": "$150M",
+  "currency": "USD",
+  "value": 150000000,
+  "stage": "New fund",
+  "investors": "",
+  "title": "J2 Ventures Raises $150 Million to Fuel Growth of Tech Startups with Dual-Use Applications",
+  "source": "n24.com.tr",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOQUJ1ZS1qLUV6VnhNaGlaQjNPMWJfN3NsUVlqRkJhR2ZDR3VHaXJqdDlRV0hCQ29xSHhiQXNCNUlFWTRodUQwN05LN2o5UHpETUh6bklBVXNSMFBIS05UN004ZVJjMWdJVWJNaDZLMURNOGx3QVp5bUZtaTBiOUJXeFczdEVaa3g0MFhicE80UDZrel9sdkc5TE1XZUg0TmlEUGQzQVh5YU52YjVPQnBXRHFUUTlGRk5HYUV0NWFR?oc=5"
+ },
+ {
+  "date": "2026-12-20",
   "type": "ma",
   "sector": "Other",
   "area": "",
