@@ -461,6 +461,23 @@
  {
   "date": "2026-12-18",
   "type": "round",
+  "sector": "Cybersecurity",
+  "area": "Other cyber",
+  "region": "US",
+  "company": "Sablefell",
+  "amount": "$7M",
+  "currency": "USD",
+  "value": 7000000,
+  "stage": "Pre-seed",
+  "investors": "",
+  "title": "Sablefell raises $7M pre-seed as Europe weighs reliance on overseas cyber AI",
+  "source": "Tech.eu",
+  "known": true,
+  "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOUmROU2dmMjY1Vy1Tc1JVc2t6WnBWUFY5N21wZHlPeEx5YnNma1V1aEZwSGEzZnNDMEFocUZtSmRWTXV3NmRmTjZLTnUzWi1UanhtclF1WDdLQUFjTXNIbnVMdFdCYVRwOHIxOVZYVUNubnM5N0lDcmtiX2djTmo0dFNaYm5obVE5ZzVJYUUxT0dQWkhwNHY3cmxB?oc=5"
+ },
+ {
+  "date": "2026-12-18",
+  "type": "round",
   "sector": "Enterprise SaaS",
   "area": "",
   "region": "US",
