@@ -53,6 +53,23 @@
  {
   "date": "2026-12-19",
   "type": "ma",
+  "sector": "Defence & space",
+  "area": "",
+  "region": "WORLD",
+  "company": "ATS",
+  "amount": "€50M",
+  "currency": "EUR",
+  "value": 50000000,
+  "stage": "M&A",
+  "investors": "Buyer: EOS",
+  "title": "EOS to Acquire German Defence Tech Firm ATS for 50 Million Euros",
+  "source": "n24.com.tr",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNX25GX3B3UnhvRDBEcEVnMHRMdDd4Q2Z3ak42UTZhczJJbzA2RkVMVGx6U2QzMU5QSC1UV0l5QkV4cWlJVS1lMUJjc3owWF9hcDlRenNWcE5MZ19VNWxyUExYSW93dm5KMHFoZFhUUllnNzV4YzhUcGFQTm9BWGdNckhfTWI5aEJEc2luRzg3Mmh3MUlGN2MzTDlic1Y4bXFpOVE?oc=5"
+ },
+ {
+  "date": "2026-12-19",
+  "type": "ma",
   "sector": "AI & models",
   "area": "",
   "region": "US",
