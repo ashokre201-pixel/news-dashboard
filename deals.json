@@ -375,6 +375,23 @@
  },
  {
   "date": "2026-12-21",
+  "type": "fund",
+  "sector": "Other",
+  "area": "",
+  "region": "US",
+  "company": "Milton Street Capital",
+  "amount": "$350M",
+  "currency": "USD",
+  "value": 350000000,
+  "stage": "New fund",
+  "investors": "",
+  "title": "Milton Street Capital Closes $350 Million Fund III At Hard Cap",
+  "source": "Pulse 2.0",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNaXFzSUs3elIxZkhlanpfbWlsOXlzdjRlaE1ZVVZUZnlNLXF0U19UWWxyY3h5TmdTRWV1RXdPM0IzQ1otR0FVNEFEbGJ5WTAzREp0S2dBQ0wyQmNJVFZEa0xxbmFtOWhmV3RqeF9rV2VDUTN1UGZWUm9rdlMwc3RSbzhVWkFZTl9C?oc=5"
+ },
+ {
+  "date": "2026-12-21",
   "type": "round",
   "sector": "AI & models",
   "area": "",
@@ -508,6 +525,23 @@
   "source": "Electronics For You BUSINESS",
   "known": false,
   "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQbEpUV2ozcWxGTW9qRWhwUTF4czdYX3BqS01yX01vb21SNVYwa0tXSlNQenA2a3dpbXNxc1hrRzlxWEZveGtUVVBGNXVNSWJENTJYbUp1V3A5cDdGUGVJaHdrMVBSUUtxQmhNTVQ5bmlNMkdNSWNXSGFIZFR2a3VPcGFzUC1rcE1KM1JHdlZucWFSemlFMWFsSzVXbUQ4SHZDTzBRaHRGX1NqdTJYMEtTTXZreGJRZTdQ?oc=5"
+ },
+ {
+  "date": "2026-12-21",
+  "type": "ma",
+  "sector": "Cybersecurity",
+  "area": "Security operations",
+  "region": "IN",
+  "company": "Secureworks",
+  "amount": "",
+  "currency": null,
+  "value": null,
+  "stage": "M&A",
+  "investors": "Buyer: Sophos",
+  "title": "Sophos Acquires Secureworks to Strengthen its Cybersecurity Services",
+  "source": "APAC Media",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQR2hkSnFDMjJUT1JjcGJzTkVWRy1QeWRtUTdnM0JMVlA0Qm02WTB0T0JidW5BR2VoSVlCaUFMaXExaWV0T01jVUpqODV1NExhTWMxV0E5MTdlQkFrLWU0SWtWSmVMMTZ5Y3doY09EMHJLeGtIQWVxbE1CRGE2ZGFsbjhyZGZScXpmdEhUWklMbHpCT0k3Z25LTDEyVDNyZi1ESFZnMl9KcURnNHpNSU53bnZvZ0x0X1Z2WU9JaTdEby1XNU9kOExQeA?oc=5"
  },
  {
   "date": "2026-12-21",
@@ -2697,10 +2731,10 @@
   "value": 4000000000,
   "stage": "",
   "investors": "",
-  "title": "Databricks Closes $4 Billion Funding Round to Expand Genie and Unity Ontology",
-  "source": "Unite.AI",
-  "known": false,
-  "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE9zSjQzX3ZmUmRXT1RMbE8xU1diUGxGMko2UFhLMHFRclVMVExPWlE1LWd1UzhIRndJMUxobGZWREd3Q2dOTDBGQnRYS090bzFNZ3JCNnFuN0N2NFVDblhRaGJFSG9PeTF1TmNZZTZiVUZEQTNlUkxtcVAzZw?oc=5"
+  "title": "Databricks raises $4B, Launchpoint lands $45M, Renesas to buy Aras",
+  "source": "Axios",
+  "known": true,
+  "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOemFWdjNTamFfNC1DWXFxRGRFYkZJeFVmUFhZYkRDS3BhSHpfaHBpTVJIM3FmVDhCNERlRHJvY3NQWkt4X21Hc3Y3UzJTRktqU2dyTl9mSlotWFJsYVI5eDAyMkJaR3JqNW8wVVRaZ1E2VzJOLUY4bUpVSzZUN0xGUngxLWdKTEt5dk9PWndsSF93Q3ZJRWU2OUQyc0JmOUQycG0ySVVvNGpkalA1b1E?oc=5"
  },
  {
   "date": "2026-12-16",
