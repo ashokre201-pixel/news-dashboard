@@ -511,6 +511,23 @@
  },
  {
   "date": "2026-12-21",
+  "type": "ma",
+  "sector": "Enterprise SaaS",
+  "area": "",
+  "region": "WORLD",
+  "company": "Syntegro",
+  "amount": "",
+  "currency": null,
+  "value": null,
+  "stage": "M&A",
+  "investors": "Buyer: ORTEC",
+  "title": "ORTEC acquires Belgian workforce management software provider Syntegro from Visma",
+  "source": "Leaders League",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOaWJwa2tLdzBxMW9LM0hHQ0xWaWJRQlkxYmZsUmEwYTViTmVrV0ZWaWk5S3lUcEdWdk10UXlCRFZ4alU4RFpuWTcydGFWdndzMFJVV013c0RoV01ZY3pnamtQNVU5eWtycFhKZmI4NlktS1dQNm50Ym5hTmJWUUU1U09vNUQ3SFNKeEFhRHdNQ25GTEp6M19seFhRelNyTXpaWjVFMjFrajBMTXhIY1JDbGdNXzJJQWhETl9N?oc=5"
+ },
+ {
+  "date": "2026-12-21",
   "type": "round",
   "sector": "AI & models",
   "area": "",
