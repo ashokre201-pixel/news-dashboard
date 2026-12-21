@@ -477,6 +477,23 @@
  },
  {
   "date": "2026-12-19",
+  "type": "ma",
+  "sector": "Defence & space",
+  "area": "",
+  "region": "IN",
+  "company": "Five companies",
+  "amount": "Rs 70 Cr",
+  "currency": "INR",
+  "value": 700000000,
+  "stage": "M&A",
+  "investors": "Buyer: Zen Technologies",
+  "title": "Zen Technologies to acquire majority stakes in 5 companies for Rs 70 crore; check details",
+  "source": "ET Now",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxQT3ZLRWVrVFBPdGxPQXdnM3g3TWtKR015dWFVSGZJc2JUTjA5cGc5dW01dDM2aXRCTnFqNUVlTVN5aVZRNHdXakFmQVVQVWxmXzllX1gybUh5Y1RZMVNtZ2VyUjYtckJvWUluQXlzN2NjTFNFRHNld05lU3ljWGR4QXJhY1hYZmhPall2Z0tPa2FQUm5CV19pVHFLQWg1NHZ4X3VoZkZjdFhZd3drMllDNUNkM1I1MVZPaFRuRFdLdFZtdlBET3czTllxcm53bG8tcFpOT3ZKM0pxQdIB3wFBVV95cUxQNGI4S205cld0cURJcnFBa1pNYzhDQ1RjSU8xQnc3dHpkSlJIbGhKTkp1cmx0NTRMZDNxekVHRnljNGtHVy01RU4wSWVzdHdVekhfR0VxQ2NxVFF6M25pMlV0OFdSUGE0WUdabU1sbjJlbGNjT3V0V0RjTl94bG5WQ1RnOXJ1cFNPMTNOQ2IzNHBFRmloWVRXNjNrU0gxeTNiX3ExZVByQ1R3YXRYbHo1OTZKbmZwYnBCaHVBSk10OVlGWjNjYTB4cXNkN1FURmR6ZFZaSVFHa05OanJMRTNz?oc=5"
+ },
+ {
+  "date": "2026-12-19",
   "type": "fund",
   "sector": "Other",
   "area": "",
