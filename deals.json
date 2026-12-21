@@ -85,6 +85,23 @@
   "link": "https://entrackr.com/snippets/indigo-ventures-invests-in-nuplay-ai-12932267"
  },
  {
+  "date": "2026-12-21",
+  "type": "round",
+  "sector": "Other",
+  "area": "",
+  "region": "WORLD",
+  "company": "ORCA",
+  "amount": "£32M",
+  "currency": "GBP",
+  "value": 32000000,
+  "stage": "",
+  "investors": "",
+  "title": "Quantum startup ORCA raises £32M to put photonic machines in data centers",
+  "source": "MLQ.ai",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPS0M1ZUtoQWcwZWliVEEzSGxYLXJ5MWxaNlBaM1JzemhIZEx2OUZhN01nQk8wZFBCYTJlSS1yOUF4Y3JQRzZSTmg2cURkdXN4d0hIUExiRzJFRXdvbkxleHI3Wk9RcFB4YWNEczYzR2MwemR6Z0lSdm8xaHBNWU00WVd0MFhzTzZ0dVN1SDBTckcxdG92VE93bg?oc=5"
+ },
+ {
   "date": "2026-12-20",
   "type": "round",
   "sector": "Health & bio",
@@ -389,6 +406,23 @@
   "source": "scanx.trade",
   "known": false,
   "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQQmxUTEdtcWFHN3FySTRzUkhubWZMdk5Jc0dEMHl6aU16YnNxZ0VWY2lwUlVGSVVWSUo5TWxfVVk0Y1dfZEN0a20zdEpmUERxa2RGc1RWR3JRUFc4TTgtNXhMV01WUkE0ZjBON0ZRVmFyci01MUwzUEdVTlF1c09LcjVNRmFrTFpRVk1yelF2Qm5lS19OYWJ2ekgzOFdId2RTSmlvNnl0cjBaZHBnSUxCVkFGb0sxQQ?oc=5"
+ },
+ {
+  "date": "2026-12-19",
+  "type": "fund",
+  "sector": "Other",
+  "area": "",
+  "region": "US",
+  "company": "Harris Barton",
+  "amount": "$345M",
+  "currency": "USD",
+  "value": 345000000,
+  "stage": "New fund",
+  "investors": "",
+  "title": "Harris Barton's firm closes $345M across two venture fund of funds",
+  "source": "Dealroom",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQVWNFd3VpQ1BOc2ZnQWVDMlR4Rzh3cllLczlPMnVkeEM5N3owcDVCQUxHUDZPYVNGQlNfRFUtVWFHcjVpdWtPMXlXNnJDRExRNDY1dDFxYlJ3Z0d2d2dHQ1FobWtjMi15bndzdmw4aElSVmQ5cUhhRncza2VQa0g3MkY5MmlteUd5UXFTQk1qeGlzN3ZkS2ZSVkZoYnVkbTVQ?oc=5"
  },
  {
   "date": "2026-12-19",
@@ -5735,7 +5769,8 @@
   "title": "AMD acquires Robotec.ai to expand physical AI and robotics simulation",
   "source": "digitimes",
   "known": true,
-  "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE0wa2pzY0Vhd1hoV3FLU09RX2VMVjBIWkJrQzhzUG1DalgzOTJfRFJPaGFMZzVhRjFLU1JXRFI3bndQTG11cDBkSVNBSGY1Q3Q5TnpjSTBLc2NYd29mb0dj?oc=5"
+  "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE0wa2pzY0Vhd1hoV3FLU09RX2VMVjBIWkJrQzhzUG1DalgzOTJfRFJPaGFMZzVhRjFLU1JXRFI3bndQTG11cDBkSVNBSGY1Q3Q5TnpjSTBLc2NYd29mb0dj?oc=5",
+  "area": ""
  },
  {
   "date": "2026-12-08",
