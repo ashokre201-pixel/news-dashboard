@@ -86,6 +86,23 @@
  },
  {
   "date": "2026-12-21",
+  "type": "ma",
+  "sector": "Other",
+  "area": "",
+  "region": "US",
+  "company": "Applied Computing Technologies",
+  "amount": "",
+  "currency": null,
+  "value": null,
+  "stage": "M&A",
+  "investors": "Buyer: Syms Strategic Group",
+  "title": "Syms Strategic Group Acquires Applied Computing Technologies",
+  "source": "OrangeSlices AI",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOTXozWHc2Z2hETXRtLVprMnVzV0tmM3FEem84MVhTTFYtNnp5ekk5TlJjVWJ0RC1KU3pZX0k0S25ocC1DdmJTSzRGNi1DZl9QZ01jLW5tTE1jenh0aTB0TGNZdHZwdEx3bzh1d3J5dUNSMVRZcDJmSEF3WjBoQkoyZFhra2RDUkZIN0tUOVN3?oc=5"
+ },
+ {
+  "date": "2026-12-21",
   "type": "round",
   "sector": "Cybersecurity",
   "area": "Other cyber",
@@ -321,6 +338,23 @@
   "source": "www.trendingtopics.eu",
   "known": false,
   "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTE1HNTZFZlVDVWhIODA5MEJ2b1Nfc25YbnhLTnFzNzVZbXU3Vk92dUgwalVQTVNPT2ZjeHZHWkJUeFpiQVNrTDRVTkJyOEJsOEdkWWpPdDZ4NXJNSlJGMTJxMlZ1REJHLWJYdE9RY0xWNXlROWJLcFRHYQ?oc=5"
+ },
+ {
+  "date": "2026-12-21",
+  "type": "fund",
+  "sector": "Other",
+  "area": "",
+  "region": "US",
+  "company": "H. Barton Asset Management",
+  "amount": "$345M",
+  "currency": "USD",
+  "value": 345000000,
+  "stage": "New fund",
+  "investors": "",
+  "title": "H. Barton Asset Management Raises at Least $345 Million Across Two Venture Funds of Funds, SEC Filings Show",
+  "source": "HedgeCo.Net",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxNV1FCcjFmWU00NS1qdHBOaDB4SXgwZlplS3pFWDZHUHpvVVZzX0FCUGRTZ1R0NDN6N3NJZHRySUtWX2JGdk5wdGNfUWZPVzVHbk5xRHVBMG5lMVMzMVN0Smo4cUFNQmVJdDA3S3duSUdCT1Y3WHdYUnI3dXUzcndVWFdOUDJCSXNzUFBnSFQ5ZUFvNDU3a0Nqend2VTFCbGt0WHVaR2N2NjhSOEh0S1I1b196ZjRmS3NtMGxBUFpMWEdKZlY1TkU1aTBrUHp2bjMzMVVPZWJPUkJEZw?oc=5"
  },
  {
   "date": "2026-12-21",
@@ -1137,6 +1171,23 @@
   "source": "Multibagg AI",
   "known": false,
   "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPN1MtOGN5MXdaZmdCUWU1RkdFbjFOLTR0R0ZaWS1OSE9fdXlzUzdDUzNhd2xTNnlTZURlS3pSYUF1bTJmS01PSWRzeFdMWWdFZmhFTU1NZGhWN2Y2S3NoZjVzajhITkd5WGNwNlZMaFJ1Y01DWnZCdUhudERxZUlUY242UlRpQ1dTMjVNUUtIUUtUcDJQVGFXQ2VWMA?oc=5"
+ },
+ {
+  "date": "2026-12-19",
+  "type": "round",
+  "sector": "Defence & space",
+  "area": "",
+  "region": "US",
+  "company": "SpaceX",
+  "amount": "",
+  "currency": null,
+  "value": null,
+  "stage": "",
+  "investors": "",
+  "title": "SpaceX - 2026 Funding Rounds & List of Investors",
+  "source": "Tracxn",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPbDRWbGJKUm4xYmUtR3NvendTRkFJODV4U3NEazVEOXRyZlAxXzk0UWtCMXJ5X0RsTGs1cHA0bm9NX2swV1k5MHljem1obzUzV0xsTUFEV04zczIwX24yNktiaDBEOFB1Vi03WjV0RUxZVTNJWWVSM2E4RHRzWVFMRUwtZ3c2cloxMHFaNmVEZG5PR1NmdExieGFKa1FUN1lLWm5najc4Q0c?oc=5"
  },
  {
   "date": "2026-12-18",
