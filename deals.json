@@ -1,5 +1,22 @@
 [
  {
+  "date": "2026-12-21",
+  "type": "round",
+  "sector": "Other",
+  "area": "",
+  "region": "US",
+  "company": "Aniai",
+  "amount": "$15M",
+  "currency": "USD",
+  "value": 15000000,
+  "stage": "Series A",
+  "investors": "DI Dongil",
+  "title": "AI Cooking Robot Startup Aniai Raises USD 15M Series A from DI Dongil, Sets Up DI DI DI Robotics Joint Venture",
+  "source": "Wowtale",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFBsVEVNdDF1QVFhZ2gwY1Q4LUV3R3NialRVcGsxdGZnZkZLbGh0ZDNjQTI4aGVvWVFweGN2Zk1PV3ZHOHJmRk5fX21OZGVIbzk2b2gw?oc=5"
+ },
+ {
   "date": "2026-12-20",
   "type": "round",
   "sector": "Health & bio",
