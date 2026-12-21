@@ -125,15 +125,15 @@
   "area": "",
   "region": "WORLD",
   "company": "Dalpha",
-  "amount": "47 Billion Won",
-  "currency": null,
-  "value": null,
+  "amount": "$35M",
+  "currency": "USD",
+  "value": 35000000,
   "stage": "Series A",
   "investors": "",
-  "title": "Social World Model AI Startup Dalpha Raises 47 Billion Won in SeriesA Funding",
-  "source": "Wowtale",
-  "known": false,
-  "link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE5aVjVkN0xSSXFjY1VRc1JrVTVodXFoU0p4cTNrb1RYTFFHVnhRRFFCOEV5ejdKSGVWMkJVdVNRVG9lbU1hVlFQdVFNdThZQ3F5Vm5v?oc=5"
+  "title": "DALPHA Raises $35 Million in Series A Funding to Develop AI That Predicts Human Behavior",
+  "source": "PR Newswire",
+  "known": true,
+  "link": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxNQUREa051TTZMLWxfSDU1ZDZ2bEl0eE9Ya0dIU2t6VWJUQ0VPSElaN3U4eFhHT3BHZ3BWTk1zMkdlbnFCUjZkTHpYMnhwWHJKZ291aEJfTDVGSDVRbGthdWxKTk1wbFRXM2pIREkyb2VEc0ROMjhsSXBsb3Z6TjgtZ2lwa29LVzJXY0tkMm82YjVZRjliNFlSV1pzSTlLR3ZsdEhKN2hVNWNDM2lNZzVzVENBTTJaR3p1NGRPWmJTbVc4R0xjYy1kTEZzb1VOLTMyMXNUVm9BX0c5dXM?oc=5"
  },
  {
   "date": "2026-12-21",
@@ -151,6 +151,23 @@
   "source": "Fortune",
   "known": true,
   "link": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxPMDVrVkZsVUtRQ3E5MlVqYXZzbkpFZTlrZzVhQ3ZsWGhhVGhhZWxSUkt1bVN0WDVlMWVrZmk4YXlzdmxROG5WTFNqQUk2QnljQ20xTEQzV2ROR0tzUldJeGE5SjVUalJwSG1hTElEc1ZDZWdRcVdzTnFsWEtSX1l1TXZsZkUtYm1rUDhFRzIxdTlmMGNmSENBMGlweC0zaUxpc3E4OElXZE1CcURmSEppT2RGdVNGaHl1cG1waWhZRGlraDAzODhEcS1UeFBSLS15bV96UTNORnNOSkd4TGdTUTBROXA?oc=5"
+ },
+ {
+  "date": "2026-12-21",
+  "type": "ma",
+  "sector": "Other",
+  "area": "",
+  "region": "IN",
+  "company": "DiGiSPICE Technologies Limited",
+  "amount": "",
+  "currency": null,
+  "value": null,
+  "stage": "M&A",
+  "investors": "",
+  "title": "DiGiSPICE Technologies Limited Gets NCLT Merger Sanction",
+  "source": "Multibagg AI",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQUG5MVU1qc243UTg2cy1GOVdma3VFYno0dmdsQ1hYRV84dW9nbV9DY0lOd3BxNmlMRC1sUm44THU5V0FFYXBDcWc2eXBwTlAtXzV1dlRQeHA0elFvNnZHbjlTdGxicjVISXRTMTh6T3ZILXJMbFp6MWVRb0prRUtQOHJxRQ?oc=5"
  },
  {
   "date": "2026-12-21",
@@ -223,6 +240,23 @@
  {
   "date": "2026-12-21",
   "type": "round",
+  "sector": "AI & models",
+  "area": "",
+  "region": "US",
+  "company": "OpenAI",
+  "amount": "",
+  "currency": null,
+  "value": null,
+  "stage": "",
+  "investors": "Broadcom",
+  "title": "Why Broadcom Is Stepping In as Lenders Tighten the Leash on OpenAI",
+  "source": "24/7 Wall St.",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPOWFNNkl4cUtfcmtXdE94ektHRUpiaWtCZzI0T3NXVnlKVkF3Mjk2WW9qS1U3YUhoWmlHeWcwYjdVVHQwWGVjSnoySTlSNm14NHRmMlNoSkNYNEhBU3JXSjluejhJSy13c2FqZ2JEai1YUUNzNy1FZEdFOW1jcWNnN24wUEV6cnRfcm9NVjVBRmZLSnVBa3ViVHFza0tGdDN3N3F0LVd1RHNaX2RWVlJN?oc=5"
+ },
+ {
+  "date": "2026-12-21",
+  "type": "round",
   "sector": "Other",
   "area": "",
   "region": "WORLD",
@@ -236,6 +270,40 @@
   "source": "MLQ.ai",
   "known": false,
   "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPS0M1ZUtoQWcwZWliVEEzSGxYLXJ5MWxaNlBaM1JzemhIZEx2OUZhN01nQk8wZFBCYTJlSS1yOUF4Y3JQRzZSTmg2cURkdXN4d0hIUExiRzJFRXdvbkxleHI3Wk9RcFB4YWNEczYzR2MwemR6Z0lSdm8xaHBNWU00WVd0MFhzTzZ0dVN1SDBTckcxdG92VE93bg?oc=5"
+ },
+ {
+  "date": "2026-12-21",
+  "type": "round",
+  "sector": "Health & bio",
+  "area": "",
+  "region": "US",
+  "company": "Quantivly",
+  "amount": "$7.5M",
+  "currency": "USD",
+  "value": 7500000,
+  "stage": "Series A",
+  "investors": "",
+  "title": "Quantivly Raises $7.5M Series A to Scale Its Radiology AI Platform",
+  "source": "Unite.AI",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNNUpNbmRDTzZEUTAxdThoNmJmN2plc3VOY2FHSDRORlVGVmJSTkxyd212Q2RuZDV2WFZOb3RsVVU1eWFBeW1rS0N3Z0xGUFl0R21sU05rLXVnVzlqNndhWDlHTzRmRUl0QllEWjNLbklQVDZkMHV6dGh6cG8yOGZfaHVBQ0Z6M2ZMeHNPTHNUQkE?oc=5"
+ },
+ {
+  "date": "2026-12-21",
+  "type": "round",
+  "sector": "Enterprise SaaS",
+  "area": "",
+  "region": "US",
+  "company": "Rapidflare",
+  "amount": "$5.7M",
+  "currency": "USD",
+  "value": 5700000,
+  "stage": "Seed",
+  "investors": "",
+  "title": "Product-Intelligence Platform Rapidflare Raises $5.7M In Seed Funding",
+  "source": "Electronics For You BUSINESS",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQbEpUV2ozcWxGTW9qRWhwUTF4czdYX3BqS01yX01vb21SNVYwa0tXSlNQenA2a3dpbXNxc1hrRzlxWEZveGtUVVBGNXVNSWJENTJYbUp1V3A5cDdGUGVJaHdrMVBSUUtxQmhNTVQ5bmlNMkdNSWNXSGFIZFR2a3VPcGFzUC1rcE1KM1JHdlZucWFSemlFMWFsSzVXbUQ4SHZDTzBRaHRGX1NqdTJYMEtTTXZreGJRZTdQ?oc=5"
  },
  {
   "date": "2026-12-20",
@@ -6909,7 +6977,8 @@
   "title": "RTP Global leads $3.5 Mn seed round in enterprise technology startup Isomorph",
   "source": "Entrackr",
   "known": true,
-  "link": "https://entrackr.com/snippets/rtp-global-leads-35-mn-seed-round-in-enterprise-technology-startup-isomorph-12862056"
+  "link": "https://entrackr.com/snippets/rtp-global-leads-35-mn-seed-round-in-enterprise-technology-startup-isomorph-12862056",
+  "area": ""
  },
  {
   "date": "2026-12-03",
