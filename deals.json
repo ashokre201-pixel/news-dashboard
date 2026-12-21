@@ -273,6 +273,23 @@
  },
  {
   "date": "2026-12-21",
+  "type": "ma",
+  "sector": "AI & models",
+  "area": "",
+  "region": "IN",
+  "company": "L&T AI infrastructure arm",
+  "amount": "Rs 218.6 Cr",
+  "currency": "INR",
+  "value": 2186000000,
+  "stage": "M&A",
+  "investors": "Buyer: Nvidia",
+  "title": "Nvidia Acquires 14% Stake In L&T’s AI Infra Arm For Rs 218.6 Cr",
+  "source": "TradingView",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPSEduNG96SnRyeWZ1Q3cxRUxzaXkweWNmbGlyMmRadGUtN01hbzdRRWl1TFQ2d2tsUkJWTllyTEZGN3VpT0NiUXpkOTlodXVrZnpHS3VpdXhKNVNhSUJ4Q0ZhYlozMVAyTHBOOWNKbWV6am9paWk0Qnd2OU9yRThqTUZOY25ZS2pxTG1KT3Bnb1F6OG1rSjNiTjk0cUd5ZGEzbWpGcjdUZ3YtdDdMUkpOcjFPVllEQTZ0RWhB?oc=5"
+ },
+ {
+  "date": "2026-12-21",
   "type": "round",
   "sector": "Health & bio",
   "area": "",
