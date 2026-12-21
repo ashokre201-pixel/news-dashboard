@@ -103,6 +103,23 @@
  },
  {
   "date": "2026-12-21",
+  "type": "ma",
+  "sector": "Other",
+  "area": "",
+  "region": "US",
+  "company": "Customuse, Flowstate",
+  "amount": "",
+  "currency": null,
+  "value": null,
+  "stage": "M&A",
+  "investors": "Buyer: Roblox",
+  "title": "Roblox acquires Customuse and Flowstate to expand AI capabilities",
+  "source": "Pocket Gamer.biz",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOZG5RWXZlUFZOQ0JzbXY1TGpBbkF3V0dfcFBjWExVQ29US1hpTktlTjR0bzdGcFVWbEs0U21GNzdxZGd1OUdpakVKeHZuZEdCc0RWZVhYelFfd3FLS0pmbk9qUHZReERmeWtiSG5iS09QNmtWeDBtTVhlVlJJTzRaWVpFbEhxa24zUk1qRWdDNmVVNUNwSGFpWWdn?oc=5"
+ },
+ {
+  "date": "2026-12-21",
   "type": "round",
   "sector": "AI & models",
   "area": "",
@@ -134,6 +151,23 @@
   "source": "Fortune",
   "known": true,
   "link": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxPMDVrVkZsVUtRQ3E5MlVqYXZzbkpFZTlrZzVhQ3ZsWGhhVGhhZWxSUkt1bVN0WDVlMWVrZmk4YXlzdmxROG5WTFNqQUk2QnljQ20xTEQzV2ROR0tzUldJeGE5SjVUalJwSG1hTElEc1ZDZWdRcVdzTnFsWEtSX1l1TXZsZkUtYm1rUDhFRzIxdTlmMGNmSENBMGlweC0zaUxpc3E4OElXZE1CcURmSEppT2RGdVNGaHl1cG1waWhZRGlraDAzODhEcS1UeFBSLS15bV96UTNORnNOSkd4TGdTUTBROXA?oc=5"
+ },
+ {
+  "date": "2026-12-21",
+  "type": "round",
+  "sector": "Other",
+  "area": "",
+  "region": "US",
+  "company": "Epicure Robotics",
+  "amount": "$1M",
+  "currency": "USD",
+  "value": 1000000,
+  "stage": "Pre-seed",
+  "investors": "",
+  "title": "Epicure Robotics Raises $1 Million in Pre-Seed Funding",
+  "source": "SMEStreet",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPbGU4c1dHNHozMDRGank5NUJJYVE2X2ZnOWVWcWZEb1VlUHZFdDFuTEpyWFc2Q0RMUFNsc3A4TGRiYVNIaUNaWHh3WDBDWTFEVktULWhVOC13WVZlWDNnR19KVEZscERfWmFkZlN3WUMySzM1N05qcHI5R1R6Zzk3VnoxeFBxTlVtRUxRT01sLVoyZ9IBkgFBVV95cUxPbGU4c1dHNHozMDRGank5NUJJYVE2X2ZnOWVWcWZEb1VlUHZFdDFuTEpyWFc2Q0RMUFNsc3A4TGRiYVNIaUNaWHh3WDBDWTFEVktULWhVOC13WVZlWDNnR19KVEZscERfWmFkZlN3WUMySzM1N05qcHI5R1R6Zzk3VnoxeFBxTlVtRUxRT01sLVoyZw?oc=5"
  },
  {
   "date": "2026-12-21",
