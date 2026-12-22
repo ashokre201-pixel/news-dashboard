@@ -69,6 +69,23 @@
  },
  {
   "date": "2026-12-22",
+  "type": "round",
+  "sector": "Cybersecurity",
+  "area": "Network & zero trust",
+  "region": "US",
+  "company": "CloudCover",
+  "amount": "$20M",
+  "currency": "USD",
+  "value": 20000000,
+  "stage": "Series A",
+  "investors": "",
+  "title": "CloudCover Targets $20M Series A to Bring AI Cyber Defense to Telecom Networks",
+  "source": "Unite.AI",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE5zT05EVy1zZDExU004VWNMZXFUeWhBNXlVUVVrOFpWR1l6U1BSUjV2ay05ejdiR0dheWtWaVNZT0xCUzVSRDhoOWljMjBVdUxVekg3VW9FVUFMMVRPc0ZtT1RVQmd6S3NfZDMzMmFzZHd0VXdqdFlBSXh3?oc=5"
+ },
+ {
+  "date": "2026-12-22",
   "type": "ma",
   "sector": "Dev tools & data",
   "area": "",
@@ -253,6 +270,23 @@
   "source": "TradingView",
   "known": false,
   "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNaXJTS3M3NnEzU2d4dU52SDhCblFlOFd5SlFBeml4amh5MEZwYzM5US1xYzVFTWF5bXNEamk2SGgxcHVybUNvNGZaSTF1alc4RWdweUxHS2p2SWk1T2FyYnNRTkZocjJFbEh3d1ctVWFYelptZHNGaGNjWUltZHJLUGd1a0NTb0MzcjZldXFRWkdPWldZd1llQTE2eHhwaEd0REM2a2h4UmdFbkF5bEtVSDRlUW5nLXM?oc=5"
+ },
+ {
+  "date": "2026-12-22",
+  "type": "ma",
+  "sector": "Cybersecurity",
+  "area": "Other cyber",
+  "region": "US",
+  "company": "Shinobi Security",
+  "amount": "",
+  "currency": null,
+  "value": null,
+  "stage": "M&A",
+  "investors": "Buyer: Fortra",
+  "title": "Fortra Announces Acquisition of Shinobi Security",
+  "source": "Fortra",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNOGxZQy1xLXpKcFRCMlFyTmNiMFB2NFRlbkhid1lpYVVSeE9jZlBNai0ycV9ORTNJUTVDUVI3R2FRUFhQeXliY05QYk5BbHpLanI5M2F6QWkxT1E1ZE03MDBUd0E4RE02Ym5ONmdvR0tBTkVTRlVyOGdUQ0tlcENranFtcTA0Y2pRazlua0hoUQ?oc=5"
  },
  {
   "date": "2026-12-22",
