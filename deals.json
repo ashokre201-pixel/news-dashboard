@@ -70,6 +70,23 @@
  {
   "date": "2026-12-22",
   "type": "ma",
+  "sector": "AI & models",
+  "area": "",
+  "region": "US",
+  "company": "Decart",
+  "amount": "$7.5B",
+  "currency": "USD",
+  "value": 7500000000,
+  "stage": "M&A",
+  "investors": "Buyer: Amazon",
+  "title": "Amazon Acquires AI Optimization Startup Decart for $7.5 Billion, Challenging Nvidia’s Chip Dominance",
+  "source": "Vocal",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQMmZraE42Wmd3cXAtM2tpQl91QnF4TExmbkZPOWZ5VXN5OXpKcTVaOHJJekJvTXN6emF1V1M0YzhPYW5BOHNpcDFPYmVOQk5IME5wMkpWY2V2TGZQMWRjdE1VeFpINGQ4SzlNS2p1UHRLQjFwWFczVWZpR1RXLVhTdW5CSHFBZllHSVJHN3E2RzM1SXBGTm1UbGVaNC1qOEpDZmRjTlJkbzhWS0hVLXhRd1cwaThXWmk1a180?oc=5"
+ },
+ {
+  "date": "2026-12-22",
+  "type": "ma",
   "sector": "Enterprise SaaS",
   "area": "",
   "region": "WORLD",
@@ -113,10 +130,10 @@
   "value": null,
   "stage": "M&A",
   "investors": "Buyer: SAP",
-  "title": "SAP Initiates Exclusive Negotiations to Acquire AI-Powered Planning Platform Pigment",
-  "source": "Kalkine Media",
-  "known": false,
-  "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNVEdHdHF3cGN3QUpSUmcxLUZCTUNhSEtfcUhzRFZtSklwbjFEMDV1RjlqcDBESUhCZmVZRjNIcWJ1ckFPOEk4Q01RNVdNLUlQNWVxWnNUci1rNl9lQlVRUFZacW1hbWVPQ29ZSVl4dDhNMHpRNldJOWJPc19RN3pHd0l3REpBWHBWRFhZQjBMdmwwOEpnb3ZKXzNPaWtCVUl2blVKc0VkVkZoWUNlMTZreHJTanBHQV9fUVRDWXJjV1RWdG5DaHVPbG5FOA?oc=5"
+  "title": "SAP enters exclusive talks to acquire French enterprise planning company Pigment",
+  "source": "Tech.eu",
+  "known": true,
+  "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNVEdRX1FhendHdzJ0RTdJU2RXZkQtWHA4SXlwMG5aRTJBYXQxTUxyWEFsb3dvSnpVVVJFNzRMNFlfMklHMEplN2hoMDdKOFd6VnppaVZWc1dOOG96Y0xaYzFaS2NybFF3b3dFckJrOG00NGRrVFBlYjh4MlBnWXVKYk8xbVRiODFFc3p3NjRaVGtfcXRpZFVvN1JENzhLcXRHeDUzOXF2V0pOQTZW?oc=5"
  },
  {
   "date": "2026-12-22",
