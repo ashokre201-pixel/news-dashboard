@@ -6335,15 +6335,16 @@
   "sector": "AI & models",
   "region": "US",
   "company": "Level AI",
-  "amount": "",
-  "currency": null,
-  "value": null,
+  "amount": "$325M",
+  "currency": "USD",
+  "value": 325000000,
   "stage": "M&A",
   "investors": "Buyer: Five9",
   "title": "Five9 to Acquire Level AI | Oura to Acquire Counsel Health",
   "source": "Healthcare IT Today",
   "known": false,
-  "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNYnk3TXk4bTZoV0VreFd5R2pqWGhtWVFpVURkcF93cU1vOTExN2hjRGVCYUhYYjl5MXlJbFdSYVE1NWJibk02b0NITDdKdDBJQ2lRb2VQVXBNZ19vN1hobld4R1c3Z3VzbDkza21BMkR0RDhuOV9IZml0Z1JJOXVCVmdmekVBMzUySUNvTDh4Q0pqODdSU2QtYU45VHNOdWdJYnNIRQ?oc=5"
+  "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNYnk3TXk4bTZoV0VreFd5R2pqWGhtWVFpVURkcF93cU1vOTExN2hjRGVCYUhYYjl5MXlJbFdSYVE1NWJibk02b0NITDdKdDBJQ2lRb2VQVXBNZ19vN1hobld4R1c3Z3VzbDkza21BMkR0RDhuOV9IZml0Z1JJOXVCVmdmekVBMzUySUNvTDh4Q0pqODdSU2QtYU45VHNOdWdJYnNIRQ?oc=5",
+  "area": ""
  },
  {
   "date": "2026-12-08",
