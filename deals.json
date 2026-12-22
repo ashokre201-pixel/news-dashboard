@@ -104,23 +104,6 @@
  {
   "date": "2026-12-22",
   "type": "ma",
-  "sector": "Health & bio",
-  "area": "",
-  "region": "US",
-  "company": "Healthcare Stat homecare division",
-  "amount": "",
-  "currency": null,
-  "value": null,
-  "stage": "M&A",
-  "investors": "Buyer: DataMEDS AI",
-  "title": "DataMEDS AI Restructures MD Healthcare Transaction to Acquire Healthcare Stat Homecare Division",
-  "source": "Akron Beacon Journal",
-  "known": false,
-  "link": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxQdFBZTFNTMHJtVHVueHZRVEZyaTdpQ0FUcDQ5Zl9Gekx2TkNOTW9ENkotQ0NtVXFvVnVzYWVTNUMtS1ZxSGxzYy0zSGJPVnhjUE5pWDR6SldERG1GNHIwVjhBX0YyUjM2ZVlXV1BQM3Q4eEhvTW1UNEFxazNlenJ5QjBYa0FLeTd1bFRXZlp4Wm1laU1vYkIzZWNIQVN4eWZVNUVzMDN6ckJiM3VpeEJUczJ6dkVqNWJ2eFgtcXJBT3VwQ0hzLWo0WF9ZeUJDMXBpUWNhQTVLQ3BLUW8ta1QxMlRmaGx0ZEw4?oc=5"
- },
- {
-  "date": "2026-12-22",
-  "type": "ma",
   "sector": "Enterprise SaaS",
   "area": "",
   "region": "WORLD",
@@ -729,6 +712,23 @@
   "source": "HedgeCo.Net",
   "known": false,
   "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxNV1FCcjFmWU00NS1qdHBOaDB4SXgwZlplS3pFWDZHUHpvVVZzX0FCUGRTZ1R0NDN6N3NJZHRySUtWX2JGdk5wdGNfUWZPVzVHbk5xRHVBMG5lMVMzMVN0Smo4cUFNQmVJdDA3S3duSUdCT1Y3WHdYUnI3dXUzcndVWFdOUDJCSXNzUFBnSFQ5ZUFvNDU3a0Nqend2VTFCbGt0WHVaR2N2NjhSOEh0S1I1b196ZjRmS3NtMGxBUFpMWEdKZlY1TkU1aTBrUHp2bjMzMVVPZWJPUkJEZw?oc=5"
+ },
+ {
+  "date": "2026-12-21",
+  "type": "ma",
+  "sector": "Health & bio",
+  "area": "",
+  "region": "US",
+  "company": "Healthcare Stat homecare division",
+  "amount": "",
+  "currency": null,
+  "value": null,
+  "stage": "M&A",
+  "investors": "Buyer: DataMEDS AI",
+  "title": "DataMEDS AI Restructures MD Healthcare Transaction to Acquire Healthcare Stat Homecare Division",
+  "source": "Akron Beacon Journal",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxQdFBZTFNTMHJtVHVueHZRVEZyaTdpQ0FUcDQ5Zl9Gekx2TkNOTW9ENkotQ0NtVXFvVnVzYWVTNUMtS1ZxSGxzYy0zSGJPVnhjUE5pWDR6SldERG1GNHIwVjhBX0YyUjM2ZVlXV1BQM3Q4eEhvTW1UNEFxazNlenJ5QjBYa0FLeTd1bFRXZlp4Wm1laU1vYkIzZWNIQVN4eWZVNUVzMDN6ckJiM3VpeEJUczJ6dkVqNWJ2eFgtcXJBT3VwQ0hzLWo0WF9ZeUJDMXBpUWNhQTVLQ3BLUW8ta1QxMlRmaGx0ZEw4?oc=5"
  },
  {
   "date": "2026-12-21",
