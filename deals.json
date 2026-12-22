@@ -52,6 +52,23 @@
  },
  {
   "date": "2026-12-22",
+  "type": "ma",
+  "sector": "Enterprise SaaS",
+  "area": "",
+  "region": "US",
+  "company": "Pigment",
+  "amount": "",
+  "currency": null,
+  "value": null,
+  "stage": "M&A",
+  "investors": "Buyer: SAP",
+  "title": "SAP Initiates Exclusive Negotiations to Acquire AI-Powered Planning Platform Pigment",
+  "source": "Kalkine Media",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNVEdHdHF3cGN3QUpSUmcxLUZCTUNhSEtfcUhzRFZtSklwbjFEMDV1RjlqcDBESUhCZmVZRjNIcWJ1ckFPOEk4Q01RNVdNLUlQNWVxWnNUci1rNl9lQlVRUFZacW1hbWVPQ29ZSVl4dDhNMHpRNldJOWJPc19RN3pHd0l3REpBWHBWRFhZQjBMdmwwOEpnb3ZKXzNPaWtCVUl2blVKc0VkVkZoWUNlMTZreHJTanBHQV9fUVRDWXJjV1RWdG5DaHVPbG5FOA?oc=5"
+ },
+ {
+  "date": "2026-12-22",
   "type": "round",
   "sector": "Other",
   "area": "",
@@ -79,10 +96,10 @@
   "value": 2750000000,
   "stage": "New fund",
   "investors": "",
-  "title": "Triton Investment Advisors Closes Fund II At Rs 275 Cr, Exceeds Rs 240 Cr Target",
-  "source": "BW Disrupt",
-  "known": false,
-  "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNS1lFN0JyeHVncDJRVWdGWmkyU2NLcktBSWZ1eFF1QUVnUEhTUEdCbWU3bUpTR2VNVDk1Mks0OVI5b0J2VjRoVVI1NzZDaV92NkNKai1URW1HSTRxN0tVUVlibzNuVm8xdlF2NHlyTHdCSjliY1Y5cnVaRUtOQlhNbXJwM3NQZ2QydEVkejhtbmwxUkplLWEtWnlMZjNTSkQ5TUxTNmd4S0ZzOC1Hd1BhSW1uNWdSUUFMeXZhcg?oc=5"
+  "title": "Triton Investment Advisors announces final close of Triton Fund II at ₹275 crore",
+  "source": "BusinessLine",
+  "known": true,
+  "link": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxNOV90MWhtNFU1dGhlMndfOVJFUEQtMnBEem82NWVDUjdIWFVvVGpxMkdfYm82aDMzMnNsb0c4bWMyd2RZTlFySU4wNFhHV2NXaU1iMzl4dlRDYlVreTU3QmlYOWlZak5QYlBwSWIxMFdQYWtCNTE0WTdMalhxN2kyY0NEUVBnR2xBenNMQ1NnTHNoZG1sWGVmNnZOdFNDemtzZ3hVSXF3eWdWYVIwMXY0d29RczdhTG9sWDZDdkNaejFsa2prZEJFbEpBUVlaYzgzbEp6SjhIaUJSOHpBMXdN0gHmAUFVX3lxTFBfWFljRkZ2elVoY29aSkpadnNkOE9hY0tfaVZrcm02SjlJd2NWOVpadVU1c2JDdUJpdndsR0VVX3lVZWJPUjN5RUttUkxOMlpqYkJEVURGMl9vRDJJYTRxVHVIZjZlWU91MXVpaUdXTjNaRFpNNUhjanZ1a3d0R2ZYWjk5d0xOQlplMS1GSUl4WllmM3J4dkJpRUpUZzJ4NDNUWm02TjNCdWdGdmdQbGZDZlhLaWY5YlRsQmswV3JoT3hkeGFBOHFCYU1CNkxEbkl6bFc3ZG9FcFRpUjRxOTA5a2lmd0ZB?oc=5"
  },
  {
   "date": "2026-12-21",
