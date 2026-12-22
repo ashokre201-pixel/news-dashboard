@@ -36,6 +36,23 @@
  {
   "date": "2026-12-22",
   "type": "round",
+  "sector": "AI & models",
+  "area": "",
+  "region": "WORLD",
+  "company": "Pickle",
+  "amount": "$73M",
+  "currency": "USD",
+  "value": 73000000,
+  "stage": "",
+  "investors": "",
+  "title": "Korean AI Agent Startup Pickle Raises $73M in Funding",
+  "source": "Emergent",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5PTU5DUXM4bUxMR2ZRYUt3cXJjdXQ2bFNaY3U3QUxwdHJQTnVUWmhyS2w0TmMyUmFsRzJXMXFNN1JILWZ1YmdKUVZHNGJkSThOOVoyWm1nRFpaMmI5RlZtVHNlM21FREd5R01NeDdkTVpCTHhX?oc=5"
+ },
+ {
+  "date": "2026-12-22",
+  "type": "round",
   "sector": "Other",
   "area": "",
   "region": "US",
@@ -49,6 +66,23 @@
   "source": "shattered.io",
   "known": false,
   "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPY09sZEUxakMtc2wzNFBMcVMxcnBCWnRaaDFrcXc0SVZNV3puQm1xazhYaEFvSzNhUDY0amtQNDZ0ZDZ1VUc5QVA1MS1UZ21SMGIxbjlSYmd0dWk0QnN0dFpTbkRfNkVsMjlialdYeHZ1YUZReTRiLW9GZ29kblFWcXdkdlNYUlNRUUZhSVM5b2xHb2VVUHJ3?oc=5"
+ },
+ {
+  "date": "2026-12-22",
+  "type": "fund",
+  "sector": "Other",
+  "area": "",
+  "region": "IN",
+  "company": "Triton Investment Advisors",
+  "amount": "Rs 275 Cr",
+  "currency": "INR",
+  "value": 2750000000,
+  "stage": "New fund",
+  "investors": "",
+  "title": "Triton Investment Advisors Closes Fund II At Rs 275 Cr, Exceeds Rs 240 Cr Target",
+  "source": "BW Disrupt",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNS1lFN0JyeHVncDJRVWdGWmkyU2NLcktBSWZ1eFF1QUVnUEhTUEdCbWU3bUpTR2VNVDk1Mks0OVI5b0J2VjRoVVI1NzZDaV92NkNKai1URW1HSTRxN0tVUVlibzNuVm8xdlF2NHlyTHdCSjliY1Y5cnVaRUtOQlhNbXJwM3NQZ2QydEVkejhtbmwxUkplLWEtWnlMZjNTSkQ5TUxTNmd4S0ZzOC1Hd1BhSW1uNWdSUUFMeXZhcg?oc=5"
  },
  {
   "date": "2026-12-21",
