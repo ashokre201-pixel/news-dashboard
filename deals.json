@@ -121,6 +121,23 @@
  {
   "date": "2026-12-22",
   "type": "ma",
+  "sector": "Health & bio",
+  "area": "",
+  "region": "US",
+  "company": "LataMed AI",
+  "amount": "",
+  "currency": null,
+  "value": null,
+  "stage": "M&A",
+  "investors": "Buyer: Cendri Health",
+  "title": "LataMed AI: Cendri Health Acquires 71.26% of Voting Power | LMED SEC Filing - Form SC 14F1",
+  "source": "StockTitan",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxPUDlyZVFHNkd0NFpHblpsMC1TNjFHWjdLU2JGTGlab0Rza0FQczRtTmd6UVNBcGhSSldZUnNyVmtVNE1WUHYxQ21pSFZidUNoWGRacFVJNzBITUJrV0ZrWFhhdXVTR1hrVGhZWFplcmdnRzFCNTFFQVF1RlVXd3BxeklLY29lbno4NHpoSUZSX0ZWc1NDd19uQ2xwY2ViZw?oc=5"
+ },
+ {
+  "date": "2026-12-22",
+  "type": "ma",
   "sector": "AI & models",
   "area": "",
   "region": "US",
