@@ -2,6 +2,23 @@
  {
   "date": "2026-12-23",
   "type": "ma",
+  "sector": "AI & models",
+  "area": "",
+  "region": "WORLD",
+  "company": "Aleph Alpha",
+  "amount": "",
+  "currency": null,
+  "value": null,
+  "stage": "M&A",
+  "investors": "Buyer: Cohere",
+  "title": "Cohere and Aleph Alpha complete merger, target transatlantic sovereignty gains",
+  "source": "IT Pro",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQeFdULVVxbEV2ZTU1eUNVaUpSZ2Q4SXBzTnRZbEVIa2VNQ2lhbFFBdlNYbVJxNEJnUDhDYlUwRS1SOENBQlZzeFFXb3JKWlg3ZkdIUmppNzNxQ3ZDclkwOVd3UGFUZjN3RmN3ckZFYVQxc3pTZUdMcXJmeG1IdWlfTlVQLUliMy0xbHdUVnc4RGs1U19LTkI0ZlBqVm1WS093WFNhel9hTmtuWW1aSWFVX3MyUXFWMGFGWjVQcmpFVEpRV0pocWlmeEFYQTV2QQ?oc=5"
+ },
+ {
+  "date": "2026-12-23",
+  "type": "ma",
   "sector": "Other",
   "area": "",
   "region": "US",
@@ -134,6 +151,23 @@
   "source": "Dealroom",
   "known": false,
   "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPYnA0bXJ5ZGhpeXRLWWFxTGRQWVBtYmd2akMwaUVBdnRuMzFLSXFqSDdGZkZVLXRUdERhdUs3SEg5ZGY4bDZDMnRUd2lLYnRBSC1menl0cC01TXcycTk4WUpxOW4zVFJyazlUZHZZTDdwWEJJQXoyUWlCWmlNZkVFY0U0dkVjcThSVlh2aklYbFBfeFp3RHhFRkV2OA?oc=5"
+ },
+ {
+  "date": "2026-12-23",
+  "type": "ma",
+  "sector": "Other",
+  "area": "",
+  "region": "US",
+  "company": "Taiwan campus",
+  "amount": "$38M",
+  "currency": "USD",
+  "value": 38000000,
+  "stage": "M&A",
+  "investors": "Buyer: Qnity Electronics",
+  "title": "Qnity Electronics To Acquire Taiwan Campus For $38 Mln To Expand AI Chip Capacity",
+  "source": "Nasdaq",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQSTgxVFUtRXlLTGE1SnBtVnZJeWNDd1dVck9hcGx1WExHR3EwS0E5RWhYUDR6WEN2bmJKdmFJZVpqbklpYTlOUXlHQlo1Y1RzVElTSk1OWnBpbEpqOVVFbURTLXNZcnhNRS1WNC1COER3M2Zac2hpUy1zY2Rwb3JqazBadUNaY0J6MWgyYXZHWVZEdVJHQnZSNkRXYmZvV0VZTzAxXw?oc=5"
  },
  {
   "date": "2026-12-23",
