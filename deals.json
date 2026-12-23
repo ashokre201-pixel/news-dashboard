@@ -51,6 +51,23 @@
   "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPYnA0bXJ5ZGhpeXRLWWFxTGRQWVBtYmd2akMwaUVBdnRuMzFLSXFqSDdGZkZVLXRUdERhdUs3SEg5ZGY4bDZDMnRUd2lLYnRBSC1menl0cC01TXcycTk4WUpxOW4zVFJyazlUZHZZTDdwWEJJQXoyUWlCWmlNZkVFY0U0dkVjcThSVlh2aklYbFBfeFp3RHhFRkV2OA?oc=5"
  },
  {
+  "date": "2026-12-23",
+  "type": "ma",
+  "sector": "Defence & space",
+  "area": "",
+  "region": "US",
+  "company": "VES",
+  "amount": "",
+  "currency": null,
+  "value": null,
+  "stage": "M&A",
+  "investors": "Buyer: Codan",
+  "title": "Codan (ASX:CDA) to Acquire US Defence Software Firm VES",
+  "source": "Kalkine",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNaTljelRrT3R0NFViR0wxTWNuTk00UVh0Mk5tMnpYcW15Q0UtclNvOGpkbDBsTmU0WWR0bUE5NmZmOGIyUXk0SUZJSmJhMmxSb0k1Z0FUZnhneENpYUN0WVdtSFA1eEFWdTBUT205T0tacHJwRG45aGgweUNRN1ktNVZLcEFTOFNYc21peWd3TlJBSW5DNlE?oc=5"
+ },
+ {
   "date": "2026-12-22",
   "type": "ma",
   "sector": "Enterprise SaaS",
@@ -899,6 +916,23 @@
   "source": "TradingView",
   "known": false,
   "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNR0daYWRsakZyMmpMYmdwUVNBa0p6TzhPY08xOXZfTFNDblN4bl9xWUg2WEkzN1RKTUhnMDBiN1JLa3pjcC1CZllSMFVsaV9rV01famdjcm0xa1p3azlFUE5zWVlHRU9FVEE4VzBGNFFDQnByclRXUGYxbG1pOUFSTFl1QV8wa2t2blN3S2ptTmV1eWpWaVFaaXJrUzk1aWRmTmZoUjdwSVlsV3NtZWpiOWxXRE9Wa2tCSWV0OHM5ZjM5RmhhVWVfaDh1Yw?oc=5"
+ },
+ {
+  "date": "2026-12-21",
+  "type": "ma",
+  "sector": "AI & models",
+  "area": "",
+  "region": "IN",
+  "company": "L&T's AI infra arm",
+  "amount": "Rs 218.6 Cr",
+  "currency": "INR",
+  "value": 2186000000,
+  "stage": "M&A",
+  "investors": "Buyer: Nvidia",
+  "title": "Nvidia Acquires 14% Stake In L&T’s AI Infra Arm For Rs 218.6 Cr",
+  "source": "TradingView",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPSEduNG96SnRyeWZ1Q3cxRUxzaXkweWNmbGlyMmRadGUtN01hbzdRRWl1TFQ2d2tsUkJWTllyTEZGN3VpT0NiUXpkOTlodXVrZnpHS3VpdXhKNVNhSUJ4Q0ZhYlozMVAyTHBOOWNKbWV6am9paWk0Qnd2OU9yRThqTUZOY25ZS2pxTG1KT3Bnb1F6OG1rSjNiTjk0cUd5ZGEzbWpGcjdUZ3YtdDdMUkpOcjFPVllEQTZ0RWhB?oc=5"
  },
  {
   "date": "2026-12-21",
@@ -1863,7 +1897,7 @@
   "currency": "INR",
   "value": 24000000000,
   "stage": "New fund",
-  "investors": "",
+  "investors": "RDI Fund",
   "title": "Blume Ventures announces final close of fifth fund at Rs 2,400 crore",
   "source": "Moneycontrol.com",
   "known": true,
