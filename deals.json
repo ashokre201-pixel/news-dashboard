@@ -138,6 +138,23 @@
  {
   "date": "2026-12-22",
   "type": "ma",
+  "sector": "Cybersecurity",
+  "area": "Network & zero trust",
+  "region": "US",
+  "company": "Guardicore",
+  "amount": "71 billion",
+  "currency": null,
+  "value": null,
+  "stage": "M&A",
+  "investors": "Buyer: Akamai",
+  "title": "Akamai acquires cybersecurity company Guardicore for 71 billion",
+  "source": "TechPana",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMivwJBVV95cUxQbkQ4NEkzNkJYYzlEWjdYRkYyeGZscjhiTU04RHJ4UnliOVV2c3BFc2NGeE9SdE1HUUREOFZzZ3JNTzVVUjRfc1R4NjMyRHZLU3FPbW9fMGxIWjB2VzA5Wm11RWNycW1RU05qYm9xMHZ5b2szanF5MkxJT0hQZUlvWTZmSUVoRjdBT2Q2VFN1WlhYMC1tTS1oZk1PYkpBOTRGSUo5V1ZLdnphcS03VGdPa0d3ejJpWV9hV21IdmEyZGlscENPa3V2STZEYUhaazd5a3FrSm40Wk4wT29ta0ZZU3ZNN3FaWlZBYllkVG1JU3BsVjU3bVM2bFlnV3gwc1JaX0EzVlkzYmRaNVYxR0xlZmRpbjYwRjJ6dWNzREpPN3N2SGJST2ROTzhqWEdMLWtHc05IckNGM05zcGZKU2NR?oc=5"
+ },
+ {
+  "date": "2026-12-22",
+  "type": "ma",
   "sector": "Enterprise SaaS",
   "area": "",
   "region": "WORLD",
