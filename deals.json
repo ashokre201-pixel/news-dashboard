@@ -1,5 +1,22 @@
 [
  {
+  "date": "2026-12-24",
+  "type": "round",
+  "sector": "Climate & industrial",
+  "area": "",
+  "region": "WORLD",
+  "company": "Elephantech",
+  "amount": "~¥7B second close",
+  "currency": null,
+  "value": null,
+  "stage": "Series F",
+  "investors": "Globis",
+  "title": "Globis Leads ~¥7B Second Close in Elephantech’s ¥11B Series F",
+  "source": "Unite.AI",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNcER6bVZLbFpISjh1dnlnRmhyWmxfUGJ3UDlKUzVUbWZVclF5Mzdod2ZJa2dDUjQwdGxnVkdqN3dsV2p5Z1kydlB0elRHVFRxLS1wR0hlak9XaGswLWVuX1NHX3lKTElHdnVTQ0lFQ0NPWDBYZlBwMDI5cmRTV2JacV9iQ3BLUQ?oc=5"
+ },
+ {
   "date": "2026-12-23",
   "type": "ma",
   "sector": "AI & models",
