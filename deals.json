@@ -2,6 +2,23 @@
  {
   "date": "2026-12-24",
   "type": "round",
+  "sector": "Other",
+  "area": "",
+  "region": "IN",
+  "company": "23 deeptech companies (RDI scheme)",
+  "amount": "Rs 1,214.3 Cr",
+  "currency": "INR",
+  "value": 12143000000,
+  "stage": "",
+  "investors": "Centre (RDI scheme)",
+  "title": "Centre Commits ₹1,214 Cr To 23 Deeptech Companies Under RDI Scheme",
+  "source": "Inc42",
+  "known": true,
+  "link": "https://inc42.com/buzz/centre-commits-%e2%82%b91214-cr-to-23-deeptech-companies-under-rdi-scheme/"
+ },
+ {
+  "date": "2026-12-24",
+  "type": "round",
   "sector": "AI & models",
   "area": "",
   "region": "US",
