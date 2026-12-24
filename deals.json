@@ -1,6 +1,23 @@
 [
  {
   "date": "2026-12-24",
+  "type": "round",
+  "sector": "AI & models",
+  "area": "",
+  "region": "US",
+  "company": "CMES Robotics",
+  "amount": "$22.8M",
+  "currency": "USD",
+  "value": 22800000,
+  "stage": "",
+  "investors": "",
+  "title": "Physical AI Robotics Startup CMES Robotics Raises USD 22.8M to Expand Dark Factory Business",
+  "source": "Wowtale",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE5YanhvclBvX1d3N3Vodmp6M19aalBKX1VhNXprNVJnQmxUMnlEdDZ6SE5VNTlqVUtkWDBBeC02aWlrMDFGdmtvSjRWTVp1YnBPR2FN?oc=5"
+ },
+ {
+  "date": "2026-12-24",
   "type": "ma",
   "sector": "Other",
   "area": "",
@@ -7709,7 +7726,7 @@
   "currency": "USD",
   "value": 10000000000,
   "stage": "Series A",
-  "investors": "",
+  "investors": "Paladin Capital Group",
   "title": "Blue Origin Raises More Than $10 Billion in Series A Funding",
   "source": "Bloomberg",
   "known": true,
