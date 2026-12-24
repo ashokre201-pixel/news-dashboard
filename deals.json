@@ -409,6 +409,23 @@
  },
  {
   "date": "2026-12-23",
+  "type": "round",
+  "sector": "Fintech",
+  "area": "",
+  "region": "US",
+  "company": "Miter",
+  "amount": "$40M",
+  "currency": "USD",
+  "value": 40000000,
+  "stage": "",
+  "investors": "",
+  "title": "AI Construction Payment Startup Miter Raises $40M",
+  "source": "Engineering News-Record",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNYlhQS1FMakNlZlNFQ1BHRWVJWGJ5QWJtTVNrQjlfSDFMVXZ1X0tvN1gwNlMtS3VXMzF0alBEMWROcHd5N2dlY3JrWmZ1WDE4dUZfWlQ4SThqMGdmU3ZBSzktUS1mU2FhSVQyemVPMFdaTm5NWEY2dG9mSEVQeUVvMUFNLXBvWkk5QzVB?oc=5"
+ },
+ {
+  "date": "2026-12-23",
   "type": "ma",
   "sector": "Enterprise SaaS",
   "area": "",
