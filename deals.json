@@ -358,6 +358,23 @@
  },
  {
   "date": "2026-12-23",
+  "type": "ma",
+  "sector": "Defence & space",
+  "area": "",
+  "region": "US",
+  "company": "EpochGeo",
+  "amount": "",
+  "currency": null,
+  "value": null,
+  "stage": "M&A",
+  "investors": "Buyer: BlackSky",
+  "title": "BlackSky acquires EpochGeo to expand AI-powered intelligence",
+  "source": "SatellitePro ME",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQNmtFQUlUamV0V2Z2MUthUEFHX1hRVGM0Qnp2MVh0N0JCVVhiRnc5WGctR3drYTNJSHF2a3BOUHdUVi1qTkR4Q20tX3l0QnJybWNFU3V6UEppS21PbGRIQTdCYUlUZ0xIOVNkbkQyVW0tQ2p1dEZ0NUNoTWdWSW1sNHUtcjA4M3FSYm1aXzhIUHFteElKMXBDZg?oc=5"
+ },
+ {
+  "date": "2026-12-23",
   "type": "round",
   "sector": "Climate & industrial",
   "area": "",
