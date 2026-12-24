@@ -86,6 +86,23 @@
  },
  {
   "date": "2026-12-24",
+  "type": "ma",
+  "sector": "AI & models",
+  "area": "",
+  "region": "WORLD",
+  "company": "Kaze.AI",
+  "amount": "$1M",
+  "currency": "USD",
+  "value": 1000000,
+  "stage": "M&A",
+  "investors": "Buyer: Sarvam",
+  "title": "Sarvam to acquire 16.6% stake in Kaze.AI for $1 mn",
+  "source": "The Times of India",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxNR0YzZXNLV0t3Ri1Gd2JfcFhndi1uU3JnVEllNld1R2Q3RnJzUDFYYVlFaUNqRE9Ma2N0TXVpQnduQ3FzNUwycktKVHBkTFJ5SklIS1lESFFjYzNiNzBxMEJrSTFXR2xfQUY0YndiWXE0dVhrZlhRM0Y5VTZfRHVBMDNiRjl2Tno5XzRaUkpYdWJqUlBsajhFNXl6bHczUUdBUktWVTQtRVlyNWJ1WTJzc2FLYnNBNEN3dU1RVmhhTjVUUEJFcWpsZzlnRTBmNzQ?oc=5"
+ },
+ {
+  "date": "2026-12-24",
   "type": "fund",
   "sector": "Other",
   "area": "",
