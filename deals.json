@@ -87,6 +87,23 @@
  {
   "date": "2026-12-24",
   "type": "fund",
+  "sector": "Other",
+  "area": "",
+  "region": "US",
+  "company": "Lip-Bu Tan and son's venture fund",
+  "amount": "Over $80M",
+  "currency": "USD",
+  "value": 80000000,
+  "stage": "New fund",
+  "investors": "Microsoft and Salesforce chiefs",
+  "title": "Lip-Bu Tan and Son's New Venture Fund Tops $80 Million, With Microsoft and Salesforce Chiefs Among Backers",
+  "source": "BigGo Finance",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5UdzRxLWVLWXNpWEpndWR2cDJVSTFYUTR2U1FMQlhiQk1yT3cwSVpQdUUteVdCSmdPdTQ5MVBkNTFuYzZFZk9MRnhKNVN2OFVnXzFBTlRJQ21BS1UtOW1nVEFrc2YxcnJtWDRRZkZra2xiMUpLU3c?oc=5"
+ },
+ {
+  "date": "2026-12-24",
+  "type": "fund",
   "sector": "AI & models",
   "area": "",
   "region": "IN",
@@ -100,6 +117,23 @@
   "source": "Inc42",
   "known": true,
   "link": "https://inc42.com/buzz/unacademy-cofounders-plan-%e2%82%b9700-cr-ai-deeptech-fund-longshot-capital/"
+ },
+ {
+  "date": "2026-12-24",
+  "type": "round",
+  "sector": "Climate & industrial",
+  "area": "",
+  "region": "IN",
+  "company": "Meine Electric",
+  "amount": "Rs 25 Cr",
+  "currency": "INR",
+  "value": 250000000,
+  "stage": "",
+  "investors": "RDI scheme",
+  "title": "Chennai DeepTech Startup Meine Electric Secures ₹25 Crore Under RDI Scheme to Advance Iron-Air Battery Technology",
+  "source": "Indianweb2.com",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxOUnNIMnR1TDc3N1Y2VFU3bEhHV0VKdjVyZkZHaDNhXzFZMUxqTTJhLThLV0pyWU5yWTFTWUdsV3Bra3dHYTFKRXpMSk1iNEFkTEpiT2JkRDZrLW4zczNMZktyY0ZYQWE0T3EyUVJrZFpnbkQtZWhuZ3ZpbzQ1YnhRUDVFVHhadw?oc=5"
  },
  {
   "date": "2026-12-24",
