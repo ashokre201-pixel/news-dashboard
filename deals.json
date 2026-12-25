@@ -2,6 +2,23 @@
  {
   "date": "2026-12-25",
   "type": "ma",
+  "sector": "Enterprise SaaS",
+  "area": "",
+  "region": "US",
+  "company": "Applicraft",
+  "amount": "",
+  "currency": null,
+  "value": null,
+  "stage": "M&A",
+  "investors": "Buyer: Micronity",
+  "title": "Micronity acquires Rhinoceros distributor Applicraft, its 10th deal in a year",
+  "source": "Dealroom",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQdXh3bGRGQ2ZYcEI1Vll3MEo5NDNJUm81a2RUS1lwejRrU1ltZTduZk5GaFA4Sk5uVGVRNFdnZGk4QTZlSUl6a29RVUFUVG1UenEzT2szMmRQazMtM0ZOYUVLYV9VYzlneXBIZDdxa3JjYXRQaTh2MThhWGt3T3BnbTlpaU1ERGFDWGNrMHZ5U09zak5iOTdCZ0JwbVlEeEsxUDJaTGhtS3pjNHhzMlA0?oc=5"
+ },
+ {
+  "date": "2026-12-25",
+  "type": "ma",
   "sector": "Other",
   "area": "",
   "region": "US",
