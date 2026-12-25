@@ -460,6 +460,23 @@
  },
  {
   "date": "2026-12-23",
+  "type": "ma",
+  "sector": "Other",
+  "area": "",
+  "region": "US",
+  "company": "Marvell",
+  "amount": "",
+  "currency": null,
+  "value": null,
+  "stage": "M&A",
+  "investors": "",
+  "title": "Nvidia (NVDA) Can Vote on Both Sides of the Marvell Merger",
+  "source": "FourWeekMBA",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOcjRmWXYtMzNrV3ZDRmNNS1R4c084WWlYWHVpMm5vbU02YnVnTGp3UXpZOHRDNHpCLWozcnVmbWh0WFlQeE9rRHBCS2dnTGExc3ZEV3NMUEE4cnExREpwVTdEZEhXa09sc0lPd1NaRnFLbVlXV212cFkzN2c2WVFCUlpPNkVXRHV0a0hUcg?oc=5"
+ },
+ {
+  "date": "2026-12-23",
   "type": "round",
   "sector": "Fintech",
   "area": "",
