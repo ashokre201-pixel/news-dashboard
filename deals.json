@@ -19,6 +19,23 @@
  {
   "date": "2026-12-24",
   "type": "round",
+  "sector": "Other",
+  "area": "",
+  "region": "IN",
+  "company": "C2i Semiconductors",
+  "amount": "$15M",
+  "currency": "USD",
+  "value": 15000000,
+  "stage": "",
+  "investors": "Peak XV",
+  "title": "DLI-backed C2i Semiconductors raises $15 million from Peak XV, marking largest funding round for Indian chip startup",
+  "source": "DD News",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxQSFVfSTY2U3hXSXZQLWhPejhWakJWSmw4elV1T01yRWdWR3lGZ0hTVGVxRjVBb09JVFlMQm5taHROaFhWRFViR0dWak1CM2JnQ2tEenl6dzlWSThJSVNoOXZVcWNMMkJCX0xmLXNjZHFJTE5sTGJoU1lBSXdBeTg1UjJLRGdienpvVDhzMDZZZUhSS0xaSENiNm40V1FXdUR6UHc5d2VJYlFGMDVCZEg1Ty1NZm1BMEhZSVQydTQ2eVJfUFRJNTJBVC1XanNZb1owdlFYNEpkVQ?oc=5"
+ },
+ {
+  "date": "2026-12-24",
+  "type": "round",
   "sector": "AI & models",
   "area": "",
   "region": "US",
