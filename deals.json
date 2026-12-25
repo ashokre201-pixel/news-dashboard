@@ -121,6 +121,23 @@
  {
   "date": "2026-12-24",
   "type": "round",
+  "sector": "Health & bio",
+  "area": "",
+  "region": "IN",
+  "company": "CureBay",
+  "amount": "",
+  "currency": null,
+  "value": null,
+  "stage": "Pre-Series C",
+  "investors": "IvyCap Ventures",
+  "title": "CAM advises CureBay on Pre-Series C fundraise led by IvyCap Ventures",
+  "source": "ETLegalWorld",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxPWEVFQnE4RjR6QjlrdWFGeHcweDViVmdod3VkWmZ3VDlKU2dVNGxHQklMOTFXUTdjSktncU5KM1BONV9waVo5bGtIT0tEVGJ2eGtuNF96ZThsSFJkRDl3eFBiNWkxd3RWYkI3WmlVaE1ORGxFb2E0YUhhbTM5aDZwM0Eyc1BrYWhHN3h2MDZsY1dNLTlZR1FSY3BDZ3ZEUFBzRkkwWnVzZkZwTTlqc21LNzdyN0g1STlaX21NbjZDWGswdjl5ZXc5VzNlclNyM3oxQVBBQ0xEbFczUTd5aVHSAeMBQVVfeXFMUDk5MVlYTzZ0VVYxT3B0eUVUZGZCVElPdm1lZTlsRXh1eHdmVkIwQTZwN2U5dWVzWnBZazJBOFdscXdXTHF1QVFXM24tUV9vS2JmRnZDZnd0bWpvTkRnajVzWnJ1eFJuRlFxVVlnZWE4dVB6ci1KaUlhZTRhX25hSTRYb05Rd01xLUVCdW5nLXNGR2M2b1Q4T3NOV0hWZWV5d0pTNXVYWFZfUjlBcjZwVTVhdHFsYUVBOWIyOHNoOThKY0V2NHE4aFRQc3htYUtTeEpweDRvSFNta1YzRjNkVHR2RFE?oc=5"
+ },
+ {
+  "date": "2026-12-24",
+  "type": "round",
   "sector": "Climate & industrial",
   "area": "",
   "region": "WORLD",
