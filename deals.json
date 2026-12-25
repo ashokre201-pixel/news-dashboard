@@ -325,6 +325,23 @@
  {
   "date": "2026-12-23",
   "type": "round",
+  "sector": "Climate & industrial",
+  "area": "",
+  "region": "IN",
+  "company": "Atomberg B2B engineering arm",
+  "amount": "Rs 82 Cr",
+  "currency": "INR",
+  "value": 820000000,
+  "stage": "",
+  "investors": "Mirae Asset, Jungle Ventures",
+  "title": "Atomberg’s B2B engineering arm raises Rs 82 crore from Mirae Asset, Jungle Ventures",
+  "source": "The Economic Times",
+  "known": true,
+  "link": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxPV3p2dU85UkRhbndQVzVxTFc3U3NxZFRxWlVCa0lLbGUwRVNSaFZXTnRIN1c3ZnVjc2ozRkhXRkVfR0w5Q1FZak1hLXFOWjl1THByal9nWGNfYXNDZTBKT3ZNMHV5VVpQSml5RWVQTy1nMlVRcHdoUzVPeXVGZlBFWjdNS1ZIcl9laDIxVDZZc09ub0MwMEZYY29Ca21BVkdvSFZDQWJ2RUZNeU94bUl0SmpOR1JTX0hOY0U5dEJpdnptd3FmRkpIa2JPX1U3OG1tWDJuNXNibDZEempWRGpVOHVWRdIB6AFBVV95cUxOZU9GbFVaWGd3OEdLbDgtSWpzel8wMzNYX2ZBYVpReUMxUkZibDRqWmFQYlpNQlh0enN1Y2ttNWgzdElnZHlVejlJRnY0LTMwOGtIUVNHa21LbV9OeWQ5OVlRRXhFT3dpamUxNjU2X0pDSVpBSFFxN1VOeUhVTnUzUDJkR0ozQTJSYjZnNHJzVmp1SUtnUnNFcUhOSUREVjE0a08yaDNFRS11bkxVSnIxdkdXVDFfaW40TS01Y3E0LWxNeFJ3ejBFcFk2bWF3UFdFMXp6QndZa1NUUnVnZXdLSmlzeUFrR0xZ?oc=5"
+ },
+ {
+  "date": "2026-12-23",
+  "type": "round",
   "sector": "AI & models",
   "area": "",
   "region": "US",
