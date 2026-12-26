@@ -1,6 +1,23 @@
 [
  {
   "date": "2026-12-26",
+  "type": "ma",
+  "sector": "AI & models",
+  "area": "",
+  "region": "US",
+  "company": "Hugging Face",
+  "amount": "$12.93B",
+  "currency": "USD",
+  "value": 12930000000,
+  "stage": "M&A",
+  "investors": "Buyer: NVIDIA",
+  "title": "NVIDIA Acquires Hugging Face for $12.93 Billion Amid Regulatory and Developer Concerns",
+  "source": "KuCoin",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPWllHT0N5M244UU1lbjVyQ1laNWZXamJKV180eVRmUllKS3pwS2Z6Skk1RkExbXVyM2czcDZNWTBPYUs3djU1V204VEwzcFdhUnZ4MnpNcDBXaWx6cjZkU2JUTTlHamVMLTEyeEhYVEpabnFlZG5Sd1pISGp5WDlXU3BHNHAtOXJWQUw3ZXVYUTRyaEhvYlc3R3RWbmNYQzBwQWx4TGVzTFZxQ282TlVIdVpmcHk0OHZ6UTNV?oc=5"
+ },
+ {
+  "date": "2026-12-26",
   "type": "round",
   "sector": "Other",
   "area": "",
