@@ -1,5 +1,22 @@
 [
  {
+  "date": "2026-12-26",
+  "type": "round",
+  "sector": "Other",
+  "area": "",
+  "region": "US",
+  "company": "Innovaccer",
+  "amount": "$150M",
+  "currency": "USD",
+  "value": 150000000,
+  "stage": "Series F",
+  "investors": "",
+  "title": "Innovaccer raises USD 150M in Series F round",
+  "source": "Medical Buyer",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE5YcGNMMFFoa3dwRTZNYVNydGs0SElQMURUMkFLYU9KUk1SNzRrbTM3Q3lZWnh0WHlkSy1qRGkzM181UWRpTEpBR1pTR3VHZ3ktU2Jud1B6VFMzOEwxeWg0LXVXSWJFOVBPSFVxLUVwOU5wR25EZVl6VTZlMGk?oc=5"
+ },
+ {
   "date": "2026-12-25",
   "type": "round",
   "sector": "Health & bio",
