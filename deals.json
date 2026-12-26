@@ -767,6 +767,23 @@
  {
   "date": "2026-12-23",
   "type": "ma",
+  "sector": "Cybersecurity",
+  "area": "Other cyber",
+  "region": "US",
+  "company": "Unnamed Israeli cyber startup",
+  "amount": "$450M-plus",
+  "currency": "USD",
+  "value": 450000000,
+  "stage": "M&A",
+  "investors": "Buyer: Palo Alto Networks",
+  "title": "Palo Alto Networks to buy Israeli cyber startup in $450 million-plus deal",
+  "source": "Haaretz",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMikwJBVV95cUxNMkozQXJJc1JYNHBoNGEtWWcyNW9fM2QxdDFZbEx6UUZqMUNITGRaMlNWTFVZbUs4Ymc5eS1Jc09iekJkam5aTGlyZUp2RHhxVDY4ZkZ4NFJQZkV4N2ZLZ3FzbXIzQUphc1BFcjVPb3JsMF85TUMtMGJndHNJZzByb0hOcXRIM09BcTdVd3RCYm52QmtsUzZJMzc1NXhEZzhUdXpjeTZZcFVDYU1aNkU4V19IUnY3Vmo3aGRsczZXVmphMHR3aGpneXNqSy1UeWp3R3BiWUFoWGp6RmhsWVhHazVUOVI5TWZyUUk2VDI4V29NZHNGbldFMjZkc2Z2OVFhTGE1eFUyUFdCMm1XcWNvaThIOA?oc=5"
+ },
+ {
+  "date": "2026-12-23",
+  "type": "ma",
   "sector": "Defence & space",
   "area": "",
   "region": "US",
