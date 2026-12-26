@@ -613,6 +613,23 @@
  },
  {
   "date": "2026-12-23",
+  "type": "ma",
+  "sector": "Cybersecurity",
+  "area": "Other cyber",
+  "region": "US",
+  "company": "EigenQ",
+  "amount": "",
+  "currency": null,
+  "value": null,
+  "stage": "M&A",
+  "investors": "Buyer: SVAQ",
+  "title": "SVAQ shareholders approve merger with quantum cybersecurity firm EigenQ",
+  "source": "StreetInsider",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQTVRTS1dHSlBOdU5BRVU3aXhXbGp3RlByYmhoblZYZ2xhUjI2RUp5UEVOZ1MtTHBSVVZOaFVickdabS1iZ3hMbUZDRFV5TW5fMm5aT0dNaHR2cl9fbFhKdGRqVUZfSUhfYTJucm5VZjFKMHN4TnVJU3dqbEEwdjZEWFFpZnJxNlV4eXNDWURoZEhqVjBGUnRpNjJRbkxDR3hQUjUycUdtWVRKVTdCWmN5clN2QkpNZ3hDbW5SMkRsTkRFM3RWYUdPVHFn?oc=5"
+ },
+ {
+  "date": "2026-12-23",
   "type": "round",
   "sector": "AI & models",
   "area": "",
