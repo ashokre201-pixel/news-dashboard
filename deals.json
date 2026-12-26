@@ -1,6 +1,23 @@
 [
  {
   "date": "2026-12-25",
+  "type": "round",
+  "sector": "Health & bio",
+  "area": "",
+  "region": "US",
+  "company": "Amorphous",
+  "amount": "$2.3M",
+  "currency": "USD",
+  "value": 2300000,
+  "stage": "",
+  "investors": "",
+  "title": "Amorphous raises a reported $2.3M to make hospital notes pull double duty",
+  "source": "Digg",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMiREFVX3lxTFBVWFpfWTItVmVONDlpaFpxX1FHakZycGtqdkR3Q2xUeXoyVkhESDFpTWx2b3Zwbk16dS1nWmxUUzVZREZw?oc=5"
+ },
+ {
+  "date": "2026-12-25",
   "type": "ma",
   "sector": "Enterprise SaaS",
   "area": "",
