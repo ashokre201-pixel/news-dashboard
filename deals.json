@@ -18,6 +18,23 @@
  },
  {
   "date": "2026-12-26",
+  "type": "ma",
+  "sector": "Other",
+  "area": "",
+  "region": "US",
+  "company": "Imaginea",
+  "amount": "",
+  "currency": null,
+  "value": null,
+  "stage": "M&A",
+  "investors": "Buyer: Accenture",
+  "title": "Accenture stock to acquire Imaginea in cloud expansion move",
+  "source": "AD HOC NEWS",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOTnJCdDQ1cEJLZEhOWVNrQ1BUTXZJTUx1QlNxX2t1V3BsOUpoNVpxRURZVGZCbUxxeUxkbWhKOTh2eHJtVGFEcnVVVTY5ajlXZzlKMW5mUFBHZHVCeWJXZF9ZRVZybERZWVRWLXVoTDM4SVdNS2pwS3dWNzJJSnpOT3ItbzRObmZTa3hxR1hoaWRwSmMzYkZaWEpnUkRoNTBkNHZKLWRmWm9CczRmY3BxV09OUUJzbWxPdnpDVEY2VQ?oc=5"
+ },
+ {
+  "date": "2026-12-26",
   "type": "round",
   "sector": "Other",
   "area": "",
