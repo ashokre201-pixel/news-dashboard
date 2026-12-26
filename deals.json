@@ -2,6 +2,23 @@
  {
   "date": "2026-12-26",
   "type": "ma",
+  "sector": "Enterprise SaaS",
+  "area": "",
+  "region": "WORLD",
+  "company": "DSC",
+  "amount": "",
+  "currency": null,
+  "value": null,
+  "stage": "M&A",
+  "investors": "Buyer: BV Tech",
+  "title": "BV Tech Acquires Italian Healthcare IT Provider DSC, Its First Add-On Since PX3 Investment",
+  "source": "Pulse 2.0",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPdHpoamRkZ3RPTjEtWW9Dc00yekVKRV9rbnFrQm1DRmtGb0NWVGMyTHhhU3hQS25JbWctTDZrMmU0Yzl4OUxzR09kZE9OMFhqWUpwM2RWMVN1emNJa2RBWnNDX3R3UE1jMlFIR0RXVjh2S2RFejQ1M0NfRmxmVnp0WTh5RzhqdkhBOWZIQUd1RWFZWld2Y3NjdDZYVUQ2aDljLVF3U29NYUtkd3VyWFE?oc=5"
+ },
+ {
+  "date": "2026-12-26",
+  "type": "ma",
   "sector": "AI & models",
   "area": "",
   "region": "US",
