@@ -138,6 +138,23 @@
  {
   "date": "2026-12-25",
   "type": "ma",
+  "sector": "Defence & space",
+  "area": "",
+  "region": "US",
+  "company": "Grain Management",
+  "amount": "",
+  "currency": null,
+  "value": null,
+  "stage": "M&A",
+  "investors": "Buyer: SpaceX",
+  "title": "SpaceX acquires Grain Management spectrum for satellites",
+  "source": "Startup Fortune",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPdElBNXFYZXROY0VlV0x1TVRULWMtOU1vSlV4aEZKcGZlT1ByS1FaeGtkSzNiZVU4VFgzU1ZwdXhHZmh5MUtVRl9NSmpndTdrNkw2Ml9CLVFtNnctMVhrbUpNNi1hVTIydE5wSGx3NDYzeUtocEQzTi1ZWVlDQVYtMUdGMHRiNmg5V2FSbm5DY0xhZw?oc=5"
+ },
+ {
+  "date": "2026-12-25",
+  "type": "ma",
   "sector": "Enterprise SaaS",
   "area": "",
   "region": "US",
