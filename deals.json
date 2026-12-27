@@ -426,6 +426,23 @@
  },
  {
   "date": "2026-12-24",
+  "type": "ma",
+  "sector": "Fintech",
+  "area": "",
+  "region": "IN",
+  "company": "Rivpe Technology",
+  "amount": "",
+  "currency": null,
+  "value": null,
+  "stage": "M&A",
+  "investors": "Buyer: Zaggle",
+  "title": "Zaggle acquires 100% CCPS stake in Rivpe Technology",
+  "source": "scanx.trade",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOTkI1ZnlMQjllU2R6bXJlT2JaX2oxR0I5enptbEdyVU9aTjRELU9DWlU0U0lBMmxDUjVQVTc0NHBoQmYzVHpyQktsYUY1anFrLWZkRXJmcTJlOUhVcWlaWTNkWTE0SS1CNXB4THhGd1cxSW1xaVo3Nk9DNkgxQTZjMTZqODZaa0thY3VqOHlqRVMyWWlFTHg2N2dKeVhYckFPMzh4SEdGNXZEaUk?oc=5"
+ },
+ {
+  "date": "2026-12-24",
   "type": "round",
   "sector": "Other",
   "area": "",
