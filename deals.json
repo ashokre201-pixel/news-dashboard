@@ -87,6 +87,23 @@
  {
   "date": "2026-12-26",
   "type": "ma",
+  "sector": "Other",
+  "area": "",
+  "region": "US",
+  "company": "Lumentum",
+  "amount": "",
+  "currency": null,
+  "value": null,
+  "stage": "M&A",
+  "investors": "Buyer: Marvell",
+  "title": "Broadcom Stock Price Forecast: Marvell’s Acquisition of Lumentum May Threaten Its Lead in AI Optical Communications",
+  "source": "TradingKey",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxQM3phRG4tWTJYclJheFltYzVRal9qaGRYVlNSUGFjMnMwaFJ3Y0VnOFhkak9CZWJGXzhQQ3pDeGNmSVp5eWhMTk5kQm5RaWNPblBxMFZEY1p1VzlNVThOXzZBbXhKUDctaTFsRlFwbHpfaER5Tm9ZTDhRMXBrZlV2anBvYXdtRmNIcXdoeE1JZkpYaVBGM1hSV3pWLUswNzNWUTRZWnVFeUJxV2RXa2Fjd0FyMkx5a2d4LUF0OS0wbDhUVW5COHNtdDVDZnBGS2diUHhhOENvd215UHpNRExGd0E1blcwbDFU?oc=5"
+ },
+ {
+  "date": "2026-12-26",
+  "type": "ma",
   "sector": "Dev tools & data",
   "area": "",
   "region": "US",
