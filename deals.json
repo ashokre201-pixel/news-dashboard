@@ -273,6 +273,23 @@
  },
  {
   "date": "2026-12-24",
+  "type": "ma",
+  "sector": "Other",
+  "area": "",
+  "region": "US",
+  "company": "eFuture",
+  "amount": "EUR 1.2 mln",
+  "currency": "EUR",
+  "value": 1,
+  "stage": "M&A",
+  "investors": "Buyer: DHH",
+  "title": "DHH acquires a 60% stake in IT services provider eFuture for EUR 1.2 mln",
+  "source": "Telecompaper",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNeGczLUVfTllEZU9HVUppOG4tRjBiUXdzQjUxRExHTUlwbmV0WlJlWV96TXFWSDdoY2hhY2c0cjBlQVl3bVR1UHhMX1FQYnFibUhRekttOFBWOFZSVl9YZ3RFUHlidEQtcUNlTHgzVlhweUxBN2FjMXdBMklNb244NmQ1WXZacW14cjBuSWZ4Q00xLU5BbDh5ZnpURHgxVXRNZ1FYclVTd0dSdENiSXJMbUdwVQ?oc=5"
+ },
+ {
+  "date": "2026-12-24",
   "type": "round",
   "sector": "Climate & industrial",
   "area": "",
