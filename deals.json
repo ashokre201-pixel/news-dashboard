@@ -256,6 +256,23 @@
  },
  {
   "date": "2026-12-24",
+  "type": "ma",
+  "sector": "Other",
+  "area": "",
+  "region": "US",
+  "company": "Conduent tolling business",
+  "amount": "$70M",
+  "currency": "USD",
+  "value": 70000000,
+  "stage": "M&A",
+  "investors": "Buyer: Quarterhill",
+  "title": "Quarterhill Closes $70 Million Conduent Tolling Acquisition",
+  "source": "Securities.io",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQa1VUOE8wNjItMXMzNkZyNUpKUGF6aEo1OHNwZFFPbHl3QkRXQXk5dkpwZ0xKVEJDa3k1bVI0SHVhYkZOVUhEM21LalpETzNNUDUxdGRRTW5CbzAxbmF1LTh0SzlEMnI4d0VnTi0xd2M0MUE5VVdGbUVDQVExTGZBVFV1NmtoZ3hTTmgyZHZB?oc=5"
+ },
+ {
+  "date": "2026-12-24",
   "type": "round",
   "sector": "Health & bio",
   "area": "",
