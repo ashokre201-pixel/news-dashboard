@@ -70,6 +70,23 @@
  {
   "date": "2026-12-26",
   "type": "ma",
+  "sector": "Enterprise SaaS",
+  "area": "",
+  "region": "IN",
+  "company": "ITC Infotech",
+  "amount": "",
+  "currency": null,
+  "value": null,
+  "stage": "M&A",
+  "investors": "Buyer: Happiest Minds",
+  "title": "Happiest Minds gets CCI approval for ITC Infotech merger",
+  "source": "scanx.trade",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOYmNBdzBlNXlzMG5UMVlfSVBNYkRoeDRLTWhIdFNITWdqZGhrRE1mY19ERDhGODZPSjBxR2V1TEVpS09rX3hSNm9Kd3pZQ0tIRGM5VFdCZGVIQ0FFM2JhT2I5dVpsTUJOT3BOdGJxUGIwNG5KX2VuSGpEV2tHXzRGZVlkTTNxRmxuX0plUmdTOW9pVTJvNUY2djJoUjVVZ3QxeTVGOGZ1dEpkN2paZzdmTEhCTFo?oc=5"
+ },
+ {
+  "date": "2026-12-26",
+  "type": "ma",
   "sector": "Dev tools & data",
   "area": "",
   "region": "US",
