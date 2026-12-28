@@ -1,6 +1,23 @@
 [
  {
   "date": "2026-12-28",
+  "type": "round",
+  "sector": "Fintech",
+  "area": "",
+  "region": "US",
+  "company": "Beinsure",
+  "amount": "$1M",
+  "currency": "USD",
+  "value": 1000000,
+  "stage": "",
+  "investors": "",
+  "title": "Beinsure raises $1 mn to build AI-powered insurance and investment intelligence platform",
+  "source": "Florida Today",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxNakt0cUJaTVdwSVJ4MUxPY2F5STA0a1NleW5GQTlDczg3LWlxT2wwN251NTVlak1jUGg2QWxpZ0pDRDdEalBGdWNFQmEtRHR6N2FrdGM4cmpMRVgwd09ERm0zM0FzQ3ZrY1JkaXFFc011WEFEb3VIZWg0OGNIUXYzNWhwOTJZMGk2c2I5TmpWalNodzkwUm1BcEVqU3F6QzlVRmlLcVpnLXZITnY5Sm9PUVJpTmE2YWwtSUJZN2psYmJ1OExZNHo1UUM5bFg4SkdmQ3ZabGUyaVE0Rm9f?oc=5"
+ },
+ {
+  "date": "2026-12-28",
   "type": "ma",
   "sector": "Other",
   "area": "",
@@ -49,6 +66,23 @@
   "source": "India's News.Net",
   "known": false,
   "link": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxQZFBxT2cySkpiNWVNMEt3XzZOVnNkbmloWTdORUlPNlJzTGZZenBCSXpEb00waXd1OFhOdXB4Q2VTOUV5b3Q4dmloOExuemZ3cDV2dUxSOUh3YjNPektXUmUwR3FjdUxGV2RqZEFSZWtUNHNtQkRLcW9BdEk5Y0twbGFQdktMZGo0TlBFQ2JNRFpmdEJQbVFPZE51VHNvZmtxVWtqdS1UTUFibjJ0aEpnWFdvWHBOMGNVbVB5SDVqRU96aVYwdjRha2xKTmF1X2swQUJxRUREUkJ0X2xqSmRaX1B1cXItYmxEOGFObm81eTRGY3hIcmc?oc=5"
+ },
+ {
+  "date": "2026-12-28",
+  "type": "ma",
+  "sector": "Other",
+  "area": "",
+  "region": "IN",
+  "company": "Legistify",
+  "amount": "Rs 8.79 crore",
+  "currency": "INR",
+  "value": 87900000,
+  "stage": "M&A",
+  "investors": "Buyer: IndiaMART",
+  "title": "IndiaMART to acquire subsidiary's stake in Legistify for Rs 8.79 crore",
+  "source": "ETLegalWorld",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxNMWZhbnRxd2M4Wm0zNUo5SmpLRmpwalhVM0FwMXJSaXNvYUExWklUQVlsNGdZQ1VTY1Y3ZVJmcTFUYWdxWkU1VFpYSGMyWEtIT1Q3MEE1ZUdPQlNoVFhHNF9ZV3pMNW1LUExqNWg0YUc1a0NmemtiR3pJTWw2eUQ2SE9JWUNKSVA0X3RHYmtxSGFmZXlxSlhraE44bnNodmhHYldtdFpqZGtWQkJudlg4RXFKODhXXzdfRkhOaHZtcHJOVUUyNWRNVmYtM3V2Rlk2eEcycFBobnRyU0hTVEIw0gHkAUFVX3lxTE5xeHlsT3JCc2lrOW9uSUdtTGZyMDVDQlNIVWJTQ25uc3huZjU1ZWVJTURiUWxKQzJ5QUZDVkV3TlhUZHh3cmNzOUpZajNyQ1Z6c2hCZEVESHYzUW13MExtNThsTjRfU3dSSEc1X3dNQ0JCS2pnRlF0Rlg2SElSVk5zeEFuZzhuLVkycHFuOWVrWkN0Z2VpajVNVkMwbDlrQzVFYXJrblh1NGxjZkVPSjVzendUT1RxVEx3SFk2aHFCWlp0Q2ozSmFXMWpoNU9zV3ZOUFIyOTdzNy1iMWtnYlZ5QkJsZA?oc=5"
  },
  {
   "date": "2026-12-28",
@@ -640,10 +674,10 @@
   "value": 6300000000,
   "stage": "M&A",
   "investors": "Buyer: Proofpoint",
-  "title": "Proofpoint’s $6.3 Billion Acquisition of Varonis Wins Shareholder Approval, Strengthening the AI Cybersecurity Landscape.",
-  "source": "CXO Digitalpulse",
-  "known": false,
-  "link": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxNV1NxYnFDYXhINGFXSUo5bTR1dzZnU3V1bC04S3BHUkxpZmlEQmhIQjRTODgzUXE1cTlTV3BWOGd5cUJVeHdxQ2Y0bnhBTFcxbnY1NlZQbHVhZVJ2cGNHaHBIcVBrcFo3Z0EwTVN0X2luX0FWVlNJdVBuSHRGV0RISklFQTB3TzVDSDF6cS1HcUN6bENjY19nX25ZTWJKcHRaN2dOY3FoYllKMmpoakFCTV9vU1pURVJFUzM3SUQwMzFlUDJnMzlCdm1CNWhSNThDYU1XWlR4TjFKSmRUUlRZZjFtMUQ?oc=5"
+  "title": "Proofpoint Completes Acquisition of Varonis",
+  "source": "GlobeNewswire",
+  "known": true,
+  "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNLUlDUFhiaDJuMGZiVzhYeUlBNEVHSENuYVZvR0FmaldKbEwya3NCdjVJTlAwWUdxTjFOQUxtdlFsSGZHZ0JJYkloU0xTYlVxMUxZRnVQSks4VS04ME0zSlgzNHJfZk5DRW9rLWdRdDRVZUhIa2lqRFJ6dnJzX2R1YUlmZnpYMXkwbUZ1WHNqTlRkWE9kZlVldGJ0aU9RRmEwMFBnemJVbTV4c0s3RmlSMHc0d1UzaHd0REpB?oc=5"
  },
  {
   "date": "2026-12-24",
