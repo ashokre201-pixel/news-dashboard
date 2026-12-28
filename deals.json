@@ -1,5 +1,22 @@
 [
  {
+  "date": "2026-12-28",
+  "type": "round",
+  "sector": "AI & models",
+  "area": "",
+  "region": "US",
+  "company": "SiMa.ai",
+  "amount": "$150M",
+  "currency": "USD",
+  "value": 150000000,
+  "stage": "Series C",
+  "investors": "LG",
+  "title": "LG Backs SiMa.ai’s $150M Series C, Amount Undisclosed",
+  "source": "shattered.io",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE1UaGYwbHRoUXMxbnNfamYta0hMbU16MmdvVkpmNVgyRi11dUVaSkhoWGxSTnNzMjk0TjFOV1hOUFp3cU1EZ29VYVRvRHZiUk1tR3c0WUZvdnNvelNyT1MtT0lwTHhOcmNoTFpDSWxsYVYxS3k2aEUycDlSZ0w?oc=5"
+ },
+ {
   "date": "2026-12-26",
   "type": "ma",
   "sector": "Enterprise SaaS",
