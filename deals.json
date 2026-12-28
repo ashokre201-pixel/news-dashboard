@@ -1,6 +1,23 @@
 [
  {
   "date": "2026-12-28",
+  "type": "ma",
+  "sector": "Other",
+  "area": "",
+  "region": "US",
+  "company": "Boston Dynamics",
+  "amount": "$326.8M",
+  "currency": "USD",
+  "value": 326800000,
+  "stage": "M&A",
+  "investors": "Buyer: Hyundai Motor Group",
+  "title": "Hyundai Motor Group Acquires SoftBank's Stake in Boston Dynamics for approximately $326.8 Million, Making It a Wholly-Owned Subsidiary",
+  "source": "finance.biggo.com",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBFOUpkeEVNMGh3X21wOXZiUlVoRFhPbU0zWEFGWEcwWV9VM3REZmhleTRGQ1ZoN281R191cnB2U3RrXzg0VHdrN0VrNHUyOWM0N2VrSTBMQWtVZHU0Y2ZybThrUmlnNXFrVG0xWk02YjBXR0tXVmc?oc=5"
+ },
+ {
+  "date": "2026-12-28",
   "type": "round",
   "sector": "Cybersecurity",
   "area": "Other cyber",
