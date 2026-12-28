@@ -52,6 +52,23 @@
  },
  {
   "date": "2026-12-28",
+  "type": "ma",
+  "sector": "Dev tools & data",
+  "area": "",
+  "region": "US",
+  "company": "Graphext",
+  "amount": "",
+  "currency": null,
+  "value": null,
+  "stage": "M&A",
+  "investors": "Buyer: IndraMind",
+  "title": "IndraMind Agrees to Acquire Graphext’s AI Analytics Assets",
+  "source": "Unite.AI",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQQXpxTFFUbWpBUHdFUHZ1NEJ6Y0FNSnprOW9yN0doa0hUUXRrVnBLQ2NMREpaSVNFUmpVS1kwWEI0TXBZZllIMTZHRnVldTg5RFFTMUQybmRBM09HVk9kbG1xWGJHUVgxR0trVEVWSjlnR1psaW5CMW5BUjMyZ1lSTlk1Z1Vsdw?oc=5"
+ },
+ {
+  "date": "2026-12-28",
   "type": "round",
   "sector": "Climate & industrial",
   "area": "",
