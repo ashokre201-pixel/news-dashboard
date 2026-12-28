@@ -35,6 +35,23 @@
  },
  {
   "date": "2026-12-28",
+  "type": "ma",
+  "sector": "Other",
+  "area": "",
+  "region": "IN",
+  "company": "D&H India",
+  "amount": "",
+  "currency": null,
+  "value": null,
+  "stage": "M&A",
+  "investors": "",
+  "title": "D&H India merger passes despite 36.33% public opposition",
+  "source": "Multibagg AI",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNSmpEU1Zpc0VfQ2RpQlU1a2txa1Rza25fYVZxQjFVYlA4NEdRZUxlOFZXcGYxRVNTTHZET2tqTlU0QWQ1WnJELTVhTkVvc2swV1R2aUIxQVp1azNsRmlvRzREZ2t5VjNqZjdzc3EtUnpCZUhScUhuSFp0el82UnpnRHVFSXZ3cWxFTXlZYkFFWko?oc=5"
+ },
+ {
+  "date": "2026-12-28",
   "type": "round",
   "sector": "Cybersecurity",
   "area": "Other cyber",
