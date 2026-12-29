@@ -256,6 +256,23 @@
  },
  {
   "date": "2026-12-29",
+  "type": "round",
+  "sector": "Enterprise SaaS",
+  "area": "",
+  "region": "US",
+  "company": "Papaya",
+  "amount": "$3M",
+  "currency": "USD",
+  "value": 3000000,
+  "stage": "Pre-Series A",
+  "investors": "",
+  "title": "Papaya raises $3M pre-Series A for restaurant software, The SaaS News reports",
+  "source": "Digg",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMiREFVX3lxTE5yWTBuMlRPWDY5OVpKNzhsLWZxUWRMZmd0aXloQlBjaDlZZkxIQTFncGdhVWFCcTF3U0lkNENJRXhXeTBY?oc=5"
+ },
+ {
+  "date": "2026-12-29",
   "type": "ma",
   "sector": "Cybersecurity",
   "area": "Other cyber",
