@@ -103,6 +103,23 @@
  },
  {
   "date": "2026-12-29",
+  "type": "round",
+  "sector": "AI & models",
+  "area": "",
+  "region": "WORLD",
+  "company": "Lyrie.ai",
+  "amount": "$2M",
+  "currency": "USD",
+  "value": 2000000,
+  "stage": "Pre-seed",
+  "investors": "",
+  "title": "Dubai’s Lyrie.ai Unveils $2M Pre-Seed to Secure Autonomous AI Agents",
+  "source": "Arageek",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOeTkxdnBEbEtESEdNZ3ZpejEydVByMGFISktnTnlpZk1BRjVHblBMSXktVTlNOWVselpPb2pMc3BSQ1BwT3NPMDJ3S2ItR1NrcUpCaDBJNTVlR2JKbE85X2F2WkFaZjBqZDRIbXpJZWhtNVVJOFBKWnY5YVFwRUZyNzBKV1lzUTZaa2tkdmhHdTJDOFFyUkFwNg?oc=5"
+ },
+ {
+  "date": "2026-12-29",
   "type": "ma",
   "sector": "Enterprise SaaS",
   "area": "",
