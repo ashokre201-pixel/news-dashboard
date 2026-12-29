@@ -103,6 +103,23 @@
  },
  {
   "date": "2026-12-29",
+  "type": "ma",
+  "sector": "Enterprise SaaS",
+  "area": "",
+  "region": "US",
+  "company": "FleetMaster",
+  "amount": "",
+  "currency": null,
+  "value": null,
+  "stage": "M&A",
+  "investors": "Buyer: UFOFLEET",
+  "title": "UFOFLEET Acquires FleetMaster from Cox Automotive, Accelerating AI-Powered Modernisation of Fleet and Mobility Sector",
+  "source": "WBOC TV",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMivwJBVV95cUxQQnJLUG8xTUhQcmYzTUNHZGF2LUprMnliX3kwUm0wb1pqelFqLUUxTzRxUzBQVTRaNzFOeW9EbEFyX0lySTY4NkxKRVBSUEZEMUh0VDBhNzliLVcyX1ZfUjJNTHk0ajhqWGJqT1R0N1V3NFFhUUthSXZZQUVZd3RXbGFVbktOdUVZcUZfcVdDV1B3VW9GYXFEVjhzUXd3dkxGMk5pY2hBRUxqTml4akJRV2ozRmZPcDlfTUhHYXdJV0tubmF2V2xSdkJYY0c3Q0RiU2FXZDdJTFlpU1lpbXRjdE04cWxXV2djd2ktZnRhY1lvZm5Wc1BFT1p2eFoxbDhVeTZGSWNLQW4wQzhFRlgwOGd1MnB4QWhqVW5NM3FWSVNuWnRTRVhzOTRUUE5FVHQ4RmZoeENLNnRwZUh5NWlz?oc=5"
+ },
+ {
+  "date": "2026-12-29",
   "type": "round",
   "sector": "AI & models",
   "area": "",
@@ -134,6 +151,23 @@
   "source": "Entrackr",
   "known": true,
   "link": "https://entrackr.com/exclusive/exclusive-moveinsync-to-acquire-mtap-technologies-plans-public-company-conversion-12959276"
+ },
+ {
+  "date": "2026-12-29",
+  "type": "round",
+  "sector": "Cybersecurity",
+  "area": "AI security",
+  "region": "US",
+  "company": "NoxBastion",
+  "amount": "$3.5M",
+  "currency": "USD",
+  "value": 3500000,
+  "stage": "Seed",
+  "investors": "",
+  "title": "NoxBastion raises $3.5M seed to build AI security agents",
+  "source": "Dealroom",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPT2R5Tnhlc19WSW5ISC1fMGFHMnlIeV9nUjNvSEtxelJmcDJGMTdDQVhRWV9sUTlTMzRjLTZqb1B2ZmhUYlJtMXpIVndFSzhIWGw2U2UwRG1WTEFlRTdLQklkOGtUS0x3SDl6cEpPNEt4M25UaWVnY3h1aUo4UnA0WWQ1Ui1rNEtDM2JlS0dmMDB2STQ?oc=5"
  },
  {
   "date": "2026-12-29",
