@@ -181,10 +181,10 @@
   "value": 250000000,
   "stage": "M&A",
   "investors": "Buyer: Entrust",
-  "title": "Entrust acquires Israeli cybersecurity startup PlainID for an estimated $250 million",
-  "source": "CTech",
-  "known": false,
-  "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBpZkJmSktydzh3S2Zqd09ESXZpTVVfT2ZTTzFUOVNKYlRJOUQwQ0ZtdV9JeFBGLVZCbE9uMVpoakQ1Z2tYUndlT3F6cE1xazNEZlQyS2JLTEFQZDZpdDJDY1hkd2RMblNOTXc?oc=5"
+  "title": "Entrust Acquires PlainID to Build the Enterprise Trust Layer for Agentic AI",
+  "source": "Business Wire",
+  "known": true,
+  "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNd1hIdkkwRXFpcGwzR0otTnBkMDRoSmhibHRrcWluQUdfWmtPa0FwUHFxU1FFRHI4ck5ESzBFQXJtbzRKQ1JocDZDa0lWSXl1NjhhblBsY2xMYm9Ta3VMNi1oX0lzNGR5aEd5b2lTOGJZVTJ2anZxOTREblZfUVpQMHFBbDRnV0ZNWkZobk1VTTRUSjZ6YjNubGFheV9WMHBUNFBwOXhZa0VHSHVVbDV2WVV1a1BkSmN0THBYbzRIdmN3UkNJUlVZa0hBZ2Y?oc=5"
  },
  {
   "date": "2026-12-29",
@@ -253,6 +253,23 @@
   "source": "FinancialContent",
   "known": false,
   "link": "https://news.google.com/rss/articles/CBMipAJBVV95cUxPRmJvWGsxdldIVzBLSjVySWpJdDVXN2xIamhIQlVPMW9EcDhHbjlGUjFkUFdBQXBqNkhwNU1pZ0Zoakt0dlFkOFEtVGt2azg0dF9JWUsyRnRyUHBhaVVVek83RUlKYVljWG1jTjZfeFRINVdmWDZMZ2Z0V1pUS1ItTHF1ek51SXYzdlhNYXcxYzRfWkx3SUVlbUN5Q2NnUGoyRmpqZmxlUXpaLUcxeGhncDJhYVpzVEtEX2F2VjhXcWNWck04elE4Z2gybFAwQnk0SThXR2UwcV83NTl0WXJBVFE1NmZKUWxUTk5hOXlGMTFSRndfT2pzeS1YWDlEbUdxWWNsLW9kMEt6a1d5S0FBTHhaZ2I3SHVGaEdUMXQ1dTBTbVZz?oc=5"
+ },
+ {
+  "date": "2026-12-29",
+  "type": "round",
+  "sector": "AI & models",
+  "area": "",
+  "region": "US",
+  "company": "Venice",
+  "amount": "$65M",
+  "currency": "USD",
+  "value": 65000000,
+  "stage": "Series A",
+  "investors": "",
+  "title": "Venice turns $65M Series A into owned chips at $1B valuation",
+  "source": "Dealroom",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQOXhsemRQTVMyTkg3RGlmWGhac21maU16SFdNc0hJMnMzNmVldVZWTWZUajZsSmdRaHBFRUhPSk8wVWJMV1NOalllVEZTRldvTlVqZDVVdWdnMGtfdVdrbjd0TEtVUHV5NUFCcW1hZHF6cG13cU9Uc1UwOUtFWHFVSnpDczMtWjktdzhNSmlPZE1LbzhxaFlB?oc=5"
  },
  {
   "date": "2026-12-28",
