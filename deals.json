@@ -273,6 +273,23 @@
  },
  {
   "date": "2026-12-28",
+  "type": "ma",
+  "sector": "Enterprise SaaS",
+  "area": "",
+  "region": "US",
+  "company": "PTC",
+  "amount": "$22.6B",
+  "currency": "USD",
+  "value": 22600000000,
+  "stage": "M&A",
+  "investors": "Buyer: Schneider Electric",
+  "title": "Schneider Electric to acquire PTC for $22.6 billion in cash",
+  "source": "scanx.trade",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOR2Q2SjVIS1Jub1FuajhobkpiajZrUFUzS0F3OUxvc2t0eDlZNzNSYnFHaXZSM00zbUFUckV6RFc4Nk94RkNkRlBzRmlMVTBzQmdzbm1ULWZCcVZRTS04R3JsSXlVTmVrRHJRNE5VYzJLSGRkV2VPNU5uRTdUWkNlMFJyMjUzUEFsZkRMU1pPREpQRVVVUkFqWHFnVVNKNlJTbGRWZkNfY1hWbWp0X2xXVzdNalpIMWFxY1hGc0RR?oc=5"
+ },
+ {
+  "date": "2026-12-28",
   "type": "round",
   "sector": "AI & models",
   "area": "",
