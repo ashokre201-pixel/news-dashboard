@@ -749,6 +749,23 @@
  },
  {
   "date": "2026-12-24",
+  "type": "fund",
+  "sector": "AI & models",
+  "area": "",
+  "region": "IN",
+  "company": "Roman Saini and Sumit Jain fund",
+  "amount": "Rs 700 Cr",
+  "currency": "INR",
+  "value": 7000000000,
+  "stage": "New fund",
+  "investors": "",
+  "title": "Unacademy's Roman Saini and Sumit Jain launch Rs 700 crore AI, deeptech fund",
+  "source": "Indian Startup News",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPUlByV0pYd2F1TGFHc3JXMnU2UG9QQklvbkpsVGFlSWlDcXUwZlVrOGZmZHZoNElfNWFhdWlYSHFVdjZqcjVydV9uQkRENm1COWk3OFZnNzRpWklHd242SXhyZjBWc29YZWdBajYyaXRMWWlZalprRGZTN19SelYwR1FCOVljMVU1Q1FfT0NvU0pjeVFKeW9mR2Q5dUdsSFJ5NTE0OExHVTY4TUY4MElzVjVTR25jbm1xbmfSAboBQVVfeXFMT1JQcldKWHdhdUxhR3NyVzJ1NlBvUEJJb25KbFRhZUlpQ3F1MGZVazhmZmR2aDRJXzVhYXVpWEhxVXY2anI1cnVfbkJERDZtQjlpNzhWZzc0aVpJR3duNkl4cmYwVnNvWGVnQWo2Mml0TFlpWWpaa0RmUzdfUnpWMEdRQjlZYzFVNUNRX09Db1NKY3lRSnlvZkdkOXVHbEhSeTUxNDhMR1U2OE1GODBJc1Y1U0duY25tcW5n?oc=5"
+ },
+ {
+  "date": "2026-12-24",
   "type": "round",
   "sector": "Other",
   "area": "",
