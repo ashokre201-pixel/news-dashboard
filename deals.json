@@ -86,6 +86,23 @@
  },
  {
   "date": "2026-12-29",
+  "type": "round",
+  "sector": "Enterprise SaaS",
+  "area": "",
+  "region": "US",
+  "company": "Drimble",
+  "amount": "€1M",
+  "currency": "EUR",
+  "value": 1000000,
+  "stage": "",
+  "investors": "",
+  "title": "Drimble Raises €1M to Expand Its Go-to-Market Data Platform",
+  "source": "SaasRise",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5TSGQ0TFpMWGpiTkF2azFkZER6d2RzWUo2dXpqSUw3U1ViNlFENUZhbl9CWnEzUEhJRll2djF5dzVZaWtTOG9zU3hJaUllM3dtdjN0eTdKYUtmWTNIN1M3Y2dwaWhyS29qZElaWGVZVHR6S0E?oc=5"
+ },
+ {
+  "date": "2026-12-29",
   "type": "fund",
   "sector": "AI & models",
   "area": "",
@@ -168,6 +185,23 @@
   "source": "Entrackr",
   "known": true,
   "link": "https://entrackr.com/exclusive/exclusive-moveinsync-to-acquire-mtap-technologies-plans-public-company-conversion-12959276"
+ },
+ {
+  "date": "2026-12-29",
+  "type": "round",
+  "sector": "AI & models",
+  "area": "",
+  "region": "US",
+  "company": "NetRanks",
+  "amount": "$1.2M",
+  "currency": "USD",
+  "value": 1200000,
+  "stage": "Seed",
+  "investors": "",
+  "title": "NetRanks Raises $1.2M Seed for AI Search Optimization",
+  "source": "SaasRise",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1neDROek85RDVya2JmSWhPd0paQlZaa0tHMDFaX2laR3I0OWJzWnAxaDNBNlFCeV9pWG9qMkVnTmNXUDl1MXJnRVlXX1otRm9HQS1PZFphenl2TnJ6TGNvX1FxRzFramM0UXpZakgzbw?oc=5"
  },
  {
   "date": "2026-12-29",
