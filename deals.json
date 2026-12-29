@@ -188,6 +188,23 @@
  },
  {
   "date": "2026-12-29",
+  "type": "round",
+  "sector": "AI & models",
+  "area": "",
+  "region": "US",
+  "company": "MirroS",
+  "amount": "",
+  "currency": null,
+  "value": null,
+  "stage": "Angel+",
+  "investors": "",
+  "title": "MirroS Funding: Angel+ Round as Total Raised Passes $100 Million for Physical AI",
+  "source": "AI Funding Tracker",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQRmRiSzVXb2Z1LXlNSUVsOHU3RFlQajBERXB6RWZxaFZ0MWVGYXRoWW1XdWx6dk54YWZsblB4c1BoQ0NUcXpaalc0a2tQUDhhRDQtczYxZ1RkU1IxbTh3aWN0OFIzWWV1WnJTY19xbXFzTTVHNUdxSjkySHdaV1VTS3ZBWTVmZ2ljZHNLajZkc2VnZ0tCdDZxTEtpb0M?oc=5"
+ },
+ {
+  "date": "2026-12-29",
   "type": "ma",
   "sector": "Enterprise SaaS",
   "area": "",
