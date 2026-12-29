@@ -2,6 +2,23 @@
  {
   "date": "2026-12-29",
   "type": "round",
+  "sector": "Other",
+  "area": "",
+  "region": "US",
+  "company": "Agentwork",
+  "amount": "€4.1M",
+  "currency": "EUR",
+  "value": 4100000,
+  "stage": "",
+  "investors": "",
+  "title": "Agentwork Raises €4.1M to Scale Knowledge Platform",
+  "source": "SaasRise",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTE5BbzhMNEhhU1ZoMjZqS0pFNl9CZW96WmhTQmVkbzRuOTVHVG42WENfTTFkX1FEVE0wMXZTdF9xZEhqNUJXc2Q5Q3ZUcDBZVE9XXzg2MlF2dkNLTUZzWDdVVDBnQVJOSnAtalBSb3UwWTV3dUxsYm5oQQ?oc=5"
+ },
+ {
+  "date": "2026-12-29",
+  "type": "round",
   "sector": "AI & models",
   "area": "",
   "region": "WORLD",
