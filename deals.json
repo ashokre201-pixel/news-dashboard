@@ -10,7 +10,7 @@
   "currency": "USD",
   "value": 2400000,
   "stage": "Bridge",
-  "investors": "",
+  "investors": "Bluepoint Partners",
   "title": "Pebblous raises $2.4M bridge round for physical AI data",
   "source": "Dealroom",
   "known": false,
@@ -287,6 +287,23 @@
   "source": "Digg",
   "known": false,
   "link": "https://news.google.com/rss/articles/CBMiREFVX3lxTE5yWTBuMlRPWDY5OVpKNzhsLWZxUWRMZmd0aXloQlBjaDlZZkxIQTFncGdhVWFCcTF3U0lkNENJRXhXeTBY?oc=5"
+ },
+ {
+  "date": "2026-12-29",
+  "type": "ma",
+  "sector": "Cybersecurity",
+  "area": "AI security",
+  "region": "US",
+  "company": "Permiso Security",
+  "amount": "",
+  "currency": null,
+  "value": null,
+  "stage": "M&A",
+  "investors": "Buyer: Okta",
+  "title": "Okta stock agrees to buy Permiso Security in AI deal",
+  "source": "AD HOC NEWS",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQdmNQa3lXU1VxYklmWUd6My15amd1eXp4M09uWktzeGZfWmVBRS1rcWNYSko2Y2dNeHZ1ck1WaWlHU1NkU0YzbkFfcFZENFU0d21HWUJTaXdDRV9UeldqM1E1bEpMaGl3UDNrR2VITVhSVThRWkllTkVvVVdLNEs2Q1ZOTWhBa09aZmMxeWRoV1ZGdFlydVpRN0g0VnRhUFB2dEtWQ19PTkViM0MwMjJORE1USDRaZw?oc=5"
  },
  {
   "date": "2026-12-29",
