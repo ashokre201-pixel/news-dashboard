@@ -19,6 +19,23 @@
  {
   "date": "2026-12-30",
   "type": "round",
+  "sector": "Enterprise SaaS",
+  "area": "",
+  "region": "US",
+  "company": "Oracle",
+  "amount": "$15.7B",
+  "currency": "USD",
+  "value": 15700000000,
+  "stage": "",
+  "investors": "",
+  "title": "Oracle Secures US$15.7 Billion Loan To Buy OpenAI’s Custom AI Chips",
+  "source": "BusinessToday Malaysia",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOQm9TNXVzVGR3UUQ5S1hQZ0pWVnozRHQ3Ullla3Y4XzBOZ0t1Zk56cVZnTm9kUDlBcnBTdk1lWFRGS1V6aGdtcGllZWZETW96SGxsUHlCUU1vUnBFRWt5RGphSmNrVDBpNmlmVEkxQU12eUhTYzQxaUloZjl6UnlWRllQcm1lYTJwSWo1MUxnVTN3Y194bjlNZUFLeWdNT2JYZmQwUjJQcjZOcjhUSlpz?oc=5"
+ },
+ {
+  "date": "2026-12-30",
+  "type": "round",
   "sector": "Dev tools & data",
   "area": "",
   "region": "US",
