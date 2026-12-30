@@ -172,6 +172,23 @@
  {
   "date": "2026-12-30",
   "type": "round",
+  "sector": "Health & bio",
+  "area": "",
+  "region": "US",
+  "company": "Peptidus",
+  "amount": "$1.5M",
+  "currency": "USD",
+  "value": 1500000,
+  "stage": "Seed",
+  "investors": "",
+  "title": "Peptidus raises $1.5M seed to design animal-health peptides with AI",
+  "source": "Dealroom",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxONjRFcENmckpmTF9FX29TWmp0WXJGUnNVbFpSZS0wb1lLclNQQTVxY3Q3Undieko2Y0xzdXBpckxWX0JwUjdNbHZmWkk5Z1pVbk5ZM1NqUnFXb1h5Zk0wNmluWktoQVV5R2xZM3VkY1VKSlgxX3pmVndycnhRalcwLTU5WTdwVS1qcllEaWo5bzgwdVZiRHM5azYwbEttNXk1VVE?oc=5"
+ },
+ {
+  "date": "2026-12-30",
+  "type": "round",
   "sector": "Dev tools & data",
   "area": "",
   "region": "US",
