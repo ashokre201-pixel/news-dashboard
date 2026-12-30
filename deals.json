@@ -1,5 +1,22 @@
 [
  {
+  "date": "2026-12-30",
+  "type": "round",
+  "sector": "Dev tools & data",
+  "area": "",
+  "region": "US",
+  "company": "Pebblous",
+  "amount": "$2.4M",
+  "currency": "USD",
+  "value": 2400000,
+  "stage": "Bridge",
+  "investors": "",
+  "title": "Pebblous raises $2.4M bridge round for physical AI data",
+  "source": "Dealroom",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNa0kxUUtNRi1WeHRESUZkQ1lOS1VkbkxVT2lCLVBiLUplbzNHR09tM01BSUJuT0w0aGhzYmRJZUZ1bmJfVUhCQWZHSFliWGZIQmF4TFI1MHJCX3VaYTZIMmpHanFuNWV5a3IyNDQ0Nk5JbUlGYk5xRG51ekVhMmU4VXBqekVubzRvVjBram1tcHdvQQ?oc=5"
+ },
+ {
   "date": "2026-12-29",
   "type": "round",
   "sector": "Other",
