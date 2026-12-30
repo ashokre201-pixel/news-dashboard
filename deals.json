@@ -2,6 +2,23 @@
  {
   "date": "2026-12-30",
   "type": "round",
+  "sector": "AI & models",
+  "area": "",
+  "region": "WORLD",
+  "company": "OpenGraph Labs",
+  "amount": "",
+  "currency": null,
+  "value": null,
+  "stage": "",
+  "investors": "NAVER D2SF",
+  "title": "NAVER D2SF Invests in OpenGraph Labs, a Physical AI Data Startup",
+  "source": "The Manila Times",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPTUJ5eTFieDZGWXZrV1FRX3AwMUlSUGd6N3FIeDh3aUp2cXhoaVBjMGdKNWpmM0ptd2NVNnFxVU9GS0Q0ckNPcDB2a1l5TjJqeWpOd0ZNVEE0V0NfeEFiRDhDMHFiV250by1sekFyUnMwU011aV9wcnRsV3ZaT2ZIR1c2MHloZE05Z1VMTmtRTlZ3eEZZamh5dnJmRnIta3h2X0NteXZMR19UVDNQQjhZNEw0U1ljMW55c2tsN2xPQjZTV3p0TlY2eDRvbnFDeDFs0gHWAUFVX3lxTE44T3hJb1ZLaVlaUC1fS3J0cjNFbkwwb1NYbDhwWmpNUkJ2eUVJUUNSaHRVcG0xZ2JFaElqR29BTEo1cWFYbGFJTGpBaldqNWJFN09KNTBSeXZYU0pCQ3I1TlNDZ0J4N0ppbnRjZXJ5cl9PaFNyeTJWeWt6VGxUVnRhdno0b3FWcDBaMlY0cGlYempLYzE5QklGWjlaVEUzaURWV3ZwUTRsMnUyNFQ4cE94ZlhOR1gxYUNTWEg2VWtQT29xTWNzaURORDd6ekFWY3N2cUF5ckE?oc=5"
+ },
+ {
+  "date": "2026-12-30",
+  "type": "round",
   "sector": "Dev tools & data",
   "area": "",
   "region": "US",
