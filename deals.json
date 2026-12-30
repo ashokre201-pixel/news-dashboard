@@ -698,6 +698,23 @@
  },
  {
   "date": "2026-12-28",
+  "type": "fund",
+  "sector": "Other",
+  "area": "",
+  "region": "US",
+  "company": "Baird Capital",
+  "amount": "$185M",
+  "currency": "USD",
+  "value": 185000000,
+  "stage": "New fund",
+  "investors": "",
+  "title": "Baird Capital Closes $185 Million Fourth VC Fund",
+  "source": "Legal 500",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPVWc5cDdzaVZPV25XYXFMb01TU3hBZW5RS0dDNFF2M1RMVHJkMG5TVWpMSWdhOG5KM3UtRU03bWdCcVRkUXZaZVFlUkpHMnpCclhzQUszTXFEWktITkhjQm1ZdFlnT0YxbXlvR2x5aEY4eTR2RnNINlJ3UzJib19RUkVwY002b1BuN3lULUJmQndHUWE1aEdmWWc2T0xsTk5paDBPakR6MU5TcVNhRFNhcGtJSzRhSE0wNVVldg?oc=5"
+ },
+ {
+  "date": "2026-12-28",
   "type": "round",
   "sector": "Fintech",
   "area": "",
@@ -916,6 +933,23 @@
   "source": "scanx.trade",
   "known": false,
   "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOaS1za1ZhRUdoeHFlSVB0RVU1OTBUQUlNWWh3Wjc0cVNoNU9rZVhPWFhxNUlfWU9mcjhrbWlOdjQ4TzUyUU5jc3ZmSXpBXy1aN1hvV0VfUmtoODlpcXM0eE81RXllMnBtVkRTMmtzaW5LYzRnd25oYUFnMzR4RE5yTmFlODUtM0ZYc2xQd0sxLW1xMHB6LTNnbV9hdDZfSFpOX2NQQ3hCUGxfX0YwSzRaOGFkOGtnM2VIS0FoTzJvWDJjVGM?oc=5"
+ },
+ {
+  "date": "2026-12-28",
+  "type": "fund",
+  "sector": "Other",
+  "area": "",
+  "region": "US",
+  "company": "Tufts University",
+  "amount": "$10M",
+  "currency": "USD",
+  "value": 10000000,
+  "stage": "New fund",
+  "investors": "",
+  "title": "Tufts president launches $10 million venture fund to boost university-linked startups",
+  "source": "The Boston Globe",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBtNmVWZWFCYnpnNUFiS2k3VDFnUkxYczRFU2dzN2VPX0NMN1liQTZDOG0wNzhfcEUtQnQ3NjlJMTBKb3psLXpuOUF3ZTdKR3RPT1U2MDQtV3NTSXJnejg4WEFsbzk3Vm5DRkd0WnU0WHpQVG42akUxUjlrMzZPLVk?oc=5"
  },
  {
   "date": "2026-12-26",
