@@ -732,6 +732,23 @@
  },
  {
   "date": "2026-12-28",
+  "type": "fund",
+  "sector": "Other",
+  "area": "",
+  "region": "WORLD",
+  "company": "Qatar tech venture fund",
+  "amount": "$30M",
+  "currency": "USD",
+  "value": 30000000,
+  "stage": "New fund",
+  "investors": "",
+  "title": "Qatar Launches $30M Tech Venture Fund to Propel Deeptech Startups",
+  "source": "Arageek",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQXzR4VWtNSkFUVU9jYmR0c056T29hNHNfaDRoZ3hYdzE4WUtLTDRScGgyZTVoN05vTDBKZ056VDFCS195ZnVwWjh5cjBCSDQ5amszWU5UT1M1SVRCaVlUQWttcG0tU2JLYzk3bjJWcGlKOEszUUVPeWlPRERoZkNJZVdMUFU3aDdKUkExd2FXQmhXTUM5Wmc?oc=5"
+ },
+ {
+  "date": "2026-12-28",
   "type": "round",
   "sector": "AI & models",
   "area": "",
