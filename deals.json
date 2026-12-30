@@ -664,6 +664,23 @@
  },
  {
   "date": "2026-12-28",
+  "type": "round",
+  "sector": "Enterprise SaaS",
+  "area": "",
+  "region": "US",
+  "company": "MotorK",
+  "amount": "€4.63M",
+  "currency": "EUR",
+  "value": 4630000,
+  "stage": "",
+  "investors": "",
+  "title": "MotorK raises €4.63M to unlock €40M EIB facility",
+  "source": "Dealroom",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPVnJBMXdRLXFRdl8yY0pjRDQ2SmI5aEVLcXNLdHlfVFQ4WnBEY19uYjJRcy00eHVRWFE1Sk0tQ2NkbHRwMktWUjZsWWFTa3BvcV9GOFUxVkFneGJ3akxtSFpYcnhRTkdFVXplejJ6dDhQZ2V1UXZXU3VBUnRBMGQ1dTlWWm5EZDA?oc=5"
+ },
+ {
+  "date": "2026-12-28",
   "type": "ma",
   "sector": "Enterprise SaaS",
   "area": "",
