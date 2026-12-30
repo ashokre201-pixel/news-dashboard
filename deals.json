@@ -1,6 +1,23 @@
 [
  {
   "date": "2026-12-30",
+  "type": "round",
+  "sector": "AI & models",
+  "area": "",
+  "region": "WORLD",
+  "company": "Bamboocloud",
+  "amount": "RMB 300M",
+  "currency": null,
+  "value": null,
+  "stage": "Series D",
+  "investors": "",
+  "title": "Bamboocloud Raises Nearly RMB 300M Series D for AI Agent Governance",
+  "source": "Unite.AI",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNbk1PeGYxdm9kLVVSRExrcU9vd3RDMXJEUFFtWmU5eEN2WXdrVDZLWHZQXzFRR2RrYVQtS2R2SVgxVmVuSHMtellmcXZnQ0pPT1RQRG5kU3EydTRBcHV5NUlNemlobVhZLVhYcmZuTS1PTHNSRi12ejNna3FISWZTQWJLMU03eEdOSnd1X3d2cWFnSzg?oc=5"
+ },
+ {
+  "date": "2026-12-30",
   "type": "ma",
   "sector": "Enterprise SaaS",
   "area": "",
