@@ -53,6 +53,23 @@
  {
   "date": "2026-12-30",
   "type": "ma",
+  "sector": "Enterprise SaaS",
+  "area": "",
+  "region": "US",
+  "company": "Lexable",
+  "amount": "",
+  "currency": null,
+  "value": null,
+  "stage": "M&A",
+  "investors": "Buyer: Kepta",
+  "title": "Kepta Acquires Lexable To Expand AI-Native Legal Services Platform",
+  "source": "Pulse 2.0",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPdkxHT0xFVHBKLXBvdk5odmtsRmw0QnUtdldxT1ZteWt6N1NSd0hDN01HNFE3cjh4dWM1dm0tR1JCLVRpRmtUTU1fWms4bXBIQkE2a0NkNzFhaXdIdF9iemF2V0lqSEdja2U5czM2RG9qUm1NSDUzdW1kNnlPQ3hoX3NZVVBpTzE1UXRZdjV4NA?oc=5"
+ },
+ {
+  "date": "2026-12-30",
+  "type": "ma",
   "sector": "Climate & industrial",
   "area": "",
   "region": "IN",
