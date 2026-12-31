@@ -87,6 +87,23 @@
  {
   "date": "2026-12-31",
   "type": "round",
+  "sector": "Other",
+  "area": "",
+  "region": "US",
+  "company": "Tiger Robot",
+  "amount": "$150M",
+  "currency": "USD",
+  "value": 150000000,
+  "stage": "",
+  "investors": "",
+  "title": "Tiger Robot Raises $150 Million To Fix the Humanoid Robot Joint Bottleneck",
+  "source": "Ventureburn",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPWGk0YUlDODh4YzIweXhPNEZQZlRSMGxtUFhQckpGVmdZcmV0MVZodHY1MFZZeWYyTzhrci1kaklBc01oX1hPbGZDMmVUeXRaMVM3MmFhbzNKYnBuSUtXbmVNZ0FKSWlQTkd1NWtBNTZFdVBJT3pHbmw4NUVMcnAyeWlYb2J5SU9xUXBSUk9MelZhc3Fy0gGUAUFVX3lxTE9YaTRhSUM4OHhjMjB5eE80RlBmVFIwbG1QWFBySkZWZ1lyZXQxVmh0djUwVll5ZjJPOGtyLWRqSUFzTWhfWE9sZkMyZVR5dFoxUzcyYWFvM0picG5JS1duZU1nQUpJaVBOR3U1a0E1NkV1UElPekdubDg1RUxycDJ5aVhvYnlJT3FRcFJST0x6VmFzcXI?oc=5"
+ },
+ {
+  "date": "2026-12-31",
+  "type": "round",
   "sector": "Fintech",
   "area": "",
   "region": "IN",
@@ -185,6 +202,23 @@
   "source": "Entrackr",
   "known": true,
   "link": "https://entrackr.com/exclusive/exclusive-dvar-ai-set-to-raise-maiden-5-mn-round-led-by-general-catalyst-12962614"
+ },
+ {
+  "date": "2026-12-30",
+  "type": "fund",
+  "sector": "Other",
+  "area": "",
+  "region": "US",
+  "company": "Future Ventures",
+  "amount": "$275M",
+  "currency": "USD",
+  "value": 275000000,
+  "stage": "New fund",
+  "investors": "",
+  "title": "Future Ventures Closes $275M Fund V | Jurvetson Says Early LPs Are Up 9x",
+  "source": "Howl.Link",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMiO0FVX3lxTFBSak9HZVdWTmNpblVZaTRINDZ1Z19FNld5czI2Q3k4X1pqM1pyRE9GVmZwbzZUUnJDVmJJ?oc=5"
  },
  {
   "date": "2026-12-30",
