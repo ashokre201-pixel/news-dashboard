@@ -120,6 +120,23 @@
  },
  {
   "date": "2026-12-31",
+  "type": "ma",
+  "sector": "AI & models",
+  "area": "",
+  "region": "US",
+  "company": "Six AI products",
+  "amount": "",
+  "currency": null,
+  "value": null,
+  "stage": "M&A",
+  "investors": "Buyer: LogicBalls",
+  "title": "LogicBalls Acquires Six AI Products to Serve Community of 500,000 Users",
+  "source": "EIN News",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQZjZwc2xSQjRSSFA1Vl9YRE9iWUJzZ19zSnhUUENGdG0zS21tczM0TXpzeHE5R1NadEdhQUdiTW1XazdHVzNkdlY3QjFEOHZGQU9OUElLSWxBNmNPXy1lZmJremJDeTNaeDBqVERRamZPMzJxY1ppQXdjLUljUEk5MHpDZG9oMG9pVmRLRDBxZ2J1OGlMdk1ULXE0dXpyOTNKUnBXUDMxWGY2MGlGSWxoM0txNA?oc=5"
+ },
+ {
+  "date": "2026-12-31",
   "type": "round",
   "sector": "Other",
   "area": "",
@@ -151,6 +168,23 @@
   "source": "Inc42",
   "known": true,
   "link": "https://inc42.com/buzz/tradomate-raises-2-5-mn-to-build-broking-business/"
+ },
+ {
+  "date": "2026-12-31",
+  "type": "ma",
+  "sector": "Cybersecurity",
+  "area": "Other cyber",
+  "region": "US",
+  "company": "Unnamed Miami tech firm",
+  "amount": "$6.3B",
+  "currency": "USD",
+  "value": 6300000000,
+  "stage": "M&A",
+  "investors": "Buyer: unnamed cybersecurity company",
+  "title": "Miami tech firm acquired by cybersecurity giant for $6.3 billion in all-cash deal",
+  "source": "The Business Journals",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQcUZiYTY1cFpWN1p1cC1XTDJyVHZaRjRLOEl0ZTlyeTFaS29iZl9oRS1zQVAwUDV0bEd5VzhxeHBVRnNJV0R0OTNiWTBlYkNfUzhEMzJZZ3BfdlJjSkpsb19PMEhpZkFQaEdReGU5VDdGSHltUldEMFQzVEphVUh2YUpKdGg5V0I5eHB4MUtxbGF6VXdvNDVpZ0M1T21qei1WNG1jZQ?oc=5"
  },
  {
   "date": "2026-12-31",
