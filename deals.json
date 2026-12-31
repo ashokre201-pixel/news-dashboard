@@ -2,6 +2,23 @@
  {
   "date": "2026-12-31",
   "type": "ma",
+  "sector": "Defence & space",
+  "area": "",
+  "region": "IN",
+  "company": "Cogknit Semantics",
+  "amount": "",
+  "currency": null,
+  "value": null,
+  "stage": "M&A",
+  "investors": "Buyer: Zen Technologies",
+  "title": "Zen Technologies Acquires Stake In Defence Tech Firm Cogknit Semantics",
+  "source": "Sahi",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQc2tIMU9tY0pubnp2UG5SY2YzZ2JJbkpTdy1fbHJvbjkyTF9PS0lfNGNjeDcwTDVJd1l6bndpd1d6dF9qOEM5RHBJZlJUT0VISmc3cl9naVp3MzFTSlRSbVhUazdZM2NoNDFyODZUVXdaN25keFlidFhzVGlaQmkzSVYwOU80TUdIQUxpWWxHNHUzc25FX1YzLUtKM1A?oc=5"
+ },
+ {
+  "date": "2026-12-31",
+  "type": "ma",
   "sector": "Fintech",
   "area": "",
   "region": "WORLD",
