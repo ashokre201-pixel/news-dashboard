@@ -35,6 +35,23 @@
  },
  {
   "date": "2026-12-31",
+  "type": "ma",
+  "sector": "Fintech",
+  "area": "",
+  "region": "IN",
+  "company": "Nityo",
+  "amount": "",
+  "currency": null,
+  "value": null,
+  "stage": "M&A",
+  "investors": "",
+  "title": "Veefin Solutions Limited Confirms Nityo, White Rivers Merger",
+  "source": "Multibagg AI",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQb0tXajdubFZzT0J1d0hPd2poclJnWXR2d2txQUN3bURiTmpBbUE3MW5Wc3VWZWp6cXVIOEVmUDNFN2MxazhyYU9Fa2pXMzF2QzBzNTd6RklBdlNPSGVpOG1rVWNUUHN0LUJaU1VneXhCc1kzckhoQlU3NXVtM1NHRF9rRkpkdw?oc=5"
+ },
+ {
+  "date": "2026-12-31",
   "type": "round",
   "sector": "Enterprise SaaS",
   "area": "",
@@ -117,6 +134,23 @@
   "source": "Inc42",
   "known": true,
   "link": "https://inc42.com/buzz/tradomate-raises-2-5-mn-to-build-broking-business/"
+ },
+ {
+  "date": "2026-12-31",
+  "type": "ma",
+  "sector": "Other",
+  "area": "",
+  "region": "IN",
+  "company": "White Rivers Media Solutions Limited",
+  "amount": "",
+  "currency": null,
+  "value": null,
+  "stage": "M&A",
+  "investors": "",
+  "title": "White Rivers Media Solutions Limited merger approval confirmed",
+  "source": "Multibagg AI",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOc2RSZVZfSVl5WUhtckRBMG4ycGJVSjctb0JGOEczZjR0REtCVy1QRnZCYlFxb2NrUHpPUzhmdlJDYmdVbEtKUVM2OG90UldHejdpRFFkMnpPazltcGxOUk80a1VmUUxUanBrVWZiLV9kR3k3WW5PWm1sRjlBZkx4WkZNbHhsbkFoa3FVVFpDME1nRUdGRGQ3NzVZSQ?oc=5"
  },
  {
   "date": "2026-12-30",
@@ -287,6 +321,23 @@
   "source": "Pulse 2.0",
   "known": false,
   "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPdkxHT0xFVHBKLXBvdk5odmtsRmw0QnUtdldxT1ZteWt6N1NSd0hDN01HNFE3cjh4dWM1dm0tR1JCLVRpRmtUTU1fWms4bXBIQkE2a0NkNzFhaXdIdF9iemF2V0lqSEdja2U5czM2RG9qUm1NSDUzdW1kNnlPQ3hoX3NZVVBpTzE1UXRZdjV4NA?oc=5"
+ },
+ {
+  "date": "2026-12-30",
+  "type": "ma",
+  "sector": "Cybersecurity",
+  "area": "Cloud & app security",
+  "region": "US",
+  "company": "Nanosec",
+  "amount": "",
+  "currency": null,
+  "value": null,
+  "stage": "M&A",
+  "investors": "Buyer: McAfee",
+  "title": "McAfee acquires Nanosec to strengthen Container Security Capabilities",
+  "source": "CISO Mag",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOc1BKbllPWUcwWVUzRG1NLVFzczIycE5kbkRpWlIyS1kzQ09FekYyMHdYRm9NelpXRTJGN3R3WkdaQnZ4MGRHMFNTRVRTWGNVb0hTNlVHbnFyWnpudFlhNkY0a1VzSElUYWhOR0RJblVKQl9jYS1MSGY0TkFIbW1HVFpwRDRmOWtoYTJXNTg1RmxtRnNL0gGUAUFVX3lxTE5zUEpuWU9ZRzBZVTNEbU0tUXNzMjJwTmRuRGlaUjJLWTNDT0V6RjIwd1hGb016WldFMkY3dHdaR1pCdngwZEcwU1NFVFNYY1VvSFM2VUducXJaem50WWE2RjRrVXNISVRhaE5HREluVUpCX2NhLUxIZjROQUhtbUdUWnBENGY5a2hhMlc1ODVGbG1Gc0s?oc=5"
  },
  {
   "date": "2026-12-30",
