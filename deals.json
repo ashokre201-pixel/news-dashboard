@@ -1,5 +1,22 @@
 [
  {
+  "date": "2026-12-31",
+  "type": "ma",
+  "sector": "Fintech",
+  "area": "",
+  "region": "WORLD",
+  "company": "Dunamu",
+  "amount": "20 trillion won",
+  "currency": null,
+  "value": null,
+  "stage": "M&A",
+  "investors": "Buyer: NAVER",
+  "title": "Antitrust Regulator Blocks 20 Trillion Won NAVER-Dunamu Merger",
+  "source": "Seoul Economic Daily",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxOdGhNTWg5ZngzMlhDNXc5S0djeVgwUXhPbkRMYmV6VmM3M3ZDa2YxWkF2OERia2ViTElNenZfN05EYVJyLXFMMUhXbWExS3NjRUpzRWh0ak1vRVF4YkxTN1pRcjQ4VnZFcVdHZmc0YzQ3QWozVGo4WXJfU0Z5UkZLRDJqMy1VQjhkTUJaTF9TSVpuNy1HS3lyZW8wbEE1dw?oc=5"
+ },
+ {
   "date": "2026-12-30",
   "type": "round",
   "sector": "AI & models",
