@@ -188,6 +188,23 @@
  },
  {
   "date": "2026-12-31",
+  "type": "round",
+  "sector": "AI & models",
+  "area": "",
+  "region": "US",
+  "company": "Vocals",
+  "amount": "$1.4M",
+  "currency": "USD",
+  "value": 1400000,
+  "stage": "",
+  "investors": "",
+  "title": "Vocals raises $1.4 million to expand its voice AI copilot for technicians",
+  "source": "SaasRise",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNNnlYdmx2ZjFESEZkeXhpWDc0UkRZOU5HVkJvY0RSbS1BeWctVGFzNWJpdlFieXo1Z3ZWN2tWZWo1eDB3SE0zMHo3XzBrZFZCMjNHMjRyOG1BSm1wamR4dEdKeS1wSFV1aUY0MmJlaE5yMWRMWG9zQk11ZncyT3dEYlpVWGsyX1hRaG1lVlFVQlk?oc=5"
+ },
+ {
+  "date": "2026-12-31",
   "type": "ma",
   "sector": "Other",
   "area": "",
