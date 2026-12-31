@@ -70,6 +70,23 @@
  {
   "date": "2026-12-31",
   "type": "round",
+  "sector": "Other",
+  "area": "",
+  "region": "WORLD",
+  "company": "Pudu Robotics",
+  "amount": "$150M",
+  "currency": "USD",
+  "value": 150000000,
+  "stage": "",
+  "investors": "",
+  "title": "Pudu Robotics Raises About $150M at $2B+ Valuation to Expand Manufacturing",
+  "source": "Unite.AI",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQVmN0OEwyUmlfX2IxTFZsQmZybU11NEsxRm9vamEyenNnNDNHYUV5dW5QYU10VFpEUDF0Qk51b3NLa1o0d2lYMTRiRDdRNVJ6RnZaUTVtQTdPdE1LVF9ua3Z6dlh1Nlc5ZnZQdmRyZlE3cm4yUnlqb1hueUdod01jb3J3VkNWQWVPbE50eFJIX1pWbWlhVUJNYmVmMzZzckU?oc=5"
+ },
+ {
+  "date": "2026-12-31",
+  "type": "round",
   "sector": "Fintech",
   "area": "",
   "region": "IN",
