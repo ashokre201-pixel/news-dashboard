@@ -18,6 +18,23 @@
  },
  {
   "date": "2026-12-31",
+  "type": "ma",
+  "sector": "AI & models",
+  "area": "",
+  "region": "US",
+  "company": "MyNomos.ai",
+  "amount": "",
+  "currency": null,
+  "value": null,
+  "stage": "M&A",
+  "investors": "Buyer: Elias Neocleous & Co LLC",
+  "title": "Elias Neocleous & Co LLC acquires MyNomos.ai in strategic expansion of NEOLAW.AI",
+  "source": "Philenews",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOMHd2WEtZWVlMSEZuNXJnU0ZDbDUxZ2RQbkFKYW1majZ1ZDRaQWFrM0VHT0tSWnh2UHBXS2ZWcFdwNHZhYS0tMjlZR2lBSkRHckNfbXZURTF0bmQ3eGdsOEctdHZUb3pSX0VGSHN3empfcDlhS3lEY1JIaE5GS0NlRzZYVlM0OEJ4cTFMTTJjOHVKR3g4XzNmWG10UWZheFVlQndVbk5kZTcyeEFIRWM3cFdn?oc=5"
+ },
+ {
+  "date": "2026-12-31",
   "type": "round",
   "sector": "Enterprise SaaS",
   "area": "",
