@@ -376,6 +376,23 @@
  {
   "date": "2026-12-30",
   "type": "ma",
+  "sector": "Cybersecurity",
+  "area": "Network & zero trust",
+  "region": "US",
+  "company": "TunnelBear",
+  "amount": "",
+  "currency": null,
+  "value": null,
+  "stage": "M&A",
+  "investors": "Buyer: McAfee",
+  "title": "McAfee acquires VPN provider TunnelBear for safe connect",
+  "source": "CISO Mag",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE1ka0d4SExDZlBXQ2k1VllVNE11QmNJV3ZKSnJDN2p0QXBMZnd6R0M2M3hBUUFHMFAwTGhiZ0dVb2EwT1JvVmFJMmpJTGctVmRRZGxsVlVPZDA4djNhdTBpeTgwQVFWX1l5dEpHOElHQmRCQy14eE85MUg5TVZfZ9IBfkFVX3lxTE1ka0d4SExDZlBXQ2k1VllVNE11QmNJV3ZKSnJDN2p0QXBMZnd6R0M2M3hBUUFHMFAwTGhiZ0dVb2EwT1JvVmFJMmpJTGctVmRRZGxsVlVPZDA4djNhdTBpeTgwQVFWX1l5dEpHOElHQmRCQy14eE85MUg5TVZfZw?oc=5"
+ },
+ {
+  "date": "2026-12-30",
+  "type": "ma",
   "sector": "AI & models",
   "area": "",
   "region": "US",
