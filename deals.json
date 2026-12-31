@@ -68,6 +68,23 @@
   "link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFBoTzRONHhYclpFRHRiWnppa3hvbGxIaGhTSFd0UThkMWtDYk5WWTV6Qld0eXNiejAwOEhfR3REUkRzOGlqaWhpVGsyaHBHM3Z0cFg0?oc=5"
  },
  {
+  "date": "2026-12-31",
+  "type": "round",
+  "sector": "Fintech",
+  "area": "",
+  "region": "IN",
+  "company": "Tradomate",
+  "amount": "$2.5M",
+  "currency": "USD",
+  "value": 2500000,
+  "stage": "",
+  "investors": "Roots Ventures",
+  "title": "Tradomate Raises $2.5 Mn To Build Broking Business",
+  "source": "Inc42",
+  "known": true,
+  "link": "https://inc42.com/buzz/tradomate-raises-2-5-mn-to-build-broking-business/"
+ },
+ {
   "date": "2026-12-30",
   "type": "round",
   "sector": "AI & models",
