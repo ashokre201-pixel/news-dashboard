@@ -1,6 +1,23 @@
 [
  {
   "date": "2026-12-31",
+  "type": "round",
+  "sector": "AI & models",
+  "area": "",
+  "region": "IN",
+  "company": "AuxoAI",
+  "amount": "$20.7M",
+  "currency": "USD",
+  "value": 20700000,
+  "stage": "Series A",
+  "investors": "NTTVC",
+  "title": "Forward deployed AI startup AuxoAI raises $20.7 Mn in Series A round led by NTTVC",
+  "source": "Dailyhunt",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMiggJBVV95cUxPMm1UV3dvX3lUMnJCQkE3TXVyY29jbXhZbzV1VUFGWFRMU2hTZ1FxQmgwQVVLenNhcVJuSHRRSW8tVlR5bHZyNTVaanZfU0p1U3VXbldyYk5WU2ZqZnVqaklxb0F5WDJ4MzRtdHpoU0J6TkpCYWN0bnhXc2Rnb2plRkt2Rlp4ZUhEaDU4SndSTTFCTFBaLTFlMWxUYTJkU1pldUFwXzVCR2lBRjBqTkNCNXBJZHdjeGNEblpha2h6dEFYNFhrSVR6ZlBMQ0ltVHU3d1ZlQ1lkRnljYlpjYzJVbElMTkFnMUc5NmI5TExCLWo4Vkx0aHhvUXAxS0JXdzJfeHc?oc=5"
+ },
+ {
+  "date": "2026-12-31",
   "type": "ma",
   "sector": "Defence & space",
   "area": "",
