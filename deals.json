@@ -1,6 +1,23 @@
 [
  {
   "date": "2027-01-01",
+  "type": "ma",
+  "sector": "Climate & industrial",
+  "area": "",
+  "region": "US",
+  "company": "Pronghorn Resources",
+  "amount": "",
+  "currency": null,
+  "value": null,
+  "stage": "M&A",
+  "investors": "Buyer: GridAI",
+  "title": "GridAI Acquires Pronghorn Resources to Power AI Data Centers with Natural Gas",
+  "source": "citybuzz -",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQTzFKVlkzcnBiWmhGU3ZrNjlfeGFrU1Q4b091VVE1SUhXWDBxbGprMXE0SDE0QWR0a3JVcFJqck1nR1pEMVBNNk92OWZnTjAwQWVqbjU2RnU2anhYQXl3dFY4RG1qLXh0ZkphWkxfT1hjcGFCZDJHRnhSeFRMZXN4SkJBMGJ3V3NXbmRzd1VwZzdGb3hKcTNyZGFmcGRWdG5TRGYwRml4b0RYM3JGdnNteHdncw?oc=5"
+ },
+ {
+  "date": "2027-01-01",
   "type": "round",
   "sector": "AI & models",
   "area": "",
