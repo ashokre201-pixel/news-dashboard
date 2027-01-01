@@ -1,5 +1,22 @@
 [
  {
+  "date": "2027-01-01",
+  "type": "round",
+  "sector": "AI & models",
+  "area": "",
+  "region": "WORLD",
+  "company": "Sharon AI",
+  "amount": "$330M",
+  "currency": "USD",
+  "value": 330000000,
+  "stage": "",
+  "investors": "",
+  "title": "Australian AI Cloud Sharon AI Raises $330M for Albury Data Center",
+  "source": "Wowtale",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE5YWHF1M0Y5VHJrZk01czV3ejNzbkMxM0Q2Tk5MNjJscnIzUU5QeE9FQ2l3ZUdwQTdlRndRekZoWTVLcTdGbXhoeWpmUmpRenRwUGlF?oc=5"
+ },
+ {
   "date": "2026-12-31",
   "type": "round",
   "sector": "AI & models",
@@ -213,7 +230,7 @@
   "amount": "$1.4M",
   "currency": "USD",
   "value": 1400000,
-  "stage": "",
+  "stage": "Pre-seed",
   "investors": "",
   "title": "Vocals raises $1.4 million to expand its voice AI copilot for technicians",
   "source": "SaasRise",
