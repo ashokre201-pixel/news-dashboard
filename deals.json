@@ -1,6 +1,23 @@
 [
  {
   "date": "2027-01-01",
+  "type": "round",
+  "sector": "AI & models",
+  "area": "",
+  "region": "US",
+  "company": "Aleph Technologies",
+  "amount": "US$2M",
+  "currency": "USD",
+  "value": 2000000,
+  "stage": "",
+  "investors": "",
+  "title": "Aleph Technologies Raises US$2 Million for Industrial AI",
+  "source": "Portal ERP",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNMnpaTll3NHhWMVhmZGJER1ZnbG1hTXlrSElsUDVJNHk4aWR1UEs1c18tZnJKSDFUb2lnVVhxN2lVeF9VX2ZWMVVOdjktUTUtN25ieTRpSi0zcXJ1T1ZkTjc1elB4cHpvZFYzT1pLQVI3OTRKTU1OaFg0eGlEbTcxTVEtS1pNYUJObVBmN0I1bzktY0F5b2NDMzh2bk9lVmZjaW1wVlZycEY3YlFmbWVrTUJJYUo?oc=5"
+ },
+ {
+  "date": "2027-01-01",
   "type": "ma",
   "sector": "Climate & industrial",
   "area": "",
