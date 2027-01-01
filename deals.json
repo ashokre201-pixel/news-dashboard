@@ -801,6 +801,23 @@
  {
   "date": "2026-12-29",
   "type": "ma",
+  "sector": "Cybersecurity",
+  "area": "Cloud & app security",
+  "region": "US",
+  "company": "Black Duck",
+  "amount": "$565M",
+  "currency": "USD",
+  "value": 565000000,
+  "stage": "M&A",
+  "investors": "Buyer: Synopsys",
+  "title": "Software security vendor Synopsys acquires Black Duck for $565 million",
+  "source": "CISO Mag",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNQThOb1htaDc4b2o0UlRqcEl4ZDR3ZENPNWZrdzI0SHFIbzB3SG93X2syaXFGcjNGblp1eE5WTWlhNWZTS2EtZXJ4V2ZlM08tRGRHalZfNHBNQ2d4YmdfelExOXFDNExOLThTc0RxbzQxT3k3Um01cEhGNldJUC1RakVWQ3lrS2g2bjZ5bDJyb9IBjwFBVV95cUxNQThOb1htaDc4b2o0UlRqcEl4ZDR3ZENPNWZrdzI0SHFIbzB3SG93X2syaXFGcjNGblp1eE5WTWlhNWZTS2EtZXJ4V2ZlM08tRGRHalZfNHBNQ2d4YmdfelExOXFDNExOLThTc0RxbzQxT3k3Um01cEhGNldJUC1RakVWQ3lrS2g2bjZ5bDJybw?oc=5"
+ },
+ {
+  "date": "2026-12-29",
+  "type": "ma",
   "sector": "Defence & space",
   "area": "",
   "region": "WORLD",
