@@ -137,6 +137,23 @@
  },
  {
   "date": "2026-12-31",
+  "type": "round",
+  "sector": "AI & models",
+  "area": "",
+  "region": "US",
+  "company": "Manifold AI",
+  "amount": "$45M",
+  "currency": "USD",
+  "value": 45000000,
+  "stage": "Series A1",
+  "investors": "",
+  "title": "Manifold AI Raises $45 Million Series A1 To Build World Models for Industrial Robots",
+  "source": "Ventureburn",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOUUpLWEc5bnBvWHpYamRCdDFXYXBfOTFBQzVwWGtsZ1JEcHZkZHFXa2dCVFctbEJkSHN3YWxIVHluNXJqbFU5UkxZNmFoYkZwY2pib0RkZVNVVXRpVlhLejhEdGphbmduNE1BeUUxTS1sOHpva2E5ZXRYREtIV0FlSGl5MUVoYjFzZ3F3ZTRESVFuQdIBkgFBVV95cUxOUUpLWEc5bnBvWHpYamRCdDFXYXBfOTFBQzVwWGtsZ1JEcHZkZHFXa2dCVFctbEJkSHN3YWxIVHluNXJqbFU5UkxZNmFoYkZwY2pib0RkZVNVVXRpVlhLejhEdGphbmduNE1BeUUxTS1sOHpva2E5ZXRYREtIV0FlSGl5MUVoYjFzZ3F3ZTRESVFuQQ?oc=5"
+ },
+ {
+  "date": "2026-12-31",
   "type": "ma",
   "sector": "AI & models",
   "area": "",
@@ -457,6 +474,23 @@
   "source": "India Today",
   "known": false,
   "link": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxOX0s0bV9yLVVKRlptQzdMZEV2OGQzWkw2QUNhU05aQnZuMkJOMThfbXkzVWxVUmxubGFLcmc0dERfZGZISUI2VTZLYjR4WXZ1SlNRSTgxVEJEYzdZSXkyX1ljRjRiX0x4djUzZWRNRkYxVzF0YldSN2RfTUdXRkFSTW85bThxYnRCa3hCbXAyb1BEczVteVhKS2VOcHhqTFlNTWJwS05hdkhNQ3FzRFMtYWtDVnhuSHBId0liZVNnRnRLZlpmVmE0a0U3Wl9IUUd4b1FsRVJiOFVuN0pmNkh5Y19hUUlWWkJfLWMtUVl5LWnSAfABQVVfeXFMTl9LNG1fci1VSkZabUM3TGRFdjhkM1pMNkFDYVNOWkJ2bjJCTjE4X215M1VsVVJsbmxhS3JnNHREX2RmSElCNlU2S2I0eFl2dUpTUUk4MVRCRGM3WUl5Ml9ZY0Y0Yl9MeHY1M2VkTUZGMVcxdGJXUjdkX01HV0ZBUk1vOW04cWJ0Qmt4Qm1wMm9QRHM1bXlYSktlTnB4akxZTU1icEtOYXZITUNxc0RTLWFrQ1Z4bkhwSHdJYmVTZ0Z0S2ZaZlZhNGtFN1pfSFFHeG9RbEVSYjhVbjdKZjZIeWNfYVFJVlpCXy1jLVFZeS1p?oc=5"
+ },
+ {
+  "date": "2026-12-30",
+  "type": "ma",
+  "sector": "Enterprise SaaS",
+  "area": "",
+  "region": "US",
+  "company": "ImageMover",
+  "amount": "",
+  "currency": null,
+  "value": null,
+  "stage": "M&A",
+  "investors": "Buyer: XiFin",
+  "title": "XiFin Acquires ImageMover to Expand Pharmacy Clinical Workflow and Medical Billing Solutions",
+  "source": "HIT Consultant",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNTDFzX2NQVG92U0NRR0FQb3BuYU9XenBmQWtmblJTODFMTkVTMzl6S1pfR3hSMGFZak5VWXZEeW5ieXBRQWFJbzRaNkxrQ0JGUnBoVW9BY28wc3hQbjJWcVNqTUZzS29zOG1OeEJOQVFKRVlGcDhQSDgzbEE2LVQ3NnF0eUQxdW51LWQtS2NOT0wzUk5yUDdKTVdnSHlBdzlGSlF5a1ktM3loQQ?oc=5"
  },
  {
   "date": "2026-12-30",
