@@ -614,6 +614,23 @@
  {
   "date": "2026-12-30",
   "type": "ma",
+  "sector": "Defence & space",
+  "area": "",
+  "region": "IN",
+  "company": "Goodluck India",
+  "amount": "",
+  "currency": null,
+  "value": null,
+  "stage": "M&A",
+  "investors": "",
+  "title": "Goodluck India shares fall over 5% after board approves merger of defence, green energy arms",
+  "source": "The Economic Times",
+  "known": true,
+  "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE5PMndhcUN3NzNEWlU1aElGN1RudzFISnlsb1Z4MGUteV9NTEQtMGRXVlZHVzc4QnJseHo2V3J0Vzd1M0NqTUJoN2JnSU5qWGtaanUzd3BzVHFVS19IaDBUWEd3?oc=5"
+ },
+ {
+  "date": "2026-12-30",
+  "type": "ma",
   "sector": "Other",
   "area": "",
   "region": "IN",
@@ -1018,6 +1035,23 @@
   "source": "CISO Mag",
   "known": false,
   "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNQThOb1htaDc4b2o0UlRqcEl4ZDR3ZENPNWZrdzI0SHFIbzB3SG93X2syaXFGcjNGblp1eE5WTWlhNWZTS2EtZXJ4V2ZlM08tRGRHalZfNHBNQ2d4YmdfelExOXFDNExOLThTc0RxbzQxT3k3Um01cEhGNldJUC1RakVWQ3lrS2g2bjZ5bDJyb9IBjwFBVV95cUxNQThOb1htaDc4b2o0UlRqcEl4ZDR3ZENPNWZrdzI0SHFIbzB3SG93X2syaXFGcjNGblp1eE5WTWlhNWZTS2EtZXJ4V2ZlM08tRGRHalZfNHBNQ2d4YmdfelExOXFDNExOLThTc0RxbzQxT3k3Um01cEhGNldJUC1RakVWQ3lrS2g2bjZ5bDJybw?oc=5"
+ },
+ {
+  "date": "2026-12-29",
+  "type": "round",
+  "sector": "Cybersecurity",
+  "area": "Other cyber",
+  "region": "IN",
+  "company": "Censys",
+  "amount": "$2.6M",
+  "currency": "USD",
+  "value": 2600000,
+  "stage": "",
+  "investors": "",
+  "title": "Cybersecurity startup Censys raises $2.6 million",
+  "source": "CISO Mag",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTFBxVFU5UjQ3RGhJOExNOC1TcTNyTmdmZE5wNEg4SC14dVlEbDhUU3ZQTXJnZXRhMF9SaWNRck9KT0dfSzNUUzlaNnVsU1FKNWtwMUFYcnBuYnZ6N3psV180MHhzRGlnNXUwbFIzZFoxeUJ2WkZ0Sl9z0gF8QVVfeXFMT0prUlQ0Mm5uc0pqZlJETFd2REQ4ejE2dVJzeXBUWVhWOU56czFpOWVpcUpXakE1elVtdjFYVlcxUkZQV1ljNkRJUFpsOWdZTHdOMUdIbmhGQmxabERGWnY1T3VtVnVOa0VVTEw3WnNtT21zVTBMUTNhWTZDVQ?oc=5"
  },
  {
   "date": "2026-12-29",
