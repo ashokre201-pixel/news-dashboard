@@ -324,6 +324,23 @@
  },
  {
   "date": "2026-12-31",
+  "type": "ma",
+  "sector": "Enterprise SaaS",
+  "area": "",
+  "region": "WORLD",
+  "company": "peopleIX",
+  "amount": "",
+  "currency": null,
+  "value": null,
+  "stage": "M&A",
+  "investors": "Buyer: SD Worx",
+  "title": "Belgium’s SD Worx acquires Cologne-based AI workforce analytics startup peopleIX",
+  "source": "EU-Startups",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQOV9RSTdkMXpZTWVVMV9OY3BlTTdDRXF5OHFUMVE3aG15NG5sNFdxZ2o2b3pfeFVXX25HTVJHbkgyMHlNWDZPY0dLN3FHS2JHeGJudXNkbE8tT2dBSUZJbE92UFNBMmNiUmlKYVhoaUFfUUhWMFhmaG9pbzd5VFFaSnlla2RIRzAwZk5kTTNyTHVxQ1pleTJHQ0NCM0x4MU9IUzB3ZC1qTnpWcm5janR3ZEl2Z3F0MVE?oc=5"
+ },
+ {
+  "date": "2026-12-31",
   "type": "round",
   "sector": "Enterprise SaaS",
   "area": "",
