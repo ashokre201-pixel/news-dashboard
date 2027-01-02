@@ -1,5 +1,22 @@
 [
  {
+  "date": "2027-01-02",
+  "type": "round",
+  "sector": "Other",
+  "area": "",
+  "region": "WORLD",
+  "company": "QphoX",
+  "amount": "€25M",
+  "currency": "EUR",
+  "value": 25000000,
+  "stage": "",
+  "investors": "",
+  "title": "QphoX says it raised €25M to link quantum computers with light",
+  "source": "Digg",
+  "known": false,
+  "link": "https://news.google.com/rss/articles/CBMiREFVX3lxTFBpVWJMU3JrVUtZR2hrRnV0WF85alhXN09zdFpRemgxa1ZtRS0yX0VNc1ZraDJEc0pRYnNldUd2T0hhNUxC?oc=5"
+ },
+ {
   "date": "2027-01-01",
   "type": "round",
   "sector": "AI & models",
